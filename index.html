@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Periodic Table of Santi — Plate IV</title>
+  <title>The Periodic Table of Santi — Plate V</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -1072,7 +1072,7 @@
         </button>
         <div>
           <h1>The Periodic Table of Santi</h1>
-          <div class="plate-meta">Plate IV &middot; The Unintentional Polymath &middot; 26 Elements</div>
+          <div class="plate-meta">Plate V &middot; The Unintentional Polymath &middot; 28 Elements</div>
         </div>
       </div>
 
@@ -1199,10 +1199,10 @@
     }
 
     function phaseInnerSVG(phase, cx, cy) {
-      if (phase === "solid") return `<circle cx="${cx}" cy="${cy}" r="2.7" fill="#151311"/>`;
-      if (phase === "liquid") return `<circle cx="${cx}" cy="${cy}" r="2.7" fill="none" stroke="#151311" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="1.1" fill="#151311"/>`;
-      if (phase === "gas") return `<circle cx="${cx}" cy="${cy}" r="2.7" fill="none" stroke="#7A1C1C" stroke-width="1" stroke-dasharray="1.6 1.3"/>`;
-      return `<circle cx="${cx}" cy="${cy}" r="2.6" fill="none" stroke="#857E72" stroke-width="0.9"/><line x1="${cx-2}" y1="${cy+2}" x2="${cx+2}" y2="${cy-2}" stroke="#857E72" stroke-width="0.9"/>`;
+      if (phase === "solid") return `<circle cx="${cx}" cy="${cy}" r="2.5" fill="#151311"/>`;
+      if (phase === "liquid") return `<circle cx="${cx}" cy="${cy}" r="2.5" fill="none" stroke="#151311" stroke-width="0.95"/><circle cx="${cx}" cy="${cy}" r="1" fill="#151311"/>`;
+      if (phase === "gas") return `<circle cx="${cx}" cy="${cy}" r="2.5" fill="none" stroke="#7A1C1C" stroke-width="0.95" stroke-dasharray="1.5 1.2"/>`;
+      return `<circle cx="${cx}" cy="${cy}" r="2.4" fill="none" stroke="#857E72" stroke-width="0.9"/><line x1="${cx-1.9}" y1="${cy+1.9}" x2="${cx+1.9}" y2="${cy-1.9}" stroke="#857E72" stroke-width="0.9"/>`;
     }
 
     const ELEMENTS = [
@@ -1211,7 +1211,7 @@
         num: 1, sym: "Br", name: "Brunium", mass: "Good Boy", category: "core", phase: "solid",
         period: 1, group: 1, stability: 100, frequency: 100, volatility: 4, shells: [2],
         notes: "The foundational element. Everything orbits around him; stable under all thermodynamic conditions, especially when safe snacks are involved.",
-        bonds: ["As", "Cr", "Rp"]
+        bonds: ["As", "Cr", "Gy", "Rp"]
       },
       {
         num: 2, sym: "Gn", name: "Guaraní-0", mass: "0.00", category: "volatile", phase: "vacuum",
@@ -1237,7 +1237,7 @@
         num: 5, sym: "Pr", name: "Proteum", mass: "WY-LLC", category: "work", phase: "solid",
         period: 2, group: 3, stability: 86, frequency: 88, volatility: 24, shells: [2, 5], workDim: true,
         notes: "Catalyzes product analytics, data reliability, and AI workflow validation. Allergic to artificial domain suffixes, unnecessary city names, and corporate fluff.",
-        bonds: ["En", "Ci", "Sc", "Sq"]
+        bonds: ["En", "Ci", "Sc", "Sq", "Gy"]
       },
       {
         num: 6, sym: "Lx", name: "Latexin", mass: "Overleaf", category: "work", phase: "liquid",
@@ -1261,7 +1261,7 @@
         num: 9, sym: "Mb", name: "Montblancon", mass: "Le Petit P.", category: "gear", phase: "solid",
         period: 2, group: 7, stability: 95, frequency: 82, volatility: 10, shells: [2, 7],
         notes: "Inked strictly in Montblanc black and engraved with Le Petit Prince. Used for differential equations, A1 Russian cursive, and backed up by Parker Jotters.",
-        bonds: ["Ru", "Hy", "Bz", "Lx"]
+        bonds: ["Ru", "Do", "Hy", "Bz", "Lx"]
       },
       {
         num: 10, sym: "Bz", name: "Blazerium", mass: "Textured", category: "gear", phase: "solid",
@@ -1287,7 +1287,7 @@
         num: 13, sym: "Al", name: "Allomantium", mass: "Hard Magic", category: "sound", phase: "gas",
         period: 3, group: 3, stability: 76, frequency: 52, volatility: 64, shells: [2, 7, 3], escape: true,
         notes: "Comparative fantasy lore element spanning Mistborn, The Kingkiller Chronicle, Fullmetal Alchemist, Lord of the Rings, and Harry Potter.",
-        bonds: ["Hy", "Lp", "Jp", "Sq"]
+        bonds: ["Do", "Hy", "Lp", "Jp", "Sq"]
       },
       {
         num: 14, sym: "At", name: "Astrium", mass: "Deep Sky", category: "stem", phase: "liquid",
@@ -1299,13 +1299,13 @@
         num: 15, sym: "Cr", name: "Hondacrvium", mass: "2006", category: "core", phase: "solid",
         period: 3, group: 5, stability: 98, frequency: 90, volatility: 5, shells: [2, 8, 3],
         notes: "Indestructible coastal alloy. Runs indefinitely around Punta del Este without complaining.",
-        bonds: ["Br", "As"]
+        bonds: ["Br", "As", "Gy"]
       },
       {
         num: 16, sym: "As", name: "Asadium", mass: "Slow-Cooked", category: "core", phase: "solid",
         period: 3, group: 6, stability: 97, frequency: 80, volatility: 12, shells: [2, 8, 4],
         notes: "Primary Uruguayan fuel. Frequently co-occurs with chorizos al vino blanco, figazza, and a post-gym appetite.",
-        bonds: ["Br", "Or", "Cr", "Rp"]
+        bonds: ["Gy", "Br", "Or", "Cr", "Rp"]
       },
       {
         num: 17, sym: "Or", name: "Ordagoium", mass: "Truco/Mus", category: "core", phase: "liquid",
@@ -1317,36 +1317,50 @@
         num: 18, sym: "Sq", name: "Sidequestium", mass: "Unstable", category: "volatile", phase: "gas",
         period: 3, group: 8, stability: 18, frequency: 86, volatility: 98, shells: [2, 7, 7],
         notes: "Half-life of twenty minutes. Decays rapidly from tedious admin work into checking Micron stock, tweaking a Manim script, or comparing Basque and Japanese morphology.",
-        bonds: ["Pr", "Sc", "Ru", "Ka", "Eg"]
+        bonds: ["Pr", "Sc", "Gy", "Ru", "Ka", "Eg"]
+      },
+
+      // Period 4 (Symmetric Heavy Anchors: Group III & Group VI)
+      {
+        num: 19, sym: "Do", name: "Dostoevskium", mass: "19th c. RU", category: "sound", phase: "solid",
+        period: 4, group: 3, stability: 92, frequency: 60, volatility: 28, shells: [2, 8, 6], escape: true,
+        notes: "Dense Russian classical literature element—Dostoevsky and Tolstoy in high concentration. Psychological rigor, moral tension, and zero tolerance for shallow optimism.",
+        bonds: ["Ru", "Al", "Mb", "Eg"]
+      },
+      {
+        num: 20, sym: "Gy", name: "Gymium", mass: "Heavy Iron", category: "core", phase: "solid",
+        period: 4, group: 6, stability: 95, frequency: 88, volatility: 10, shells: [2, 8, 8],
+        notes: "Kinetic discipline and structured recovery. Stabilizes the entire system under high cognitive load and reliably precipitates a post-workout asado.",
+        bonds: ["As", "Br", "Cr", "Pr", "Sq"]
       },
 
       // f-Block Row 1: Fluency Series (Outer Halo: -90, -45, 0, 45, 90 deg)
       {
-        num: 19, sym: "Rp", name: "Rioplatensium", mass: "Native", category: "fluent", phase: "solid",
+        num: 21, sym: "Rp", name: "Rioplatensium", mass: "Native", category: "fluent", phase: "solid",
         fRow: 1, haloDeg: -90, stability: 100, frequency: 100, volatility: 6, shells: [2, 8, 6],
         notes: "Native Uruguayan Spanish with effortless voseo, dry humor, and zero tolerance for sugar-coating.",
         bonds: ["As", "Or", "Pt", "Gn"]
       },
       {
-        num: 20, sym: "En", name: "Anglium", mass: "C2", category: "fluent", phase: "liquid",
+        num: 22, sym: "En", name: "Anglium", mass: "C2", category: "fluent", phase: "liquid",
         fRow: 1, haloDeg: -45, stability: 98, frequency: 96, volatility: 8, shells: [2, 8, 6],
         notes: "Near-native C2 structural alloy powering Proteus Analytics, IBDP Physics, and technical precision without stiffness.",
         bonds: ["Pr", "Tp", "Bz", "Sc"]
       },
       {
-        num: 21, sym: "Pt", name: "Lusitanium", mass: "C2", category: "fluent", phase: "liquid",
+        num: 23, sym: "Pt", name: "Lusitanium", mass: "C2", category: "fluent", phase: "liquid",
         fRow: 1, haloDeg: 0, stability: 96, frequency: 62, volatility: 14, shells: [2, 8, 5],
         notes: "High-fluency C2 Portuguese—natural enough for private tutoring and seamless code-switching across the Río de la Plata.",
         bonds: ["Rp", "En", "Tp"]
       },
       {
-        num: 22, sym: "Jp", name: "Nihongium", mass: "B2", category: "fluent", phase: "liquid",
+        num: 24, sym: "Jp", name: "Nihongium", mass: "B2", category: "fluent", phase: "liquid",
         fRow: 1, haloDeg: 45, stability: 84, frequency: 68, volatility: 44, shells: [2, 7, 5],
         notes: "B2 Japanese tuned to pitch-accent ear training, Naruto J-Rock openings, and deep structural comparisons with Basque.",
         bonds: ["Eu", "Lp", "Al"]
       },
       {
-        num: 23, sym: "Eu", name: "Euskarite", mass: "C1", category: "fluent", phase: "solid",
+        num: 25, sym: "Eu", name: "Euskarite", mass: "C1", category: "fluent", phase: "solid",
         fRow: 1, haloDeg: 90, stability: 93, frequency: 92, volatility: 18, shells: [2, 8, 4],
         notes: "High-density agglutinative C1 element. Rejects Spanish calques on contact; bonds naturally with traditional fables, mus, and the Aurrera codebase.",
         bonds: ["Jp", "Or", "Sq"]
@@ -1354,22 +1368,22 @@
 
       // f-Block Row 2: Rabbit-Hole Series (Outer Halo: 135, 180, 225 deg)
       {
-        num: 24, sym: "Ru", name: "Russium", mass: "A1", category: "rabbit", phase: "gas",
+        num: 26, sym: "Ru", name: "Russium", mass: "A1", category: "rabbit", phase: "gas",
         fRow: 2, haloDeg: 135, stability: 62, frequency: 74, volatility: 66, shells: [2, 6, 4], escape: true,
         notes: "Currently undergoing deliberate crystallization through cursive handwriting drills, Dostoevsky, and Tolstoy.",
-        bonds: ["Mb", "Ka", "Sq"]
+        bonds: ["Do", "Mb", "Ka", "Sq"]
       },
       {
-        num: 25, sym: "Ka", name: "Kartvelium", mass: "Georgian", category: "rabbit", phase: "gas",
+        num: 27, sym: "Ka", name: "Kartvelium", mass: "Georgian", category: "rabbit", phase: "gas",
         fRow: 2, haloDeg: 180, stability: 55, frequency: 48, volatility: 78, shells: [2, 6, 5], escape: true,
         notes: "Polypersonal Caucasian isotope with a distinct script and an irresistible pull whenever travel itineraries or grammar rabbit holes appear.",
         bonds: ["Eg", "Ru", "Eu", "Sq"]
       },
       {
-        num: 26, sym: "Eg", name: "Hieroglyphium", mass: "Middle", category: "rabbit", phase: "gas",
+        num: 28, sym: "Eg", name: "Hieroglyphium", mass: "Middle", category: "rabbit", phase: "gas",
         fRow: 2, haloDeg: 225, stability: 50, frequency: 38, volatility: 86, shells: [2, 5, 6], escape: true,
         notes: "Ancient linguistic isotope. Appears spontaneously alongside Middle Egyptian triliteral roots and Finnegans Wake on quiet evenings.",
-        bonds: ["Ka", "Ru", "Hy", "Sq"]
+        bonds: ["Do", "Ka", "Ru", "Hy", "Sq"]
       }
     ];
 
@@ -1390,17 +1404,22 @@
       "Eg+Ka": { name: "Deep-Time Grammar", desc: "Simultaneous Georgian verb morphology and Middle Egyptian triliteral roots—zero practical urgency, maximum joy." },
       "Pt+Rp": { name: "Río de la Plata Bridge", desc: "Seamless switch from Uruguayan voseo to C2 Portuguese without breaking cadence." },
       "Eu+Or": { name: "Euskal Etxea Showdown", desc: "C1 Euskara paired with a deadpan mus bluff that nobody at the table sees coming." },
-      "At+Pr": { name: "Celestial Branding", desc: "A clean, understated domain name inspired by orbital mechanics—zero artificial suffixes allowed." }
+      "At+Pr": { name: "Celestial Branding", desc: "A clean, understated domain name inspired by orbital mechanics—zero artificial suffixes allowed." },
+      "Do+Ru": { name: "St. Petersburg Evening", desc: "A1 Russian cursive drills segueing straight into Crime and Punishment with black Montblanc ink." },
+      "As+Gy": { name: "Anabolic Asado", desc: "Heavy iron followed immediately by slow-cooked Uruguayan protein—maximum recovery, zero guilt." },
+      "Do+Gy": { name: "Stoic Hypertrophy", desc: "Lifting heavy while contemplating nineteenth-century existential suffering; unexpectedly peaceful." },
+      "Al+Do": { name: "Moral Worldbuilding", desc: "Psychological realism fused with hard magic systems—900 pages long and mathematically consistent." },
+      "Gy+Sq": { name: "Active Procrastination", desc: "Escaped tedious admin work by hitting a personal record at the gym. Technically productive." }
     };
 
     const CURATED_PAIRS = [
-      ["Eu", "Jp"], ["Pr", "Sq"], ["As", "Br"], ["Mb", "Ru"], ["Hy", "Tp"], ["Gn", "Rp"]
+      ["As", "Gy"], ["Do", "Ru"], ["Eu", "Jp"], ["Pr", "Sq"], ["Hy", "Tp"], ["Gn", "Rp"]
     ];
 
     const byNum = Object.fromEntries(ELEMENTS.map(e => [e.num, e]));
     const bySym = Object.fromEntries(ELEMENTS.map(e => [e.sym, e]));
 
-    // Precompute unique undirected bond pairs
+    // Unique undirected bond pairs
     const UNIQUE_BONDS = [];
     const seenBond = new Set();
     ELEMENTS.forEach(el => {
@@ -1413,13 +1432,12 @@
       });
     });
 
-    // Orbital Geometry (Center 440, 440 inside 880x880)
+    // Orbital Geometry (Center 440, 440 inside 880x880 — 4 Period Rings + Outer Linguistic Halo)
     const CX = 440, CY = 440;
-    const RADII = { p1: 112, p2: 202, p3: 292, f: 378, horizon: 424 };
+    const RADII = { p1: 102, p2: 174, p3: 246, p4: 318, f: 386, horizon: 428 };
     const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
     function spokeDeg(group) {
-      // Symmetrical across 12 o'clock: Group I = -67.5°, Group VIII = -112.5° (247.5°)
       return -67.5 + (group - 1) * 45;
     }
 
@@ -1433,14 +1451,14 @@
       if (el.fRow) {
         ORB_POS[el.sym] = polar(RADII.f, el.haloDeg);
       } else {
-        const r = el.period === 1 ? RADII.p1 : el.period === 2 ? RADII.p2 : RADII.p3;
+        const r = el.period === 1 ? RADII.p1 : el.period === 2 ? RADII.p2 : el.period === 3 ? RADII.p3 : RADII.p4;
         ORB_POS[el.sym] = polar(r, spokeDeg(el.group));
       }
     });
 
     // State
-    let activeView = "orbital"; // orbital | grid
-    let selectedNum = 23;
+    let activeView = "orbital";
+    let selectedNum = 25; // Eu
     let activeCategory = null;
     let activeLens = "standard";
     let tedium = 15;
@@ -1487,7 +1505,6 @@
       const isVol = activeLens === "volatility";
       const t = val / 100;
       if (isVol) {
-        // Blend paper (#FBF9F4) toward muted oxblood tint
         const r = Math.round(251 - t * 48);
         const g = Math.round(249 - t * 88);
         const b = Math.round(244 - t * 86);
@@ -1501,45 +1518,46 @@
 
     // ===================== RENDER ORBITAL VIEW =====================
     function renderOrbital() {
-      // 1. Concentric Astrolabe Rings + Horizon
       let svg = `
         <circle cx="${CX}" cy="${CY}" r="${RADII.horizon}" fill="none" stroke="#151311" stroke-width="0.9" opacity="0.75"/>
         <circle cx="${CX}" cy="${CY}" r="${RADII.horizon - 5}" fill="none" stroke="#DCD6CA" stroke-width="0.6"/>
         <circle cx="${CX}" cy="${CY}" r="${RADII.f}" fill="none" stroke="#DCD6CA" stroke-width="0.9" stroke-dasharray="3 4"/>
-        <circle cx="${CX}" cy="${CY}" r="${RADII.p3}" fill="none" stroke="#DCD6CA" stroke-width="0.9"/>
-        <circle cx="${CX}" cy="${CY}" r="${RADII.p2}" fill="none" stroke="#DCD6CA" stroke-width="0.9"/>
-        <circle cx="${CX}" cy="${CY}" r="${RADII.p1}" fill="none" stroke="#DCD6CA" stroke-width="0.9"/>
+        <circle cx="${CX}" cy="${CY}" r="${RADII.p4}" fill="none" stroke="#DCD6CA" stroke-width="0.85"/>
+        <circle cx="${CX}" cy="${CY}" r="${RADII.p3}" fill="none" stroke="#DCD6CA" stroke-width="0.85"/>
+        <circle cx="${CX}" cy="${CY}" r="${RADII.p2}" fill="none" stroke="#DCD6CA" stroke-width="0.85"/>
+        <circle cx="${CX}" cy="${CY}" r="${RADII.p1}" fill="none" stroke="#DCD6CA" stroke-width="0.85"/>
       `;
 
-      // Highlighted Fluency arc (top/right/bottom: -90° to 90°) on f-ring
+      // Fluency arc highlight on outer f-ring
       const fTop = polar(RADII.f, -90);
       const fBot = polar(RADII.f, 90);
       svg += `<path d="M ${fTop.x.toFixed(1)} ${fTop.y.toFixed(1)} A ${RADII.f} ${RADII.f} 0 0 1 ${fBot.x.toFixed(1)} ${fBot.y.toFixed(1)}" fill="none" stroke="#BDB5A5" stroke-width="1"/>`;
 
-      // 2. Eight Radial Spokes (Groups I–VIII) + Roman Labels
+      // Radial Spokes (Groups I–VIII)
       for (let g = 1; g <= 8; g++) {
         const deg = spokeDeg(g);
-        const pIn = polar(64, deg);
-        const pOut = polar(RADII.p3 + 34, deg);
-        const pLbl = polar(RADII.horizon - 17, deg);
+        const pIn = polar(56, deg);
+        const pOut = polar(RADII.p4 + 28, deg);
+        const pLbl = polar(RADII.horizon - 15, deg);
         svg += `
           <line x1="${pIn.x.toFixed(1)}" y1="${pIn.y.toFixed(1)}" x2="${pOut.x.toFixed(1)}" y2="${pOut.y.toFixed(1)}" stroke="#DCD6CA" stroke-width="0.75"/>
-          <text x="${pLbl.x.toFixed(1)}" y="${(pLbl.y + 3.5).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#857E72" letter-spacing="0.08em">${ROMAN[g]}</text>
+          <text x="${pLbl.x.toFixed(1)}" y="${(pLbl.y + 3.5).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#857E72" letter-spacing="0.08em">${ROMAN[g]}</text>
         `;
       }
 
-      // Period Ring Micro-Labels along vertical axis (south-ish offset)
+      // Period Ring Micro-Labels along north axis
       svg += `
-        <text x="${CX}" y="${CY - RADII.p1 + 12}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#857E72" letter-spacing="0.1em">P1</text>
-        <text x="${CX}" y="${CY - RADII.p2 + 12}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#857E72" letter-spacing="0.1em">P2</text>
-        <text x="${CX}" y="${CY - RADII.p3 + 12}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#857E72" letter-spacing="0.1em">P3</text>
-        <text x="${CX + 265}" y="${CY - 294}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#857E72" letter-spacing="0.1em">FLUENCY HALO</text>
-        <text x="${CX - 282}" y="${CY - 282}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#857E72" letter-spacing="0.1em">RABBIT-HOLE</text>
+        <text x="${CX}" y="${CY - RADII.p1 + 11}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.2" fill="#857E72" letter-spacing="0.1em">P1</text>
+        <text x="${CX}" y="${CY - RADII.p2 + 11}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.2" fill="#857E72" letter-spacing="0.1em">P2</text>
+        <text x="${CX}" y="${CY - RADII.p3 + 11}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.2" fill="#857E72" letter-spacing="0.1em">P3</text>
+        <text x="${CX}" y="${CY - RADII.p4 + 11}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.2" fill="#857E72" letter-spacing="0.1em">P4</text>
+        <text x="${CX + 275}" y="${CY - 302}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.2" fill="#857E72" letter-spacing="0.1em">FLUENCY HALO</text>
+        <text x="${CX - 285}" y="${CY - 294}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.2" fill="#857E72" letter-spacing="0.1em">RABBIT-HOLE</text>
       `;
 
-      // 3. Curved Geodesic Bond Chords (pulled toward center like Poincaré chords)
+      // Geodesic Bond Chords
       svg += `<g id="bondLayer">`;
-      UNIQUE_BONDS.forEach(([aSym, bSym, key]) => {
+      UNIQUE_BONDS.forEach(([aSym, bSym]) => {
         const a = ORB_POS[aSym];
         const b = ORB_POS[bSym];
         const midX = (a.x + b.x) / 2;
@@ -1550,18 +1568,18 @@
       });
       svg += `</g>`;
 
-      // 4. Center Nucleus (Live Astrolabe Readout)
+      // Center Nucleus
       svg += `
         <g id="centerNucleus" style="cursor:pointer;">
-          <circle cx="${CX}" cy="${CY}" r="54" fill="#FBF9F4" stroke="#151311" stroke-width="0.9"/>
-          <circle cx="${CX}" cy="${CY}" r="47" fill="none" stroke="#DCD6CA" stroke-width="0.7" stroke-dasharray="2 3"/>
-          <text id="nucTop" x="${CX}" y="${CY - 15}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#857E72" letter-spacing="0.08em">κ = −1</text>
-          <text id="nucMain" x="${CX}" y="${CY + 5}" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="15.5" font-weight="500" fill="#151311">Santi</text>
-          <text id="nucSub" x="${CX}" y="${CY + 22}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" fill="#5C564D">26 ELEMENTS</text>
+          <circle cx="${CX}" cy="${CY}" r="48" fill="#FBF9F4" stroke="#151311" stroke-width="0.9"/>
+          <circle cx="${CX}" cy="${CY}" r="42" fill="none" stroke="#DCD6CA" stroke-width="0.7" stroke-dasharray="2 3"/>
+          <text id="nucTop" x="${CX}" y="${CY - 13}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" fill="#857E72" letter-spacing="0.08em">κ = −1</text>
+          <text id="nucMain" x="${CX}" y="${CY + 5}" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="15" font-weight="500" fill="#151311">Santi</text>
+          <text id="nucSub" x="${CX}" y="${CY + 20}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.4" fill="#5C564D">28 ELEMENTS</text>
         </g>
       `;
 
-      // 5. Compact Circular Element Nodes (radius = 25)
+      // Circular Element Nodes (radius = 23)
       svg += `<g id="nodeLayer">`;
       ELEMENTS.forEach(el => {
         const p = ORB_POS[el.sym];
@@ -1582,13 +1600,13 @@
 
         svg += `
           <g class="${cls.join(" ")}" data-num="${el.num}" data-sym="${el.sym}" role="button" tabindex="0" aria-label="${el.name}">
-            ${el.sym === "Sq" ? `<circle class="sq-pulse-ring" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="26"/>` : ""}
-            <circle class="node-ring" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="25" fill="${fill}" stroke="#BDB5A5" stroke-width="1"/>
-            <text x="${(p.x - 9).toFixed(1)}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.2" fill="#857E72">${el.num}</text>
-            ${phaseInnerSVG(el.phase, +(p.x + 10).toFixed(1), +(p.y - 13.5).toFixed(1))}
-            <text x="${p.x.toFixed(1)}" y="${(p.y + 4.5).toFixed(1)}" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16.5" font-weight="500" fill="#151311">${el.sym}</text>
-            <text x="${p.x.toFixed(1)}" y="${(p.y + 15.5).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.4" fill="#5C564D">${subText}</text>
-            <circle cx="${p.x.toFixed(1)}" cy="${(p.y + 21.5).toFixed(1)}" r="2" fill="${catColor}"/>
+            ${el.sym === "Sq" ? `<circle class="sq-pulse-ring" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="24"/>` : ""}
+            <circle class="node-ring" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="23" fill="${fill}" stroke="#BDB5A5" stroke-width="1"/>
+            <text x="${(p.x - 8.5).toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.8" fill="#857E72">${el.num}</text>
+            ${phaseInnerSVG(el.phase, +(p.x + 9).toFixed(1), +(p.y - 12).toFixed(1))}
+            <text x="${p.x.toFixed(1)}" y="${(p.y + 4).toFixed(1)}" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="15.5" font-weight="500" fill="#151311">${el.sym}</text>
+            <text x="${p.x.toFixed(1)}" y="${(p.y + 14).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6" fill="#5C564D">${subText}</text>
+            <circle cx="${p.x.toFixed(1)}" cy="${(p.y + 19.5).toFixed(1)}" r="1.9" fill="${catColor}"/>
           </g>
         `;
       });
@@ -1596,7 +1614,6 @@
 
       orbitalSvg.innerHTML = svg;
 
-      // Bind Orbital Hover (Bond Chords + Center Readout) & Click
       const nodes = orbitalSvg.querySelectorAll(".orb-node");
       const bonds = orbitalSvg.querySelectorAll(".bond-path");
       const nucTop = document.getElementById("nucTop");
@@ -1609,7 +1626,7 @@
           bonds.forEach(b => b.classList.remove("bond-active"));
           nucTop.textContent = "κ = −1";
           nucMain.textContent = "Santi";
-          nucSub.textContent = "26 ELEMENTS";
+          nucSub.textContent = "28 ELEMENTS";
           return;
         }
         const el = bySym[sym];
@@ -1629,7 +1646,7 @@
         });
 
         nucTop.textContent = `NO. ${String(el.num).padStart(2, "0")} · ${PHASES[el.phase].label.toUpperCase()}`;
-        nucMain.textContent = el.name.length > 11 ? el.name.slice(0, 10) + "…" : el.name;
+        nucMain.textContent = el.name.length > 10 ? el.name.slice(0, 9) + "…" : el.name;
         nucSub.textContent = `${el.mass.toUpperCase()} · ${el.bonds.length} BONDS`;
       }
 
@@ -1654,11 +1671,10 @@
         focusSym(byNum[selectedNum].sym);
       }
 
-      // Render compact orbital "How to Read" strip
       orbitalGuide.innerHTML = `
         <div class="orbital-guide-group">
           <span class="guide-kicker">How to Read</span>
-          <span>Rings: P1&ndash;P3 + Linguistic Halo</span>
+          <span>Rings: P1&ndash;P4 + Linguistic Halo</span>
           <span>&middot;</span>
           <span>Spokes: Groups I&ndash;VIII</span>
           <span>&middot;</span>
@@ -1680,7 +1696,7 @@
         <div class="how-to-read">
           <svg class="htr-svg" viewBox="0 0 340 94" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="128" y="8" width="80" height="78" rx="3" fill="#FBF9F4" stroke="#151311" stroke-width="1"/>
-            <text x="135" y="21" font-family="IBM Plex Mono, monospace" font-size="8" fill="#5C564D">23</text>
+            <text x="135" y="21" font-family="IBM Plex Mono, monospace" font-size="8" fill="#5C564D">25</text>
             <circle cx="199" cy="18" r="2.8" fill="#151311"/>
             <text x="135" y="51" font-family="Newsreader, Georgia, serif" font-size="24" font-weight="500" fill="#151311">Eu</text>
             <text x="135" y="68" font-family="Inter, sans-serif" font-size="8.2" font-weight="500" fill="#151311">Euskarite</text>
@@ -1767,7 +1783,7 @@
 
     function renderGrid() {
       let html = "";
-      for (let p = 1; p <= 3; p++) {
+      for (let p = 1; p <= 4; p++) {
         html += `<div class="period-num">${p}</div>`;
         if (p === 1) {
           const g1 = ELEMENTS.find(e => e.period === 1 && e.group === 1);
@@ -1949,10 +1965,10 @@
 
       if (sheetTab === "overview") {
         sheetBody.innerHTML = `
-          <div class="sheet-kicker"><span>Monograph Summary</span><span>Plate IV</span></div>
+          <div class="sheet-kicker"><span>Monograph Summary</span><span>Plate V</span></div>
           <div class="specimen-title">
             <h2>The Unintentional Polymath</h2>
-            <div class="specimen-sub">26 Elements &middot; Astrolabe &amp; Grid</div>
+            <div class="specimen-sub">28 Elements &middot; Astrolabe &amp; Grid</div>
           </div>
           <div class="overview-stats">
             <div class="ov-card"><div class="val">5</div><div class="lbl">Working Languages</div></div>
@@ -1961,7 +1977,7 @@
             <div class="ov-card"><div class="val">0.00</div><div class="lbl">Guaraní Yield</div></div>
           </div>
           <p class="specimen-notes">
-            Remarkably stable when given a hard problem, circular geometry, and zero tedium. Expose the specimen to low-value admin work, however, and <strong>Sidequestium (Sq)</strong> triggers a rapid cascade toward hyperbolic manifolds, semiconductor earnings, or comparative linguistics.
+            Remarkably stable when given a hard problem, circular geometry, heavy iron, and zero tedium. Expose the specimen to low-value admin work, however, and <strong>Sidequestium (Sq)</strong> triggers a rapid cascade toward hyperbolic manifolds, semiconductor earnings, or comparative linguistics.
           </p>
           <div class="sheet-actions">
             <button class="btn-primary" id="ovPrintBtn" type="button">Print Archival Plate</button>
