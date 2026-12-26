@@ -3,1054 +3,1668 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Periodic Table of Santi — The Unintentional Polymath</title>
-
-  <!-- Google Fonts: Newsreader (Editorial Serif), Inter (Clean Sans), IBM Plex Mono (Technical Metadata) -->
+  <title>The Periodic Table of Santi — v2.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
-    rel="stylesheet"
-  />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cotton: '#F5F1E8',
-            paper: '#FAF8F3',
-            stone: '#D8D2C5',
-            gall: '#141210',
-            graphite: '#2D2A26',
-            oxblood: '#7A1C1C',
-          },
-          fontFamily: {
-            serif: ['Newsreader', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['IBM Plex Mono', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
-    body {
-      background-color: #F5F1E8;
-      color: #141210;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+    :root {
+      --bg: #F5F1E8;
+      --paper: #FAF8F3;
+      --paper-hover: #FFFDF9;
+      --stone: #D8D2C5;
+      --stone-strong: #B9B09E;
+      --ink: #141210;
+      --ink-muted: #5A544B;
+      --ink-soft: #7E776B;
+      --oxblood: #7A1C1C;
+      --oxblood-soft: rgba(122, 28, 28, 0.10);
+
+      /* Archival category accents */
+      --cat-core: #2D4A3E;
+      --cat-stem: #2C4257;
+      --cat-work: #5C4738;
+      --cat-gear: #6B532E;
+      --cat-sound: #7A1C1C;
+      --cat-fluent: #3B4E6B;
+      --cat-rabbit: #5E3A58;
+      --cat-volatile: #8C2D19;
+      --cat-void: #6E6A63;
     }
 
-    /* Custom Range Slider (Strictly Circular Thumb) */
-    input[type='range'].editorial-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      background: #D8D2C5;
-      height: 3px;
-      border-radius: 9999px;
-      outline: none;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    input[type='range'].editorial-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 9999px;
-      background: #7A1C1C;
-      border: 2px solid #FAF8F3;
-      box-shadow: 0 0 0 1px #7A1C1C;
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Subtle archival paper grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: radial-gradient(var(--ink) 0.6px, transparent 0.6px);
+      background-size: 16px 16px;
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 28px 28px 64px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--stone);
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .emblem-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      display: grid;
+      place-items: center;
       cursor: pointer;
-      transition: transform 150ms ease;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
     }
-    input[type='range'].editorial-slider::-webkit-slider-thumb:hover {
+
+    .emblem-btn:hover {
+      transform: scale(1.05);
+      border-color: var(--oxblood);
+      background: var(--paper-hover);
+    }
+
+    .emblem-btn svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .title-group h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .title-group .subtitle {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Header Controls: Tedium + Reaction Toggle */
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .tedium-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--paper);
+      border: 1px solid var(--stone);
+      border-radius: 999px;
+      padding: 8px 16px;
+    }
+
+    .tedium-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .tedium-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 115px;
+      height: 4px;
+      background: var(--stone);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .tedium-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--oxblood);
+      border: 2px solid var(--paper);
+      box-shadow: 0 0 0 1px var(--oxblood);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .tedium-slider::-webkit-slider-thumb:hover {
       transform: scale(1.15);
     }
-    input[type='range'].editorial-slider::-moz-range-thumb {
-      width: 16px;
-      height: 16px;
-      border-radius: 9999px;
-      background: #7A1C1C;
-      border: 2px solid #FAF8F3;
-      box-shadow: 0 0 0 1px #7A1C1C;
+
+    .tedium-val {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      min-width: 36px;
+      text-align: right;
+      color: var(--ink);
+    }
+
+    .tedium-val.high {
+      color: var(--oxblood);
+    }
+
+    .mode-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
     }
 
-    /* Element Tile Transitions */
-    .element-tile {
-      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 200ms ease,
-                  box-shadow 200ms ease,
-                  opacity 260ms ease,
-                  background-color 200ms ease;
+    .mode-btn .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ink-soft);
+      transition: background-color 0.2s ease;
     }
-    .element-tile:hover {
+
+    .mode-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .mode-btn.active .dot {
+      background: #E07A5F;
+    }
+
+    .mode-btn:hover:not(.active) {
+      border-color: var(--oxblood);
+      color: var(--oxblood);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stone);
+      background: var(--paper);
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill .swatch {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--ink-muted);
+      color: var(--ink);
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .tedium-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      background: var(--oxblood-soft);
+      border: 1px solid rgba(122, 28, 28, 0.25);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--oxblood);
+    }
+
+    .tedium-banner.visible {
+      display: flex;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 370px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Periodic Table Container */
+    .table-stage {
+      min-width: 0;
+    }
+
+    .group-headers {
+      display: grid;
+      grid-template-columns: 28px repeat(8, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+      text-align: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.08em;
+    }
+
+    .period-grid {
+      display: grid;
+      grid-template-columns: 28px repeat(8, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .period-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+    }
+
+    /* Element Tile */
+    .tile {
+      position: relative;
+      aspect-ratio: 1 / 1.06;
+      background: var(--paper);
+      border: 1px solid var(--stone);
+      border-radius: 6px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.25s ease, filter 0.25s ease;
+      overflow: hidden;
+    }
+
+    .tile::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--tile-accent, var(--ink));
+      opacity: 0.75;
+    }
+
+    .tile:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px -6px rgba(20, 18, 16, 0.12);
-    }
-    .element-tile.is-selected {
-      border-color: #7A1C1C;
-      background-color: #FAF8F3;
-      box-shadow: 0 0 0 1.5px #7A1C1C, 0 8px 20px -8px rgba(122, 28, 28, 0.22);
-    }
-    .element-tile.is-reactant {
-      border-color: #141210;
-      box-shadow: 0 0 0 1.5px #141210, 0 6px 16px -6px rgba(20, 18, 16, 0.18);
-    }
-    .element-tile.is-dimmed {
-      opacity: 0.25;
-    }
-    .element-tile.is-dimmed:hover {
-      opacity: 0.7;
+      background: var(--paper-hover);
+      border-color: var(--ink-muted);
+      box-shadow: 0 6px 16px rgba(20, 18, 16, 0.07);
+      z-index: 2;
     }
 
-    /* Tedium Index Dynamic States */
-    @keyframes oxbloodPulse {
+    .tile.selected {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 1.5px var(--ink), 0 8px 20px rgba(20, 18, 16, 0.10);
+      background: var(--paper-hover);
+      z-index: 3;
+    }
+
+    .tile.in-reaction {
+      border-color: var(--oxblood);
+      box-shadow: 0 0 0 1.5px var(--oxblood);
+    }
+
+    .tile.dimmed {
+      opacity: 0.28;
+      filter: grayscale(0.4);
+    }
+
+    .tile.tedium-dim {
+      opacity: 0.36;
+      filter: saturate(0.35);
+    }
+
+    .tile.escape-glow {
+      border-color: var(--tile-accent);
+      box-shadow: 0 0 0 1.5px var(--tile-accent), 0 0 18px rgba(44, 66, 87, 0.16);
+      background: var(--paper-hover);
+    }
+
+    .tile.sq-alert {
+      border-color: var(--oxblood);
+      animation: sqPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes sqPulse {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(122, 28, 28, 0.45), 0 0 0 1px #7A1C1C;
+        box-shadow: 0 0 0 1px var(--oxblood), 0 0 0 0 rgba(122, 28, 28, 0.35);
       }
       50% {
-        box-shadow: 0 0 0 8px rgba(122, 28, 28, 0), 0 0 0 2px #7A1C1C;
+        box-shadow: 0 0 0 1.5px var(--oxblood), 0 0 0 7px rgba(122, 28, 28, 0);
       }
     }
-    .tedium-sq-alert {
-      animation: oxbloodPulse var(--pulse-speed, 1.8s) infinite ease-in-out;
-      border-color: #7A1C1C !important;
-      background-color: #FAF3EE !important;
-    }
-    .tedium-escape-glow {
-      border-color: #9A3412 !important;
-      box-shadow: 0 0 0 1px rgba(154, 52, 18, 0.4), 0 4px 14px -4px rgba(154, 52, 18, 0.18);
+
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--ink-soft);
     }
 
-    /* Orbital Animation */
-    @keyframes orbitSpin {
+    .tile-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--tile-accent, var(--ink));
+      opacity: 0.85;
+    }
+
+    .tile-symbol {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .tile-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .tile-name {
+      font-size: 0.66rem;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tile-mass {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .spacer {
+      pointer-events: none;
+    }
+
+    /* Center Table Legend Callout inside Period 1 gap */
+    .period-callout {
+      grid-column: 3 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
+      border: 1px dashed var(--stone-strong);
+      border-radius: 6px;
+      background: rgba(250, 248, 243, 0.55);
+      gap: 14px;
+    }
+
+    .callout-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--stone-strong);
+      display: grid;
+      place-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .callout-text {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Detached Two-Row f-Block */
+    .fblock-wrapper {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--stone);
+    }
+
+    .fblock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      padding-left: 36px;
+    }
+
+    .fblock-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .fblock-sub {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    .fblock-row {
+      display: grid;
+      grid-template-columns: 28px repeat(8, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: stretch;
+    }
+
+    .series-tag {
+      grid-column: 2 / 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 10px;
+      border-left: 2px solid var(--stone-strong);
+    }
+
+    .series-tag strong {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+
+    .series-tag span {
+      font-size: 0.68rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    /* Inspector Panel */
+    .inspector {
+      position: sticky;
+      top: 24px;
+      background: var(--paper);
+      border: 1px solid var(--stone);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 10px 28px rgba(20, 18, 16, 0.04);
+    }
+
+    .inspector-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--stone);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.64rem;
+    }
+
+    .cat-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    /* Bohr Model Box */
+    .bohr-stage {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--stone);
+      margin-bottom: 16px;
+    }
+
+    .bohr-svg {
+      width: 94px;
+      height: 94px;
+      flex-shrink: 0;
+    }
+
+    @keyframes spinCW {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
+
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
     .orbit-ring {
-      transform-origin: 60px 60px;
-      animation: orbitSpin var(--orbit-duration, 10s) linear infinite;
-    }
-    .orbit-ring-reverse {
-      transform-origin: 60px 60px;
-      animation: orbitSpin var(--orbit-duration, 14s) linear infinite reverse;
+      transform-origin: 50px 50px;
     }
 
-    /* Subtle Fade In */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade {
-      animation: fadeIn 200ms ease-out forwards;
+    .el-heading h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
     }
 
-    /* Scrollbar Styling for Horizontal Table Scroll on Small Screens */
-    .table-scroll::-webkit-scrollbar {
-      height: 6px;
+    .el-heading .meta-line {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-top: 5px;
     }
-    .table-scroll::-webkit-scrollbar-track {
-      background: #F5F1E8;
-      border-radius: 9999px;
+
+    .stability-bar-wrap {
+      margin-top: 10px;
     }
-    .table-scroll::-webkit-scrollbar-thumb {
-      background: #D8D2C5;
-      border-radius: 9999px;
+
+    .stability-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .stability-track {
+      height: 4px;
+      background: var(--stone);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stability-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--ink);
+      transition: width 0.3s ease;
+    }
+
+    .notes-block {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .bonds-section {
+      border-top: 1px solid var(--stone);
+      padding-top: 14px;
+      margin-bottom: 16px;
+    }
+
+    .section-micro {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    .bond-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .bond-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stone);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .bond-pill:hover {
+      border-color: var(--ink);
+      background: var(--paper-hover);
+    }
+
+    .inspector-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      flex: 1;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      cursor: pointer;
+      transition: opacity 0.18s ease, background-color 0.18s ease;
+    }
+
+    .action-btn:hover {
+      opacity: 0.88;
+    }
+
+    .action-btn.secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--stone-strong);
+      flex: 0 0 auto;
+    }
+
+    .action-btn.secondary:hover {
+      border-color: var(--ink);
+      opacity: 1;
+    }
+
+    /* Reaction Chamber Panel */
+    .reaction-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--stone);
+    }
+
+    .reaction-slots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .r-slot {
+      flex: 1;
+      height: 46px;
+      border-radius: 8px;
+      border: 1px dashed var(--stone-strong);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .r-slot.filled {
+      border-style: solid;
+      border-color: var(--ink);
+      background: var(--paper-hover);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .r-plus {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--ink-soft);
+    }
+
+    .reaction-output {
+      padding: 13px 14px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--stone);
+    }
+
+    .reaction-output.synthesized {
+      border-color: var(--oxblood);
+      background: rgba(122, 28, 28, 0.045);
+    }
+
+    .reaction-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--oxblood);
+      margin-bottom: 4px;
+    }
+
+    .reaction-formula {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+
+    .reaction-desc {
+      font-size: 0.84rem;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    /* Overview Stats */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0 16px;
+    }
+
+    .stat-card {
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--stone);
+    }
+
+    .stat-card .num {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .stat-card .lbl {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.64rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .kbd-hint {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--stone);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--ink-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      border: 1px solid var(--stone-strong);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .inspector {
+        position: static;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .app-shell {
+        padding: 18px 14px 48px;
+      }
+      .table-scroll {
+        overflow-x: auto;
+        padding-bottom: 10px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .table-inner {
+        min-width: 680px;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans text-gall selection:bg-oxblood selection:text-paper">
-
-  <!-- MASTHEAD & LIVE ENVIRONMENT CONTROLS -->
-  <header class="border-b border-stone bg-cotton/95 backdrop-blur-sm sticky top-0 z-30">
-    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-
-        <!-- Left: Circular Archival Emblem & Title -->
-        <div class="flex items-center gap-3.5">
-          <button
-            id="emblemResetBtn"
-            type="button"
-            title="Reset Selection (Esc)"
-            class="group flex-shrink-0 w-11 h-11 rounded-full border border-stone bg-paper flex items-center justify-center hover:border-oxblood transition-colors focus:outline-none focus:ring-1 focus:ring-oxblood"
-          >
-            <svg viewBox="0 0 40 40" class="w-7 h-7 text-gall group-hover:text-oxblood transition-colors" fill="none" stroke="currentColor" stroke-width="1.2">
-              <circle cx="20" cy="20" r="15" />
-              <circle cx="20" cy="20" r="9" stroke-dasharray="2 2.5" />
-              <circle cx="20" cy="20" r="3" fill="currentColor" stroke="none" />
-              <circle cx="20" cy="5" r="1.5" fill="currentColor" stroke="none" />
-            </svg>
-          </button>
-
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-oxblood font-medium">
-                Archival Specimen No. 016
-              </span>
-              <span class="w-1 h-1 rounded-full bg-stone"></span>
-              <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-graphite/70">
-                Punta del Este
-              </span>
-            </div>
-            <h1 class="font-serif text-2xl sm:text-[28px] font-medium tracking-tight text-gall leading-tight">
-              The Periodic Table of Santi
-            </h1>
-          </div>
-        </div>
-
-        <!-- Right: Live Tedium Index Slider + Reaction Mode Toggle -->
-        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
-          <!-- Tedium Index Control -->
-          <div class="flex items-center gap-3 px-3.5 py-2 rounded-full border border-stone bg-paper">
-            <div class="flex items-center gap-1.5">
-              <span id="tediumDot" class="w-2 h-2 rounded-full bg-stone transition-colors"></span>
-              <label for="tediumSlider" class="font-mono text-[11px] uppercase tracking-[0.12em] text-graphite whitespace-nowrap">
-                Tedium Index
-              </label>
-            </div>
-            <input
-              id="tediumSlider"
-              type="range"
-              min="0"
-              max="100"
-              value="0"
-              class="editorial-slider w-24 sm:w-32"
-              aria-label="Tedium Index Percentage"
-            />
-            <span id="tediumValue" class="font-mono text-xs font-semibold text-gall w-9 text-right">
-              0%
-            </span>
-          </div>
-
-          <!-- Reaction Mode Toggle -->
-          <button
-            id="reactionModeToggle"
-            type="button"
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-stone bg-paper font-mono text-xs text-graphite hover:border-oxblood transition-all"
-          >
-            <span id="reactionModeDot" class="w-2 h-2 rounded-full bg-stone"></span>
-            <span>Reaction Mode</span>
-          </button>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="brand">
+        <button class="emblem-btn" id="overviewBtn" title="Compound Overview (Esc)" aria-label="Show Compound Overview">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="16" stroke="#141210" stroke-width="1.2"/>
+            <circle cx="20" cy="20" r="9.5" stroke="#7A1C1C" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+            <circle cx="20" cy="20" r="3" fill="#141210"/>
+            <circle cx="36" cy="20" r="2.1" fill="#7A1C1C"/>
+          </svg>
+        </button>
+        <div class="title-group">
+          <h1>The Periodic Table of Santi</h1>
+          <div class="subtitle">Archival Monograph v2.0 &middot; 26 Elements &middot; Punta del Este Specimen</div>
         </div>
       </div>
 
-      <!-- Category Filter Pills + Status Bar -->
-      <div class="mt-3.5 pt-3 border-t border-stone/70 flex flex-wrap items-center justify-between gap-3">
-        <nav aria-label="Element families" class="flex flex-wrap items-center gap-1.5" id="filterBar">
-          <!-- Populated by JS -->
-        </nav>
-
-        <div id="tediumStatusBadge" class="hidden font-mono text-[11px] text-oxblood flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-oxblood animate-ping"></span>
-          <span id="tediumStatusText"></span>
+      <div class="header-controls">
+        <div class="tedium-box">
+          <label class="tedium-label" for="tediumSlider">Tedium Index</label>
+          <input type="range" id="tediumSlider" class="tedium-slider" min="0" max="100" value="15" />
+          <span class="tedium-val" id="tediumVal">15%</span>
         </div>
+        <button class="mode-btn" id="reactionModeBtn" type="button">
+          <span class="dot"></span>
+          <span>Reaction Mode</span>
+        </button>
       </div>
+    </header>
+
+    <div class="filter-bar" id="filterBar"></div>
+
+    <div class="tedium-banner" id="tediumBanner">
+      <span id="tediumStatusText"></span>
+      <span>Escape vectors highlighted</span>
     </div>
-  </header>
 
-  <!-- MAIN WORKSPACE -->
-  <main class="flex-grow max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
-    <div class="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
-
-      <!-- LEFT / CENTER: AUTHENTIC 8-COLUMN STEPPED PERIODIC TABLE -->
-      <section class="xl:col-span-8 min-w-0" aria-label="Stepped Periodic Table">
-        <div class="flex items-center justify-between mb-3">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-oxblood"></span>
-            <h2 class="font-mono text-[11px] uppercase tracking-[0.16em] text-graphite/80">
-              Main Group Matrix — Groups I–VIII &amp; Periods 1–3
-            </h2>
-          </div>
-          <span class="font-mono text-[11px] text-graphite/60 hidden sm:inline">
-            Use ← / → to step · Esc to reset
-          </span>
-        </div>
-
-        <!-- Scrollable Wrapper for Smaller Viewports -->
-        <div class="table-scroll overflow-x-auto pb-3">
-          <div class="min-w-[740px]">
-
-            <!-- Group Headers (I - VIII) -->
-            <div class="grid grid-cols-[28px_repeat(8,minmax(0,1fr))] gap-2 mb-2 text-center font-mono text-[11px] text-graphite/60">
+    <main class="workspace">
+      <section class="table-stage">
+        <div class="table-scroll">
+          <div class="table-inner">
+            <div class="group-headers">
               <div></div>
-              <div>I</div>
-              <div>II</div>
-              <div>III</div>
-              <div>IV</div>
-              <div>V</div>
-              <div>VI</div>
-              <div>VII</div>
-              <div>VIII</div>
+              <div>I</div><div>II</div><div>III</div><div>IV</div>
+              <div>V</div><div>VI</div><div>VII</div><div>VIII</div>
             </div>
 
-            <!-- Main 3 Periods Grid (Rows 1-3, Cols 1-8 + Period Number Column) -->
-            <div id="mainPeriodicGrid" class="grid grid-cols-[28px_repeat(8,minmax(0,1fr))] gap-2">
-              <!-- Populated by JS -->
-            </div>
+            <div class="period-grid" id="mainGrid"></div>
 
-            <!-- Detached f-Block Row: Linguistic Isotopes — Rare Earths -->
-            <div class="mt-6 pt-5 border-t border-dashed border-stone">
-              <div class="grid grid-cols-[28px_repeat(8,minmax(0,1fr))] gap-2 items-center" id="fBlockGrid">
-                <!-- Populated by JS -->
+            <div class="fblock-wrapper">
+              <div class="fblock-header">
+                <div class="fblock-title">f-Block &middot; Linguistic Isotopes</div>
+                <div class="fblock-sub">Fluency Series (Lanthanides) &amp; Rabbit-Hole Series (Actinides)</div>
               </div>
+              <div id="fblockGrid"></div>
             </div>
-
           </div>
         </div>
       </section>
 
-      <!-- RIGHT: STICKY INSPECTOR + REACTION CHAMBER -->
-      <aside class="xl:col-span-4 xl:sticky xl:top-36 space-y-5" aria-label="Element Inspector and Reaction Chamber">
+      <aside class="inspector" id="inspectorPanel"></aside>
+    </main>
+  </div>
 
-        <!-- Panel 1: Element Inspector with Animated Circular Bohr Model -->
-        <div id="inspectorPanel" class="bg-paper border border-stone rounded-2xl p-5 sm:p-6 shadow-sm">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Panel 2: Interactive Reaction Chamber -->
-        <div id="reactionChamberPanel" class="bg-paper border border-stone rounded-2xl p-5 sm:p-6 shadow-sm">
-          <!-- Populated by JS -->
-        </div>
-
-      </aside>
-    </div>
-  </main>
-
-  <!-- EDITORIAL COLOPHON FOOTER -->
-  <footer class="border-t border-stone bg-paper/60 mt-10">
-    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-7">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-        <div class="md:col-span-3 flex items-center gap-3">
-          <div class="w-7 h-7 rounded-full border border-stone flex items-center justify-center flex-shrink-0">
-            <div class="w-2 h-2 rounded-full bg-oxblood"></div>
-          </div>
-          <div>
-            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-oxblood">Colophon</p>
-            <p class="font-serif text-sm font-medium text-gall">The Unintentional Polymath</p>
-          </div>
-        </div>
-        <div class="md:col-span-9">
-          <p class="font-serif text-sm leading-relaxed text-graphite">
-            Remarkably stable when given a hard problem, a clean aesthetic, and zero tedium. Expose to low-value busywork and <span class="font-mono text-xs text-oxblood">Sidequestium</span> immediately triggers a chain reaction comparing Japanese pitch accent to Basque morphology while a Casio fx-CG50 sits patiently on the desk.
-          </p>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- APPLICATION SCRIPT -->
   <script>
-    // =========================================================================
-    // 1. FAMILIES & COLOR TOKENS (Strictly Circular Indicators)
-    // =========================================================================
-    const FAMILIES = [
-      { id: 'All', label: 'All', dotClass: 'bg-gall' },
-      { id: 'Foundational', label: 'Foundational', dotClass: 'bg-oxblood' },
-      { id: 'Intellectual', label: 'Intellectual', dotClass: 'bg-slate-700' },
-      { id: 'Craft & Work', label: 'Craft & Work', dotClass: 'bg-emerald-800' },
-      { id: 'Gear & Style', label: 'Gear & Style', dotClass: 'bg-amber-800' },
-      { id: 'Linguistic Isotopes', label: 'Linguistic Isotopes', dotClass: 'bg-indigo-800' },
-      { id: 'Noble / Volatile', label: 'Noble / Volatile', dotClass: 'bg-stone border border-graphite/60' },
-    ];
+    const CATEGORIES = {
+      all:      { label: "All (26)",         color: "#141210" },
+      core:     { label: "Core & Daily",     color: "#2D4A3E" },
+      stem:     { label: "STEM & Mind",      color: "#2C4257" },
+      work:     { label: "Craft & Work",     color: "#5C4738" },
+      gear:     { label: "Aesthetics & Gear",color: "#6B532E" },
+      sound:    { label: "Sound & Lore",     color: "#7A1C1C" },
+      fluent:   { label: "Fluency Series",   color: "#3B4E6B" },
+      rabbit:   { label: "Rabbit-Hole",      color: "#5E3A58" },
+      volatile: { label: "Volatile / Void",  color: "#8C2D19" }
+    };
 
-    const FAMILY_DOT_MAP = Object.fromEntries(FAMILIES.map((f) => [f.id, f.dotClass]));
-
-    // =========================================================================
-    // 2. AUTHENTIC STEPPED PERIODIC TABLE DATASET
-    // =========================================================================
     const ELEMENTS = [
-      // Period 1
+      // Period 1 (Groups I & VIII)
       {
-        number: 1, symbol: 'Br', name: 'Brunium', mass: '100% Good Boy',
-        family: 'Foundational', period: 1, col: 1, block: 'main',
-        stability: 'Absolute', stabilityScore: 5, orbitSpeed: 18, shells: [1, 2],
-        notes: 'The foundational element. Everything orbits around him; stable under all conditions, especially when snacks are involved.'
+        num: 1, sym: "Br", name: "Brunium", mass: "100% Good Boy", category: "core",
+        period: 1, group: 1, stability: 100, shells: [2],
+        notes: "The foundational element. Everything orbits around him; stable under all thermodynamic conditions, especially when safe snacks are involved.",
+        bonds: ["As", "Cr", "Rp"]
       },
       {
-        number: 16, symbol: 'Gn', name: 'Guaraní-0', mass: '0.00',
-        family: 'Noble / Volatile', period: 1, col: 8, block: 'main',
-        stability: 'Theoretical Void', stabilityScore: 0, orbitSpeed: 0, shells: [0],
-        notes: 'Theoretical void element. Does not exist in your sample, regardless of how often an AI tries to synthesize it.'
-      },
-
-      // Period 2
-      {
-        number: 2, symbol: 'Eu', name: 'Euskarite', mass: 'B2 (Mintza)',
-        family: 'Foundational', period: 2, col: 1, block: 'main',
-        stability: 'High', stabilityScore: 4, orbitSpeed: 13, shells: [2, 3],
-        notes: 'High-density agglutinative element. Bonds naturally with traditional fables, mus games, and the Aurrera codebase.'
-      },
-      {
-        number: 3, symbol: 'Hy', name: 'Hyperbolium', mass: 'κ = -1',
-        family: 'Intellectual', period: 2, col: 2, block: 'main',
-        stability: 'Negatively Curved', stabilityScore: 4, orbitSpeed: 11, shells: [2, 4],
-        notes: 'Extracted from CMAT seminars and Teichmüller space. Stubbornly resists Euclidean simplification.'
-      },
-      {
-        number: 4, symbol: 'Pr', name: 'Proteum', mass: 'WY-LLC',
-        family: 'Craft & Work', period: 2, col: 5, block: 'main',
-        stability: 'High', stabilityScore: 4, orbitSpeed: 12, shells: [2, 3],
-        notes: 'Catalyzes data reliability and AI workflows. Allergic to artificial domain suffixes, unnecessary city names, and corporate fluff.'
-      },
-      {
-        number: 10, symbol: 'Ci', name: 'Circlium', mass: '2πr',
-        family: 'Craft & Work', period: 2, col: 6, block: 'main',
-        stability: 'Constant', stabilityScore: 5, orbitSpeed: 16, shells: [2, 2],
-        notes: 'Minimalist editorial geometry. Structurally incapable of forming triangular brand logos.'
-      },
-      {
-        number: 11, symbol: 'Lx', name: 'Latexin', mass: 'Overleaf',
-        family: 'Craft & Work', period: 2, col: 7, block: 'main',
-        stability: 'Rigid', stabilityScore: 4, orbitSpeed: 14, shells: [2, 5],
-        notes: 'Pure typesetting perfectionism. Will burn forty minutes fixing a cover page break rather than tolerate ugly kerning.'
-      },
-      {
-        number: 15, symbol: 'Sq', name: 'Sidequestium', mass: 'Unstable',
-        family: 'Noble / Volatile', period: 2, col: 8, block: 'main',
-        stability: 'Half-life 20m', stabilityScore: 1, orbitSpeed: 2.6, shells: [3, 6],
-        notes: 'Half-life of twenty minutes. Decays rapidly from "tedious admin work" into "checking Micron stock" or "building a new Manim demo."'
+        num: 2, sym: "Gn", name: "Guaraní-0", mass: "0.00", category: "volatile",
+        period: 1, group: 8, stability: 0, shells: [],
+        notes: "Theoretical void element. Completely absent from this specimen, regardless of how persistently an AI model tries to synthesize it.",
+        bonds: ["Rp", "Pt"]
       },
 
-      // Period 3
+      // Period 2 (Groups I–VIII)
       {
-        number: 14, symbol: 'As', name: 'Asadium', mass: 'Slow-Cooked',
-        family: 'Foundational', period: 3, col: 1, block: 'main',
-        stability: 'Exothermic', stabilityScore: 5, orbitSpeed: 15, shells: [2, 4],
-        notes: 'Primary Uruguayan fuel. Frequently co-occurs with chorizos al vino blanco, truco, and a post-gym appetite.'
+        num: 3, sym: "Hy", name: "Hyperbolium", mass: "κ = −1", category: "stem",
+        period: 2, group: 1, stability: 88, shells: [2, 3], escape: true,
+        notes: "Extracted from CMAT seminars, geodesic laminations, and Teichmüller space. Stubbornly resists Euclidean oversimplification.",
+        bonds: ["Tp", "Lx", "Mb"]
       },
       {
-        number: 13, symbol: 'Cr', name: 'Hondacrvium', mass: '2006',
-        family: 'Gear & Style', period: 3, col: 2, block: 'main',
-        stability: 'Indestructible', stabilityScore: 5, orbitSpeed: 17, shells: [2, 4],
-        notes: 'Indestructible coastal alloy. Runs indefinitely in Punta del Este without complaining.'
+        num: 4, sym: "Tp", name: "Topologium", mass: "π₁(X)", category: "stem",
+        period: 2, group: 2, stability: 90, shells: [2, 4], escape: true,
+        notes: "The Algebraic Topology, Manim, and IB/IGCSE Physics & Math core. Frequently found bonded to a Casio fx-CG50 and clean geometric intuition.",
+        bonds: ["Hy", "Lx", "En", "At"]
       },
       {
-        number: 5, symbol: 'Lp', name: 'Lespaulium', mass: 'Vintage Jr.',
-        family: 'Gear & Style', period: 3, col: 3, block: 'main',
-        stability: 'Resonant', stabilityScore: 4, orbitSpeed: 9, shells: [2, 5],
-        notes: 'Heavy mahogany resonance. Reacts loudly with J-Rock progressions, Green Day, and GarageBand amp modeling.'
+        num: 5, sym: "Pr", name: "Proteum", mass: "WY-LLC", category: "work",
+        period: 2, group: 3, stability: 86, shells: [2, 5], workDim: true,
+        notes: "Catalyzes product analytics, data reliability, and AI workflow validation. Allergic to artificial domain suffixes, unnecessary city names, and corporate fluff.",
+        bonds: ["En", "Ci", "Sc", "Sq"]
       },
       {
-        number: 6, symbol: 'Fr', name: 'Floydrosium', mass: 'High Tension',
-        family: 'Gear & Style', period: 3, col: 4, block: 'main',
-        stability: 'Temperamental', stabilityScore: 2, orbitSpeed: 4.5, shells: [3, 5],
-        notes: 'Temperamental transition metal. Demands precision to tune and punishes impatience immediately.'
+        num: 6, sym: "Lx", name: "Latexin", mass: "Overleaf", category: "work",
+        period: 2, group: 4, stability: 82, shells: [2, 6], workDim: true,
+        notes: "Pure typesetting perfectionism. Will happily burn forty minutes fixing a cover page break rather than tolerate ugly kerning.",
+        bonds: ["Hy", "Tp", "Ci", "Mb"]
       },
       {
-        number: 7, symbol: 'Mb', name: 'Montblancon', mass: 'Midnight Blue',
-        family: 'Gear & Style', period: 3, col: 5, block: 'main',
-        stability: 'Archival', stabilityScore: 5, orbitSpeed: 16, shells: [2, 3],
-        notes: 'Inked strictly in black, engraved with Le Petit Prince. Used for differential equations, Parker Jotter backups, and A1 Russian cursive.'
+        num: 7, sym: "Sc", name: "Semiconductium", mass: "NVDA / MU", category: "work",
+        period: 2, group: 5, stability: 68, shells: [2, 5, 2], escape: true,
+        notes: "Silicon-backed market-watching reflex tracking Nvidia, Micron, AMD, SanDisk, and JPMorgan. Activates spontaneously between tasks.",
+        bonds: ["Pr", "Sq", "En"]
       },
       {
-        number: 12, symbol: 'Bz', name: 'Blazerium', mass: 'Textured',
-        family: 'Gear & Style', period: 3, col: 6, block: 'main',
-        stability: 'Semi-Formal', stabilityScore: 4, orbitSpeed: 13, shells: [2, 3],
-        notes: 'Semi-formal armor. Never bonds with a full suit or a turtleneck; strictly requires an unbuttoned collared shirt.'
+        num: 8, sym: "Ci", name: "Circlium", mass: "2πr", category: "gear",
+        period: 2, group: 6, stability: 96, shells: [2, 6],
+        notes: "Minimalist editorial geometry. Structurally incapable of forming triangular brand logos under any known pressure.",
+        bonds: ["Pr", "Lx", "Bz"]
+      },
+      {
+        num: 9, sym: "Mb", name: "Montblancon", mass: "Midnight Blue", category: "gear",
+        period: 2, group: 7, stability: 95, shells: [2, 7],
+        notes: "Inked strictly in Montblanc black and engraved with Le Petit Prince. Used for differential equations, A1 Russian cursive, and backed up by Parker Jotters.",
+        bonds: ["Ru", "Hy", "Bz", "Lx"]
+      },
+      {
+        num: 10, sym: "Bz", name: "Blazerium", mass: "Textured", category: "gear",
+        period: 2, group: 8, stability: 94, shells: [2, 8],
+        notes: "Semi-formal armor. Never bonds with a full suit or a turtleneck; strictly requires an unbuttoned collared shirt.",
+        bonds: ["Mb", "Ci", "En"]
       },
 
-      // Detached f-block: Linguistic Isotopes — Rare Earths
+      // Period 3 (Groups I–VIII)
       {
-        number: 8, symbol: 'Ru', name: 'Russium', mass: 'A1 (Not C1)',
-        family: 'Linguistic Isotopes', period: 4, col: 3, block: 'f-block',
-        stability: 'Crystallizing', stabilityScore: 3, orbitSpeed: 8.5, shells: [2, 4],
-        notes: 'Currently undergoing slow, deliberate crystallization through cursive drills, Dostoevsky, and Tolstoy.'
+        num: 11, sym: "Lp", name: "Lespaulium", mass: "Vintage Jr.", category: "sound",
+        period: 3, group: 1, stability: 85, shells: [2, 6, 1],
+        notes: "Heavy mahogany resonance. Reacts loudly with J-Rock chord progressions, Green Day riffs, and GarageBand amp modeling on an M1 Mac.",
+        bonds: ["Fr", "Jp", "Al"]
       },
       {
-        number: 9, symbol: 'Eg', name: 'Hieroglyphium', mass: 'Middle',
-        family: 'Linguistic Isotopes', period: 4, col: 4, block: 'f-block',
-        stability: 'Ancient Isotope', stabilityScore: 3, orbitSpeed: 7.5, shells: [2, 5],
-        notes: 'Ancient linguistic isotope. Appears spontaneously alongside Georgian grammar and Finnegans Wake whenever you have free time.'
+        num: 12, sym: "Fr", name: "Floydrosium", mass: "High Tension", category: "sound",
+        period: 3, group: 2, stability: 44, shells: [2, 6, 2],
+        notes: "Temperamental transition metal. Demands precision to tune and punishes impatience immediately.",
+        bonds: ["Lp", "Sq"]
       },
+      {
+        num: 13, sym: "Al", name: "Allomantium", mass: "Hard Magic", category: "sound",
+        period: 3, group: 3, stability: 76, shells: [2, 7, 3], escape: true,
+        notes: "Comparative fantasy lore element spanning Mistborn, The Kingkiller Chronicle, Fullmetal Alchemist, Lord of the Rings, and Harry Potter.",
+        bonds: ["Hy", "Lp", "Jp", "Sq"]
+      },
+      {
+        num: 14, sym: "At", name: "Astrium", mass: "Deep Sky", category: "stem",
+        period: 3, group: 4, stability: 91, shells: [2, 8, 2],
+        notes: "Quiet astronomical element that governs space-exploration curiosity and subtly dictates tasteful domain naming.",
+        bonds: ["Tp", "Pr", "Ci"]
+      },
+      {
+        num: 15, sym: "Cr", name: "Hondacrvium", mass: "2006", category: "core",
+        period: 3, group: 5, stability: 98, shells: [2, 8, 3],
+        notes: "Indestructible coastal alloy. Runs indefinitely around Punta del Este without complaining.",
+        bonds: ["Br", "As"]
+      },
+      {
+        num: 16, sym: "As", name: "Asadium", mass: "Slow-Cooked", category: "core",
+        period: 3, group: 6, stability: 97, shells: [2, 8, 4],
+        notes: "Primary Uruguayan fuel. Frequently co-occurs with chorizos al vino blanco, figazza, and a post-gym appetite.",
+        bonds: ["Br", "Or", "Cr", "Rp"]
+      },
+      {
+        num: 17, sym: "Or", name: "Ordagoium", mass: "Truco / Mus", category: "core",
+        period: 3, group: 7, stability: 79, shells: [2, 8, 5],
+        notes: "Iberian and Río de la Plata card-table bluffing mechanics. High-stakes probability disguised as casual evening conversation.",
+        bonds: ["As", "Eu", "Rp"]
+      },
+      {
+        num: 18, sym: "Sq", name: "Sidequestium", mass: "Unstable", category: "volatile",
+        period: 3, group: 8, stability: 18, shells: [2, 7, 7],
+        notes: "Half-life of twenty minutes. Decays rapidly from tedious admin work into checking Micron stock, tweaking a Manim script, or comparing Basque and Japanese morphology.",
+        bonds: ["Pr", "Sc", "Ru", "Ka", "Eg"]
+      },
+
+      // f-Block Row 1: Fluency Series (Lanthanides)
+      {
+        num: 19, sym: "Rp", name: "Rioplatensium", mass: "Native", category: "fluent",
+        fRow: 1, stability: 100, shells: [2, 8, 6],
+        notes: "Native Uruguayan Spanish with effortless voseo, dry humor, and zero tolerance for sugar-coating.",
+        bonds: ["As", "Or", "Pt", "Gn"]
+      },
+      {
+        num: 20, sym: "En", name: "Anglium", mass: "C2", category: "fluent",
+        fRow: 1, stability: 98, shells: [2, 8, 6],
+        notes: "Near-native C2 structural alloy powering Proteus Analytics, IBDP Physics, and technical precision without stiffness.",
+        bonds: ["Pr", "Tp", "Bz", "Sc"]
+      },
+      {
+        num: 21, sym: "Pt", name: "Lusitanium", mass: "C2", category: "fluent",
+        fRow: 1, stability: 96, shells: [2, 8, 5],
+        notes: "High-fluency C2 Portuguese—natural enough for private tutoring and seamless code-switching across the Río de la Plata.",
+        bonds: ["Rp", "En", "Tp"]
+      },
+      {
+        num: 22, sym: "Jp", name: "Nihongium", mass: "B2", category: "fluent",
+        fRow: 1, stability: 84, shells: [2, 7, 5],
+        notes: "B2 Japanese tuned to pitch-accent ear training, Naruto J-Rock openings, and deep structural comparisons with Basque.",
+        bonds: ["Eu", "Lp", "Al"]
+      },
+      {
+        num: 23, sym: "Eu", name: "Euskarite", mass: "C1", category: "fluent",
+        fRow: 1, stability: 93, shells: [2, 8, 4],
+        notes: "High-density agglutinative C1 element. Rejects Spanish calques on contact; bonds naturally with traditional fables, mus, and the Aurrera codebase.",
+        bonds: ["Jp", "Or", "Sq"]
+      },
+
+      // f-Block Row 2: Rabbit-Hole Series (Actinides)
+      {
+        num: 24, sym: "Ru", name: "Russium", mass: "A1 (Not C1)", category: "rabbit",
+        fRow: 2, stability: 62, shells: [2, 6, 4], escape: true,
+        notes: "Currently undergoing deliberate crystallization through cursive handwriting drills, Dostoevsky, and Tolstoy.",
+        bonds: ["Mb", "Ka", "Sq"]
+      },
+      {
+        num: 25, sym: "Ka", name: "Kartvelium", mass: "Georgian", category: "rabbit",
+        fRow: 2, stability: 55, shells: [2, 6, 5], escape: true,
+        notes: "Polypersonal Caucasian isotope with a distinct script and an irresistible pull whenever travel itineraries or grammar rabbit holes appear.",
+        bonds: ["Eg", "Ru", "Eu", "Sq"]
+      },
+      {
+        num: 26, sym: "Eg", name: "Hieroglyphium", mass: "Middle", category: "rabbit",
+        fRow: 2, stability: 50, shells: [2, 5, 6], escape: true,
+        notes: "Ancient linguistic isotope. Appears spontaneously alongside Middle Egyptian triliteral roots and Finnegans Wake on quiet evenings.",
+        bonds: ["Ka", "Ru", "Hy", "Sq"]
+      }
     ];
 
-    // Ordered by atomic number for keyboard stepping
-    const ELEMENTS_BY_NUMBER = [...ELEMENTS].sort((a, b) => a.number - b.number);
-
-    // =========================================================================
-    // 3. REACTION CHAMBER RECIPES
-    // =========================================================================
-    const CUSTOM_REACTIONS = {
-      'Pr+Sq': {
-        compound: 'The 3-Hour Detour',
-        formula: 'PrSq₂',
-        summary: 'Data pipeline work halts immediately. Output: a custom Manim visualization of hyperbolic tessellations and 14 open browser tabs on Micron.'
+    const REACTIONS = {
+      "Pr+Sq": {
+        name: "The 3-Hour Detour",
+        desc: "Started auditing a data workflow; ended up comparing Manim easing curves and checking Micron earnings."
       },
-      'Fr+Lp': {
-        compound: 'Tremolo Drift',
-        formula: 'LpFr',
-        summary: 'Exothermic sonic reaction. Begins as a J-Rock riff, ends forty-five minutes later with an Allen wrench and mild existential dread.'
+      "Fr+Lp": {
+        name: "Tremolo Drift",
+        desc: "A dive-bomb that sounds glorious for four seconds and demands fifteen minutes of fine-tuning afterward."
       },
-      'Mb+Ru': {
-        compound: 'Cyrillic Flow',
-        formula: 'Mb(Ru)A₁',
-        summary: 'Midnight blue resin meets black ink. Produces surprisingly neat Russian cursive loops and a sudden urge to re-read Dostoevsky.'
+      "As+Br": {
+        name: "Punta del Este Equilibrium",
+        desc: "Maximum thermodynamic stability. Zero entropy. Bruno is stationed forty centimeters from the grill."
       },
-      'As+Br': {
-        compound: 'Punta del Este Equilibrium',
-        formula: 'BrAs∞',
-        summary: 'Lowest energy state in the known universe. Bruno supervises the parrilla with 100% focus; chorizos al vino blanco achieve perfection.'
+      "Eu+Jp": {
+        name: "Agglutinative Resonance",
+        desc: "A spontaneous late-night essay comparing Basque ergativity and Japanese particles with pitch-accent audio notes."
       },
-      'Ci+Lx': {
-        compound: 'Editorial Perfection',
-        formula: 'CiLx',
-        summary: 'Zero triangles, immaculate kerning, and a cover page so crisp it could be framed in an archival gallery.'
+      "Hy+Tp": {
+        name: "Geodesic Manifold",
+        desc: "Pure CMAT energy. Your Casio fx-CG50 and Overleaf tab open simultaneously."
       },
-      'Eu+Hy': {
-        compound: 'Agglutinative Geodesic',
-        formula: 'EuHy₋₁',
-        summary: 'Suffixes stack exponentially along negatively curved paths. Stable only in the presence of coffee and a whiteboard.'
+      "Pr+Sc": {
+        name: "The Earnings Catalyst",
+        desc: "One quick glance at NVDA and MU turns into a full semiconductor unit-economics rabbit hole."
+      },
+      "As+Or": {
+        name: "Sobremesa Protocol",
+        desc: "Slow-cooked asado, chorizos al vino blanco, and an aggressive envido or órdago before anyone touches dessert."
+      },
+      "Jp+Lp": {
+        name: "Shonen Opening Riff",
+        desc: "Les Paul Junior plugged into GarageBand amp modeling, nailing a Naruto J-Rock progression on the third take."
+      },
+      "Mb+Ru": {
+        name: "Cyrillic Calligraphy",
+        desc: "Midnight blue Montblanc black ink gliding through A1 Russian cursive drills alongside a Dostoevsky quote."
+      },
+      "Ci+Lx": {
+        name: "Editorial Perfection",
+        desc: "Forty minutes spent refining cover margins and circular emblems until the kerning is beyond reproach."
+      },
+      "Bz+Mb": {
+        name: "Professor Jones Mode",
+        desc: "Textured blazer over an unbuttoned collared shirt, fountain pen clipped to the pocket, ready to lecture."
+      },
+      "Br+Cr": {
+        name: "Coastal Cruise",
+        desc: "2006 Honda CR-V rolling down Punta del Este with Bruno supervising calmly from the passenger side."
+      },
+      "Al+Hy": {
+        name: "Axiomatic Worldbuilding",
+        desc: "Treating Mistborn allomancy and Kingkiller sympathy with the same rigor as a hyperbolic surface proof."
+      },
+      "Eg+Ka": {
+        name: "Deep-Time Grammar",
+        desc: "Simultaneous Georgian verb morphology and Middle Egyptian triliteral roots—zero practical urgency, maximum joy."
+      },
+      "Pt+Rp": {
+        name: "Río de la Plata Bridge",
+        desc: "Seamless switch from Uruguayan voseo to C2 Portuguese without breaking cadence."
+      },
+      "Eu+Or": {
+        name: "Euskal Etxea Showdown",
+        desc: "C1 Euskara paired with a deadpan mus bluff that nobody at the table sees coming."
+      },
+      "At+Pr": {
+        name: "Celestial Branding",
+        desc: "A clean, understated domain name inspired by orbital mechanics—zero artificial suffixes allowed."
       }
     };
 
-    function synthesizeReaction(elA, elB) {
-      if (elA.symbol === 'Gn' || elB.symbol === 'Gn') {
-        return {
-          compound: 'No Reaction (Void)',
-          formula: '∅',
-          summary: 'Guaraní-0 does not exist in this sample. The reaction chamber remains completely empty despite an AI insisting otherwise.'
-        };
-      }
-      const key = [elA.symbol, elB.symbol].sort().join('+');
-      if (CUSTOM_REACTIONS[key]) {
-        return CUSTOM_REACTIONS[key];
-      }
-      // Clever dynamic fallback
-      const isVolatile = elA.stabilityScore <= 2 || elB.stabilityScore <= 2;
-      return {
-        compound: `${elA.name.replace(/ium$|ite$|in$|on$/, '')}-${elB.name} Alloy`,
-        formula: `${elA.symbol}${elB.symbol}`,
-        summary: isVolatile
-          ? `Unstable mixture of ${elA.family} and ${elB.family}. Emits spontaneous curiosity and briefly distracts from the task at hand.`
-          : `Harmonious synthesis combining ${elA.name}'s ${elA.mass.toLowerCase()} character with ${elB.name}. Stable under Punta del Este conditions.`
-      };
-    }
-
-    // =========================================================================
-    // 4. APPLICATION STATE
-    // =========================================================================
-    let activeFamily = 'All';
-    let selectedNumber = 1; // Default to #1 Brunium
+    // State
+    let selectedNum = 1; // null = Compound Overview
+    let activeCategory = "all";
+    let tedium = 15;
     let reactionMode = false;
-    let reactants = []; // Array of up to 2 element numbers
-    let tediumLevel = 0; // 0 to 100
+    let reactionSlots = [null, null];
 
-    // DOM References
-    const filterBarEl = document.getElementById('filterBar');
-    const mainPeriodicGridEl = document.getElementById('mainPeriodicGrid');
-    const fBlockGridEl = document.getElementById('fBlockGrid');
-    const inspectorPanelEl = document.getElementById('inspectorPanel');
-    const reactionChamberPanelEl = document.getElementById('reactionChamberPanel');
-    const tediumSliderEl = document.getElementById('tediumSlider');
-    const tediumValueEl = document.getElementById('tediumValue');
-    const tediumDotEl = document.getElementById('tediumDot');
-    const tediumStatusBadgeEl = document.getElementById('tediumStatusBadge');
-    const tediumStatusTextEl = document.getElementById('tediumStatusText');
-    const reactionModeToggleEl = document.getElementById('reactionModeToggle');
-    const reactionModeDotEl = document.getElementById('reactionModeDot');
-    const emblemResetBtn = document.getElementById('emblemResetBtn');
+    const byNum = Object.fromEntries(ELEMENTS.map(e => [e.num, e]));
+    const bySym = Object.fromEntries(ELEMENTS.map(e => [e.sym, e]));
 
-    // =========================================================================
-    // 5. RENDER FUNCTIONS
-    // =========================================================================
+    // DOM refs
+    const filterBar = document.getElementById("filterBar");
+    const mainGrid = document.getElementById("mainGrid");
+    const fblockGrid = document.getElementById("fblockGrid");
+    const inspectorPanel = document.getElementById("inspectorPanel");
+    const tediumSlider = document.getElementById("tediumSlider");
+    const tediumVal = document.getElementById("tediumVal");
+    const tediumBanner = document.getElementById("tediumBanner");
+    const tediumStatusText = document.getElementById("tediumStatusText");
+    const reactionModeBtn = document.getElementById("reactionModeBtn");
+    const overviewBtn = document.getElementById("overviewBtn");
 
     function renderFilters() {
-      filterBarEl.innerHTML = '';
-      FAMILIES.forEach((fam) => {
-        const isActive = activeFamily === fam.id;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = [
-          'inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[11px] transition-all border',
-          isActive
-            ? 'bg-oxblood text-paper border-oxblood shadow-sm'
-            : 'bg-paper text-graphite border-stone hover:border-graphite/50'
-        ].join(' ');
-        btn.innerHTML = `
-          <span class="w-2 h-2 rounded-full ${isActive ? 'bg-paper' : fam.dotClass}"></span>
-          <span>${fam.label}</span>
-        `;
-        btn.addEventListener('click', () => {
-          activeFamily = fam.id;
+      filterBar.innerHTML = Object.entries(CATEGORIES).map(([key, cfg]) => `
+        <button class="filter-pill ${activeCategory === key ? "active" : ""}" data-cat="${key}" type="button">
+          <span class="swatch" style="background:${cfg.color}"></span>
+          <span>${cfg.label}</span>
+        </button>
+      `).join("");
+
+      filterBar.querySelectorAll(".filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
           renderFilters();
-          renderTable();
+          renderTables();
         });
-        filterBarEl.appendChild(btn);
       });
     }
 
-    function createTileButton(el) {
-      const matchesFilter = activeFamily === 'All' || el.family === activeFamily;
-      const isSelected = selectedNumber === el.number;
-      const isReactant = reactants.includes(el.number);
-      const dotClass = FAMILY_DOT_MAP[el.family] || 'bg-gall';
-
-      // Tedium Index Dynamic Modifiers
-      const isWorkEl = el.symbol === 'Pr' || el.symbol === 'Lx';
-      const isEscapeEl = el.symbol === 'Eg' || el.symbol === 'Ru' || el.symbol === 'Hy';
-      const isSq = el.symbol === 'Sq';
-
-      let tediumClasses = '';
-      let inlineStyle = '';
-      let escapeBadge = '';
-
-      if (tediumLevel >= 35) {
-        if (isSq) {
-          const pulseSpeed = Math.max(0.55, 2.0 - (tediumLevel / 100) * 1.4).toFixed(2);
-          tediumClasses += ' tedium-sq-alert';
-          inlineStyle = `--pulse-speed: ${pulseSpeed}s;`;
-        } else if (isEscapeEl && tediumLevel >= 50) {
-          tediumClasses += ' tedium-escape-glow';
-          escapeBadge = `<span class="absolute -top-1.5 -right-1.5 px-1.5 py-0.5 rounded-full bg-oxblood text-paper font-mono text-[8px] uppercase tracking-wider shadow-sm">Escape</span>`;
-        } else if (isWorkEl && tediumLevel >= 40) {
-          const opacityVal = Math.max(0.32, 1 - ((tediumLevel - 30) / 100) * 0.85).toFixed(2);
-          inlineStyle = `opacity: ${opacityVal};`;
-        }
+    function tileClasses(el) {
+      const cls = ["tile"];
+      if (selectedNum === el.num) cls.push("selected");
+      if (reactionSlots.includes(el.sym)) cls.push("in-reaction");
+      if (activeCategory !== "all" && el.category !== activeCategory) cls.push("dimmed");
+      if (tedium >= 55) {
+        if (el.workDim) cls.push("tedium-dim");
+        if (el.escape) cls.push("escape-glow");
+        if (el.sym === "Sq") cls.push("sq-alert");
       }
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.style = inlineStyle;
-      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-      btn.className = [
-        'element-tile relative flex flex-col justify-between text-left p-2.5 rounded-xl border border-stone bg-paper min-h-[96px] focus:outline-none focus:ring-1 focus:ring-oxblood',
-        isSelected ? 'is-selected' : '',
-        isReactant ? 'is-reactant' : '',
-        !matchesFilter ? 'is-dimmed' : '',
-        tediumClasses
-      ].join(' ');
-
-      const reactantBadge = isReactant
-        ? `<span class="absolute -top-1.5 -left-1.5 w-4 h-4 rounded-full bg-gall text-paper font-mono text-[9px] flex items-center justify-center">${reactants.indexOf(el.number) + 1}</span>`
-        : '';
-
-      btn.innerHTML = `
-        ${reactantBadge}
-        ${escapeBadge}
-        <div class="flex items-center justify-between gap-1 w-full">
-          <span class="font-mono text-[10px] font-medium ${isSelected ? 'text-oxblood' : 'text-graphite/70'}">
-            ${el.number}
-          </span>
-          <span class="w-1.5 h-1.5 rounded-full flex-shrink-0 ${dotClass}" title="${el.family}"></span>
-        </div>
-
-        <div class="my-1">
-          <span class="font-mono text-xl font-semibold tracking-tight leading-none ${isSelected || (isSq && tediumLevel >= 35) ? 'text-oxblood' : 'text-gall'}">
-            ${el.symbol}
-          </span>
-        </div>
-
-        <div class="w-full">
-          <div class="font-serif text-[11px] font-medium text-graphite truncate leading-tight">
-            ${el.name}
-          </div>
-          <div class="font-mono text-[8.5px] text-graphite/60 truncate mt-0.5">
-            ${el.mass}
-          </div>
-        </div>
-      `;
-
-      btn.addEventListener('click', () => {
-        if (reactionMode) {
-          toggleReactant(el.number);
-        }
-        selectedNumber = el.number;
-        renderTable();
-        renderInspector();
-        renderReactionChamber();
-      });
-
-      return btn;
+      return cls.join(" ");
     }
 
-    function renderTable() {
-      // 1. Main Periods 1–3 (8 Columns)
-      mainPeriodicGridEl.innerHTML = '';
-      for (let period = 1; period <= 3; period++) {
-        // Period Number Label
-        const periodLabel = document.createElement('div');
-        periodLabel.className = 'flex items-center justify-center font-mono text-[11px] text-graphite/50';
-        periodLabel.textContent = period;
-        mainPeriodicGridEl.appendChild(periodLabel);
+    function tileHTML(el) {
+      const accent = CATEGORIES[el.category].color;
+      return `
+        <button class="${tileClasses(el)}" data-num="${el.num}" style="--tile-accent:${accent}" type="button" aria-label="${el.name}">
+          <div class="tile-top">
+            <span>${el.num}</span>
+            <span class="tile-dot"></span>
+          </div>
+          <div class="tile-symbol">${el.sym}</div>
+          <div class="tile-bottom">
+            <div class="tile-name">${el.name}</div>
+            <div class="tile-mass">${el.mass}</div>
+          </div>
+        </button>
+      `;
+    }
 
-        for (let col = 1; col <= 8; col++) {
-          const el = ELEMENTS.find((e) => e.block === 'main' && e.period === period && e.col === col);
-          if (el) {
-            mainPeriodicGridEl.appendChild(createTileButton(el));
-          } else {
-            // Empty stepped cell
-            const empty = document.createElement('div');
-            empty.className = 'min-h-[96px]';
-            mainPeriodicGridEl.appendChild(empty);
+    function renderTables() {
+      // Main Grid (Periods 1–3, Groups I–VIII)
+      let html = "";
+      for (let p = 1; p <= 3; p++) {
+        html += `<div class="period-label">${p}</div>`;
+        if (p === 1) {
+          const g1 = ELEMENTS.find(e => e.period === 1 && e.group === 1);
+          const g8 = ELEMENTS.find(e => e.period === 1 && e.group === 8);
+          html += tileHTML(g1);
+          html += `
+            <div class="period-callout">
+              <div class="callout-circle">26</div>
+              <div class="callout-text">The Unintentional Polymath &mdash; stable under rigor, volatile under tedium.</div>
+            </div>
+          `;
+          html += tileHTML(g8);
+        } else {
+          for (let g = 1; g <= 8; g++) {
+            const el = ELEMENTS.find(e => e.period === p && e.group === g);
+            html += el ? tileHTML(el) : `<div class="spacer"></div>`;
           }
         }
       }
+      mainGrid.innerHTML = html;
 
-      // 2. Detached f-Block Row (Linguistic Isotopes — Rare Earths)
-      fBlockGridEl.innerHTML = '';
-      // Label spanning period col + cols 1-2
-      const fLabel = document.createElement('div');
-      fLabel.className = 'col-span-3 pr-2 text-right';
-      fLabel.innerHTML = `
-        <span class="block font-mono text-[10px] uppercase tracking-[0.14em] text-oxblood font-medium">
-          f-Block · Rare Earths
-        </span>
-        <span class="font-serif italic text-xs text-graphite/75">
-          Linguistic Isotopes
-        </span>
+      // f-Block (Row 1: Fluency Series [5], Row 2: Rabbit-Hole Series [3])
+      const row1 = ELEMENTS.filter(e => e.fRow === 1);
+      const row2 = ELEMENTS.filter(e => e.fRow === 2);
+
+      fblockGrid.innerHTML = `
+        <div class="fblock-row">
+          <div class="period-label">f1</div>
+          <div class="series-tag">
+            <strong>Fluency Series</strong>
+            <span>Native &ndash; B2/C2</span>
+          </div>
+          ${row1.map(tileHTML).join("")}
+          <div class="spacer"></div>
+        </div>
+        <div class="fblock-row">
+          <div class="period-label">f2</div>
+          <div class="series-tag">
+            <strong>Rabbit-Hole</strong>
+            <span>Active Isotopes</span>
+          </div>
+          ${row2.map(tileHTML).join("")}
+          <div class="spacer"></div><div class="spacer"></div><div class="spacer"></div>
+        </div>
       `;
-      fBlockGridEl.appendChild(fLabel);
 
-      // Cols 3 to 8
-      for (let col = 3; col <= 8; col++) {
-        const el = ELEMENTS.find((e) => e.block === 'f-block' && e.col === col);
-        if (el) {
-          fBlockGridEl.appendChild(createTileButton(el));
-        } else {
-          const empty = document.createElement('div');
-          empty.className = 'min-h-[96px]';
-          fBlockGridEl.appendChild(empty);
-        }
-      }
+      document.querySelectorAll(".tile").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const num = Number(btn.dataset.num);
+          const el = byNum[num];
+          selectedNum = num;
+          if (reactionMode) {
+            addToReaction(el.sym);
+          } else {
+            renderTables();
+            renderInspector();
+          }
+        });
+      });
     }
 
-    function buildOrbitalSVG(el) {
-      // Strictly circular Bohr / Orbital model
-      if (el.symbol === 'Gn') {
-        // Void element: dashed empty circle
+    function buildBohrSVG(el) {
+      const accent = CATEGORIES[el.category].color;
+      if (!el.shells.length) {
         return `
-          <svg viewBox="0 0 120 120" class="w-24 h-24 flex-shrink-0" aria-label="Empty void orbital model">
-            <circle cx="60" cy="60" r="46" fill="none" stroke="#D8D2C5" stroke-width="1" stroke-dasharray="3 4" />
-            <circle cx="60" cy="60" r="28" fill="none" stroke="#D8D2C5" stroke-width="1" stroke-dasharray="2 4" />
-            <circle cx="60" cy="60" r="10" fill="none" stroke="#7A1C1C" stroke-width="1" stroke-dasharray="2 2" />
-            <text x="60" y="64" text-anchor="middle" class="font-mono text-[10px] fill-graphite/50">∅</text>
+          <svg class="bohr-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="34" fill="none" stroke="#B9B09E" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="50" cy="50" r="18" fill="none" stroke="#D8D2C5" stroke-width="1" stroke-dasharray="2 3"/>
+            <circle cx="50" cy="50" r="6" fill="none" stroke="#6E6A63" stroke-width="1.4"/>
+            <text x="50" y="53" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#6E6A63">0</text>
           </svg>
         `;
       }
 
-      // Speed increases when Tedium is high for Sidequestium
-      let baseSpeed = el.orbitSpeed || 12;
-      if (el.symbol === 'Sq' && tediumLevel > 20) {
-        baseSpeed = Math.max(0.8, baseSpeed - (tediumLevel / 100) * 1.9);
+      const radii = el.shells.length === 1 ? [32] : el.shells.length === 2 ? [24, 39] : [19, 31, 43];
+      // Faster spin for lower stability; Sidequestium accelerates further with Tedium
+      let baseSpeed = 4 + (el.stability / 100) * 14;
+      if (el.sym === "Sq") {
+        baseSpeed = Math.max(1.1, 6.5 - (tedium / 100) * 5.2);
       }
 
-      const innerCount = el.shells[0] || 2;
-      const outerCount = el.shells[1] || 3;
-
-      const buildDots = (count, radius, fill) => {
-        let dots = '';
+      const rings = el.shells.map((count, idx) => {
+        const r = radii[idx];
+        const dur = (baseSpeed * (1 + idx * 0.35)).toFixed(2);
+        const anim = idx % 2 === 0 ? "spinCW" : "spinCCW";
+        let dots = "";
         for (let i = 0; i < count; i++) {
-          const angle = (i * 2 * Math.PI) / count;
-          const cx = (60 + radius * Math.cos(angle)).toFixed(1);
-          const cy = (60 + radius * Math.sin(angle)).toFixed(1);
-          dots += `<circle cx="${cx}" cy="${cy}" r="3.2" fill="${fill}" />`;
+          const angle = (2 * Math.PI * i) / count;
+          const cx = (50 + r * Math.cos(angle)).toFixed(1);
+          const cy = (50 + r * Math.sin(angle)).toFixed(1);
+          dots += `<circle cx="${cx}" cy="${cy}" r="2.7" fill="${idx === el.shells.length - 1 ? accent : '#141210'}"/>`;
         }
-        return dots;
-      };
+        return `
+          <g class="orbit-ring" style="animation: ${anim} ${dur}s linear infinite;">
+            <circle cx="50" cy="50" r="${r}" fill="none" stroke="#D8D2C5" stroke-width="1"/>
+            ${dots}
+          </g>
+        `;
+      }).join("");
 
       return `
-        <svg viewBox="0 0 120 120" class="w-24 h-24 flex-shrink-0" aria-label="Animated orbital model for ${el.name}">
-          <!-- Outer Shell -->
-          <g class="orbit-ring" style="--orbit-duration: ${(baseSpeed * 1.35).toFixed(2)}s;">
-            <circle cx="60" cy="60" r="48" fill="none" stroke="#D8D2C5" stroke-width="1" />
-            ${buildDots(outerCount, 48, '#141210')}
-          </g>
-          <!-- Inner Shell -->
-          <g class="orbit-ring-reverse" style="--orbit-duration: ${baseSpeed.toFixed(2)}s;">
-            <circle cx="60" cy="60" r="30" fill="none" stroke="#D8D2C5" stroke-width="1" stroke-dasharray="2 2" />
-            ${buildDots(innerCount, 30, '#7A1C1C')}
-          </g>
-          <!-- Nucleus -->
-          <circle cx="60" cy="60" r="14" fill="#FAF8F3" stroke="#7A1C1C" stroke-width="1.4" />
-          <text x="60" y="64" text-anchor="middle" class="font-mono text-[11px] font-semibold fill-oxblood">${el.symbol}</text>
+        <svg class="bohr-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          ${rings}
+          <circle cx="50" cy="50" r="9.5" fill="${accent}"/>
+          <text x="50" y="53.5" text-anchor="middle" font-family="Newsreader, serif" font-weight="600" font-size="10.5" fill="#FAF8F3">${el.sym}</text>
         </svg>
       `;
     }
 
-    function renderInspector() {
-      const el = ELEMENTS.find((e) => e.number === selectedNumber);
-      if (!el) {
-        inspectorPanelEl.innerHTML = `
-          <div class="animate-fade text-center py-6">
-            <div class="w-12 h-12 rounded-full border border-stone bg-cotton flex items-center justify-center mx-auto mb-3">
-              <span class="font-mono text-sm font-semibold text-oxblood">16</span>
-            </div>
-            <h3 class="font-serif text-xl font-medium text-gall">Select an Element</h3>
-            <p class="font-sans text-xs text-graphite/75 mt-1.5 max-w-xs mx-auto">
-              Click any tile in the stepped periodic table to inspect its circular orbital model and behavioral notes.
-            </p>
-          </div>
-        `;
-        return;
+    function getReactionResult(symA, symB) {
+      if (!symA || !symB) return null;
+      if (symA === "Gn" || symB === "Gn") {
+        return {
+          name: "No Reaction (0.00 Yield)",
+          desc: "Guaraní-0 is completely inert in this specimen, no matter how persistently an AI tries to catalyze it."
+        };
       }
+      if (symA === symB) {
+        const el = bySym[symA];
+        return {
+          name: `Pure ${el.name} Lattice`,
+          desc: `Concentrated ${el.name} in its unadulterated state—high resonance, zero dilution.`
+        };
+      }
+      const key = [symA, symB].sort().join("+");
+      if (REACTIONS[key]) return REACTIONS[key];
 
-      const dotClass = FAMILY_DOT_MAP[el.family] || 'bg-gall';
-      const isReactant = reactants.includes(el.number);
-      const stabilityPct = Math.round((el.stabilityScore / 5) * 100);
+      const a = bySym[symA];
+      const b = bySym[symB];
+      return {
+        name: `${a.name}–${b.name} Alloy`,
+        desc: `An unexpectedly stable cross-disciplinary compound bridging ${CATEGORIES[a.category].label.toLowerCase()} and ${CATEGORIES[b.category].label.toLowerCase()}—classic Unintentional Polymath energy.`
+      };
+    }
 
-      inspectorPanelEl.innerHTML = `
-        <div class="animate-fade">
-          <!-- Header -->
-          <div class="flex items-center justify-between pb-3 border-b border-stone">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full ${dotClass}"></span>
-              <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-graphite/80">${el.family}</span>
-            </div>
-            <span class="font-mono text-xs font-medium text-oxblood">No. ${String(el.number).padStart(2, '0')}</span>
-          </div>
-
-          <!-- Orbital Model + Identity -->
-          <div class="py-4 flex items-center gap-4 border-b border-stone/70">
-            ${buildOrbitalSVG(el)}
-            <div class="min-w-0">
-              <h3 class="font-serif text-2xl font-medium text-gall leading-tight">${el.name}</h3>
-              <p class="font-mono text-xs text-graphite/75 mt-1">
-                State: <span class="text-gall font-medium">${el.mass}</span>
-              </p>
-              <button
-                type="button"
-                onclick="toggleReactant(${el.number})"
-                class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-mono text-[11px] transition-colors ${
-                  isReactant
-                    ? 'bg-gall text-paper border-gall'
-                    : 'bg-cotton text-graphite border-stone hover:border-oxblood hover:text-oxblood'
-                }"
-              >
-                <span class="w-1.5 h-1.5 rounded-full ${isReactant ? 'bg-paper' : 'bg-oxblood'}"></span>
-                <span>${isReactant ? 'In Reaction Chamber' : 'Add to Reaction'}</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Stability Bar -->
-          <div class="py-3.5 border-b border-stone/70">
-            <div class="flex items-center justify-between text-xs mb-1.5">
-              <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-graphite/60">Stability</span>
-              <span class="font-serif text-sm font-medium text-gall">${el.stability}</span>
-            </div>
-            <div class="w-full h-1.5 rounded-full bg-cotton border border-stone/60 overflow-hidden">
-              <div class="h-full rounded-full bg-oxblood transition-all duration-300" style="width: ${stabilityPct}%;"></div>
-            </div>
-          </div>
-
-          <!-- Behavioral Notes -->
-          <div class="py-4 border-b border-stone/70">
-            <span class="block font-mono text-[10px] uppercase tracking-[0.14em] text-graphite/60 mb-1.5">
-              Behavioral Notes
-            </span>
-            <p class="font-sans text-sm leading-relaxed text-graphite">
-              ${el.notes}
-            </p>
-          </div>
-
-          <!-- Step Navigation -->
-          <div class="pt-3.5 flex items-center justify-between">
-            <button
-              type="button"
-              onclick="stepElement(-1)"
-              class="px-3 py-1.5 rounded-full border border-stone bg-cotton font-mono text-[11px] text-graphite hover:border-oxblood hover:text-oxblood transition-colors"
-            >
-              ← Prev
-            </button>
-            <span class="font-mono text-[10px] text-graphite/50">
-              Period ${el.period <= 3 ? el.period : 'f'} · Group ${el.col}
-            </span>
-            <button
-              type="button"
-              onclick="stepElement(1)"
-              class="px-3 py-1.5 rounded-full border border-stone bg-cotton font-mono text-[11px] text-graphite hover:border-oxblood hover:text-oxblood transition-colors"
-            >
-              Next →
-            </button>
-          </div>
-        </div>
-      `;
+    function addToReaction(sym) {
+      if (reactionSlots[0] === null) {
+        reactionSlots[0] = sym;
+      } else if (reactionSlots[1] === null) {
+        reactionSlots[1] = sym;
+      } else {
+        reactionSlots = [sym, null];
+      }
+      renderTables();
+      renderInspector();
     }
 
     function renderReactionChamber() {
-      const elA = reactants[0] ? ELEMENTS.find((e) => e.number === reactants[0]) : null;
-      const elB = reactants[1] ? ELEMENTS.find((e) => e.number === reactants[1]) : null;
-      const result = elA && elB ? synthesizeReaction(elA, elB) : null;
-
-      const slotHTML = (el, idx) =>
-        el
-          ? `
-            <button
-              type="button"
-              onclick="toggleReactant(${el.number})"
-              title="Click to remove"
-              class="flex-1 p-2.5 rounded-xl border border-gall bg-cotton text-center hover:border-oxblood transition-colors"
-            >
-              <span class="block font-mono text-lg font-semibold text-oxblood leading-none">${el.symbol}</span>
-              <span class="block font-serif text-[11px] text-graphite mt-1 truncate">${el.name}</span>
-            </button>
-          `
-          : `
-            <div class="flex-1 p-2.5 rounded-xl border border-dashed border-stone bg-cotton/50 text-center">
-              <span class="block font-mono text-sm text-graphite/40">Slot ${idx}</span>
-              <span class="block font-mono text-[9px] text-graphite/40 mt-1">Select element</span>
-            </div>
-          `;
-
-      reactionChamberPanelEl.innerHTML = `
-        <div>
-          <div class="flex items-center justify-between pb-3 border-b border-stone">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-gall"></span>
-              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-gall font-medium">
-                Reaction Chamber
-              </span>
-            </div>
-            ${
-              reactants.length > 0
-                ? `<button type="button" onclick="clearReactants()" class="font-mono text-[10px] text-oxblood hover:underline">Clear</button>`
-                : `<span class="font-mono text-[10px] text-graphite/50">Combine 2</span>`
-            }
+      const [s1, s2] = reactionSlots;
+      const res = getReactionResult(s1, s2);
+      return `
+        <div class="reaction-box">
+          <div class="section-micro" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>Reaction Chamber</span>
+            ${(s1 || s2) ? `<button type="button" id="clearReactionBtn" style="border:none;background:none;font-family:inherit;font-size:inherit;color:var(--oxblood);cursor:pointer;text-transform:uppercase;">Clear</button>` : ""}
           </div>
-
-          <!-- Reactant Slots -->
-          <div class="py-4 flex items-center gap-2.5">
-            ${slotHTML(elA, 1)}
-            <span class="font-mono text-sm text-graphite/60">+</span>
-            ${slotHTML(elB, 2)}
+          <div class="reaction-slots">
+            <div class="r-slot ${s1 ? "filled" : ""}" id="slot0" title="Click to clear slot">
+              ${s1 ? `${bySym[s1].sym} &middot; ${bySym[s1].name}` : "Select 1st"}
+            </div>
+            <div class="r-plus">+</div>
+            <div class="r-slot ${s2 ? "filled" : ""}" id="slot1" title="Click to clear slot">
+              ${s2 ? `${bySym[s2].sym} &middot; ${bySym[s2].name}` : "Select 2nd"}
+            </div>
           </div>
-
-          <!-- Synthesized Result -->
-          ${
-            result
-              ? `
-                <div class="animate-fade p-3.5 rounded-xl border border-oxblood/30 bg-cotton">
-                  <div class="flex items-baseline justify-between gap-2">
-                    <h4 class="font-serif text-base font-medium text-oxblood">${result.compound}</h4>
-                    <span class="font-mono text-[11px] font-semibold text-gall">${result.formula}</span>
-                  </div>
-                  <p class="font-sans text-xs leading-relaxed text-graphite mt-1.5">
-                    ${result.summary}
-                  </p>
-                </div>
-              `
-              : `
-                <p class="font-sans text-xs text-graphite/70 leading-relaxed">
-                  Toggle <strong>Reaction Mode</strong> above or click <em>Add to Reaction</em> on any two elements to synthesize a compound. Try <span class="font-mono text-[11px] text-oxblood">Pr + Sq</span> or <span class="font-mono text-[11px] text-oxblood">Br + As</span>.
-                </p>
-              `
-          }
+          <div class="reaction-output ${res ? "synthesized" : ""}">
+            ${res ? `
+              <div class="reaction-formula">${s1} + ${s2} &rarr; Compound</div>
+              <div class="reaction-title">${res.name}</div>
+              <div class="reaction-desc">${res.desc}</div>
+            ` : `
+              <div class="reaction-desc" style="color:var(--ink-soft);">
+                Combine any two elements using <strong>Reaction Mode</strong> or <strong>Add to Reaction</strong> to test what happens when they collide.
+              </div>
+            `}
+          </div>
         </div>
       `;
     }
 
-    // =========================================================================
-    // 6. INTERACTION HANDLERS
-    // =========================================================================
-
-    function toggleReactant(num) {
-      if (reactants.includes(num)) {
-        reactants = reactants.filter((n) => n !== num);
-      } else {
-        if (reactants.length >= 2) {
-          reactants.shift(); // Keep latest 2
-        }
-        reactants.push(num);
+    function renderInspector() {
+      if (selectedNum === null) {
+        inspectorPanel.innerHTML = `
+          <div class="inspector-kicker">
+            <span>Compound Overview</span>
+            <span class="cat-badge"><span class="dot" style="background:#141210"></span>Specimen</span>
+          </div>
+          <div class="el-heading">
+            <h2>The Unintentional Polymath</h2>
+            <div class="meta-line">26 Elements &middot; 3 Periods &middot; 2-Row f-Block</div>
+          </div>
+          <div class="overview-grid">
+            <div class="stat-card"><div class="num">5</div><div class="lbl">Working Languages</div></div>
+            <div class="stat-card"><div class="num">3</div><div class="lbl">Active Isotopes</div></div>
+            <div class="stat-card"><div class="num">κ = −1</div><div class="lbl">Native Curvature</div></div>
+            <div class="stat-card"><div class="num">0.00</div><div class="lbl">Guaraní Yield</div></div>
+          </div>
+          <p class="notes-block">
+            Remarkably stable when given a hard problem, a clean editorial aesthetic, and zero tedium. Expose the specimen to low-value admin work, however, and <strong>Sidequestium (Sq)</strong> triggers an immediate cascade toward hyperbolic manifolds, semiconductor earnings, or comparative linguistics.
+          </p>
+          ${renderReactionChamber()}
+          <div class="kbd-hint">
+            <span><span class="kbd">&larr;</span> <span class="kbd">&rarr;</span> Step elements</span>
+            <span><span class="kbd">Esc</span> Overview</span>
+          </div>
+        `;
+        bindInspectorEvents();
+        return;
       }
-      renderTable();
-      renderInspector();
-      renderReactionChamber();
+
+      const el = byNum[selectedNum];
+      const cat = CATEGORIES[el.category];
+      const loc = el.fRow
+        ? (el.fRow === 1 ? "f-Block · Fluency Series" : "f-Block · Rabbit-Hole Series")
+        : `Period ${el.period} · Group ${["","I","II","III","IV","V","VI","VII","VIII"][el.group]}`;
+
+      const effectiveStability = el.sym === "Sq"
+        ? Math.max(2, Math.round(el.stability * (1 - tedium / 120)))
+        : el.stability;
+
+      inspectorPanel.innerHTML = `
+        <div class="inspector-kicker">
+          <span>No. ${String(el.num).padStart(2, "0")} &middot; ${loc}</span>
+          <span class="cat-badge"><span class="dot" style="background:${cat.color}"></span>${cat.label}</span>
+        </div>
+
+        <div class="bohr-stage">
+          ${buildBohrSVG(el)}
+          <div class="el-heading" style="flex:1;min-width:0;">
+            <h2>${el.name}</h2>
+            <div class="meta-line">${el.sym} &middot; ${el.mass}</div>
+            <div class="stability-bar-wrap">
+              <div class="stability-label">
+                <span>Stability Index</span>
+                <span>${effectiveStability}%</span>
+              </div>
+              <div class="stability-track">
+                <div class="stability-fill" style="width:${effectiveStability}%;background:${cat.color};"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="notes-block">${el.notes}</p>
+
+        <div class="bonds-section">
+          <div class="section-micro">Known Bonds</div>
+          <div class="bond-pills">
+            ${el.bonds.map(sym => {
+              const target = bySym[sym];
+              return `<button class="bond-pill" data-jump="${target.num}" type="button">${target.sym} &middot; ${target.name}</button>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="inspector-actions">
+          <button class="action-btn" id="addReactionBtn" type="button">Add ${el.sym} to Reaction</button>
+          <button class="action-btn secondary" id="toOverviewBtn" type="button">Overview</button>
+        </div>
+
+        ${renderReactionChamber()}
+
+        <div class="kbd-hint">
+          <span><span class="kbd">&larr;</span> <span class="kbd">&rarr;</span> Step elements</span>
+          <span><span class="kbd">Esc</span> Overview</span>
+        </div>
+      `;
+
+      bindInspectorEvents();
     }
 
-    function clearReactants() {
-      reactants = [];
-      renderTable();
-      renderInspector();
-      renderReactionChamber();
-    }
+    function bindInspectorEvents() {
+      inspectorPanel.querySelectorAll("[data-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedNum = Number(btn.dataset.jump);
+          renderTables();
+          renderInspector();
+        });
+      });
 
-    function stepElement(delta) {
-      const idx = ELEMENTS_BY_NUMBER.findIndex((e) => e.number === selectedNumber);
-      const nextIdx =
-        idx === -1
-          ? 0
-          : (idx + delta + ELEMENTS_BY_NUMBER.length) % ELEMENTS_BY_NUMBER.length;
-      selectedNumber = ELEMENTS_BY_NUMBER[nextIdx].number;
-      renderTable();
-      renderInspector();
+      const addBtn = document.getElementById("addReactionBtn");
+      if (addBtn && selectedNum !== null) {
+        addBtn.addEventListener("click", () => addToReaction(byNum[selectedNum].sym));
+      }
+
+      const toOv = document.getElementById("toOverviewBtn");
+      if (toOv) {
+        toOv.addEventListener("click", () => {
+          selectedNum = null;
+          renderTables();
+          renderInspector();
+        });
+      }
+
+      const clearBtn = document.getElementById("clearReactionBtn");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          reactionSlots = [null, null];
+          renderTables();
+          renderInspector();
+        });
+      }
+
+      const s0 = document.getElementById("slot0");
+      const s1 = document.getElementById("slot1");
+      if (s0) s0.addEventListener("click", () => { reactionSlots[0] = null; renderTables(); renderInspector(); });
+      if (s1) s1.addEventListener("click", () => { reactionSlots[1] = null; renderTables(); renderInspector(); });
     }
 
     function updateTediumUI() {
-      tediumValueEl.textContent = `${tediumLevel}%`;
-      if (tediumLevel >= 50) {
-        tediumDotEl.className = 'w-2 h-2 rounded-full bg-oxblood';
-        tediumStatusBadgeEl.classList.remove('hidden');
-        tediumStatusTextEl.textContent =
-          tediumLevel >= 80
-            ? 'Critical Tedium: Sidequestium decay imminent · Escape Vectors active'
-            : 'Elevated Tedium: Work elements dimming · Escape Vectors glowing';
-      } else if (tediumLevel >= 35) {
-        tediumDotEl.className = 'w-2 h-2 rounded-full bg-amber-700';
-        tediumStatusBadgeEl.classList.remove('hidden');
-        tediumStatusTextEl.textContent = 'Sidequestium destabilizing...';
+      tediumVal.textContent = `${tedium}%`;
+      tediumVal.classList.toggle("high", tedium >= 55);
+
+      if (tedium >= 80) {
+        tediumBanner.classList.add("visible");
+        tediumStatusText.textContent = "CRITICAL SIDEQUEST CASCADE — Sidequestium destabilizing; admin work dimmed.";
+      } else if (tedium >= 55) {
+        tediumBanner.classList.add("visible");
+        tediumStatusText.textContent = "RABBIT-HOLE IMMINENT — Sidequestium accelerating; escape vectors active.";
       } else {
-        tediumDotEl.className = 'w-2 h-2 rounded-full bg-stone';
-        tediumStatusBadgeEl.classList.add('hidden');
+        tediumBanner.classList.remove("visible");
       }
-      renderTable();
-      if (selectedNumber === 15) renderInspector(); // Update Sq orbital speed live
+
+      renderTables();
+      renderInspector();
     }
 
-    // Event Listeners
-    tediumSliderEl.addEventListener('input', (e) => {
-      tediumLevel = Number(e.target.value);
+    // Global Listeners
+    tediumSlider.addEventListener("input", e => {
+      tedium = Number(e.target.value);
       updateTediumUI();
     });
 
-    reactionModeToggleEl.addEventListener('click', () => {
+    reactionModeBtn.addEventListener("click", () => {
       reactionMode = !reactionMode;
-      if (reactionMode) {
-        reactionModeToggleEl.className =
-          'inline-flex items-center gap-2 px-4 py-2 rounded-full border border-oxblood bg-oxblood font-mono text-xs text-paper transition-all shadow-sm';
-        reactionModeDotEl.className = 'w-2 h-2 rounded-full bg-paper';
-      } else {
-        reactionModeToggleEl.className =
-          'inline-flex items-center gap-2 px-4 py-2 rounded-full border border-stone bg-paper font-mono text-xs text-graphite hover:border-oxblood transition-all';
-        reactionModeDotEl.className = 'w-2 h-2 rounded-full bg-stone';
-      }
+      reactionModeBtn.classList.toggle("active", reactionMode);
     });
 
-    emblemResetBtn.addEventListener('click', () => {
-      selectedNumber = null;
-      activeFamily = 'All';
-      tediumLevel = 0;
-      tediumSliderEl.value = 0;
-      clearReactants();
-      renderFilters();
-      updateTediumUI();
+    overviewBtn.addEventListener("click", () => {
+      selectedNum = null;
+      renderTables();
+      renderInspector();
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        stepElement(1);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        stepElement(-1);
-      } else if (e.key === 'Escape') {
-        e.preventDefault();
-        selectedNumber = null;
-        renderTable();
+    document.addEventListener("keydown", e => {
+      if (e.target.tagName === "INPUT") return;
+      if (e.key === "Escape") {
+        selectedNum = null;
+        renderTables();
+        renderInspector();
+      } else if (e.key === "ArrowRight") {
+        selectedNum = selectedNum === null ? 1 : (selectedNum % ELEMENTS.length) + 1;
+        renderTables();
+        renderInspector();
+      } else if (e.key === "ArrowLeft") {
+        selectedNum = selectedNum === null ? ELEMENTS.length : (selectedNum === 1 ? ELEMENTS.length : selectedNum - 1);
+        renderTables();
         renderInspector();
       }
     });
 
-    // =========================================================================
-    // 7. INITIALIZATION
-    // =========================================================================
+    // Init
     renderFilters();
-    renderTable();
-    renderInspector();
-    renderReactionChamber();
+    updateTediumUI();
   </script>
 </body>
 </html>
