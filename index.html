@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Periodic Table of Santi — The Unintentional Polymath</title>
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Inter (Clean Sans), IBM Plex Mono (Technical Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cotton: '#F5F1E8',
+            paper: '#FAF8F3',
+            stone: '#D8D2C5',
+            gall: '#141210',
+            graphite: '#2D2A26',
+            oxblood: '#7A1C1C',
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F5F1E8;
+      color: #141210;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Custom Range Slider (Strictly Circular Thumb) */
+    input[type='range'].editorial-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #D8D2C5;
+      height: 3px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type='range'].editorial-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #7A1C1C;
+      border: 2px solid #FAF8F3;
+      box-shadow: 0 0 0 1px #7A1C1C;
+      cursor: pointer;
+      transition: transform 150ms ease;
+    }
+    input[type='range'].editorial-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type='range'].editorial-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #7A1C1C;
+      border: 2px solid #FAF8F3;
+      box-shadow: 0 0 0 1px #7A1C1C;
+      cursor: pointer;
+    }
+
+    /* Element Tile Transitions */
+    .element-tile {
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 200ms ease,
+                  box-shadow 200ms ease,
+                  opacity 260ms ease,
+                  background-color 200ms ease;
+    }
+    .element-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px -6px rgba(20, 18, 16, 0.12);
+    }
+    .element-tile.is-selected {
+      border-color: #7A1C1C;
+      background-color: #FAF8F3;
+      box-shadow: 0 0 0 1.5px #7A1C1C, 0 8px 20px -8px rgba(122, 28, 28, 0.22);
+    }
+    .element-tile.is-reactant {
+      border-color: #141210;
+      box-shadow: 0 0 0 1.5px #141210, 0 6px 16px -6px rgba(20, 18, 16, 0.18);
+    }
+    .element-tile.is-dimmed {
+      opacity: 0.25;
+    }
+    .element-tile.is-dimmed:hover {
+      opacity: 0.7;
+    }
+
+    /* Tedium Index Dynamic States */
+    @keyframes oxbloodPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(122, 28, 28, 0.45), 0 0 0 1px #7A1C1C;
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(122, 28, 28, 0), 0 0 0 2px #7A1C1C;
+      }
+    }
+    .tedium-sq-alert {
+      animation: oxbloodPulse var(--pulse-speed, 1.8s) infinite ease-in-out;
+      border-color: #7A1C1C !important;
+      background-color: #FAF3EE !important;
+    }
+    .tedium-escape-glow {
+      border-color: #9A3412 !important;
+      box-shadow: 0 0 0 1px rgba(154, 52, 18, 0.4), 0 4px 14px -4px rgba(154, 52, 18, 0.18);
+    }
+
+    /* Orbital Animation */
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .orbit-ring {
+      transform-origin: 60px 60px;
+      animation: orbitSpin var(--orbit-duration, 10s) linear infinite;
+    }
+    .orbit-ring-reverse {
+      transform-origin: 60px 60px;
+      animation: orbitSpin var(--orbit-duration, 14s) linear infinite reverse;
+    }
+
+    /* Subtle Fade In */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 200ms ease-out forwards;
+    }
+
+    /* Scrollbar Styling for Horizontal Table Scroll on Small Screens */
+    .table-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #F5F1E8;
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #D8D2C5;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans text-gall selection:bg-oxblood selection:text-paper">
+
+  <!-- MASTHEAD & LIVE ENVIRONMENT CONTROLS -->
+  <header class="border-b border-stone bg-cotton/95 backdrop-blur-sm sticky top-0 z-30">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+        <!-- Left: Circular Archival Emblem & Title -->
+        <div class="flex items-center gap-3.5">
+          <button
+            id="emblemResetBtn"
+            type="button"
+            title="Reset Selection (Esc)"
+            class="group flex-shrink-0 w-11 h-11 rounded-full border border-stone bg-paper flex items-center justify-center hover:border-oxblood transition-colors focus:outline-none focus:ring-1 focus:ring-oxblood"
+          >
+            <svg viewBox="0 0 40 40" class="w-7 h-7 text-gall group-hover:text-oxblood transition-colors" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="20" cy="20" r="15" />
+              <circle cx="20" cy="20" r="9" stroke-dasharray="2 2.5" />
+              <circle cx="20" cy="20" r="3" fill="currentColor" stroke="none" />
+              <circle cx="20" cy="5" r="1.5" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-oxblood font-medium">
+                Archival Specimen No. 016
+              </span>
+              <span class="w-1 h-1 rounded-full bg-stone"></span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-graphite/70">
+                Punta del Este
+              </span>
+            </div>
+            <h1 class="font-serif text-2xl sm:text-[28px] font-medium tracking-tight text-gall leading-tight">
+              The Periodic Table of Santi
+            </h1>
+          </div>
+        </div>
+
+        <!-- Right: Live Tedium Index Slider + Reaction Mode Toggle -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+          <!-- Tedium Index Control -->
+          <div class="flex items-center gap-3 px-3.5 py-2 rounded-full border border-stone bg-paper">
+            <div class="flex items-center gap-1.5">
+              <span id="tediumDot" class="w-2 h-2 rounded-full bg-stone transition-colors"></span>
+              <label for="tediumSlider" class="font-mono text-[11px] uppercase tracking-[0.12em] text-graphite whitespace-nowrap">
+                Tedium Index
+              </label>
+            </div>
+            <input
+              id="tediumSlider"
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              class="editorial-slider w-24 sm:w-32"
+              aria-label="Tedium Index Percentage"
+            />
+            <span id="tediumValue" class="font-mono text-xs font-semibold text-gall w-9 text-right">
+              0%
+            </span>
+          </div>
+
+          <!-- Reaction Mode Toggle -->
+          <button
+            id="reactionModeToggle"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-stone bg-paper font-mono text-xs text-graphite hover:border-oxblood transition-all"
+          >
+            <span id="reactionModeDot" class="w-2 h-2 rounded-full bg-stone"></span>
+            <span>Reaction Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills + Status Bar -->
+      <div class="mt-3.5 pt-3 border-t border-stone/70 flex flex-wrap items-center justify-between gap-3">
+        <nav aria-label="Element families" class="flex flex-wrap items-center gap-1.5" id="filterBar">
+          <!-- Populated by JS -->
+        </nav>
+
+        <div id="tediumStatusBadge" class="hidden font-mono text-[11px] text-oxblood flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-oxblood animate-ping"></span>
+          <span id="tediumStatusText"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-grow max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
+
+      <!-- LEFT / CENTER: AUTHENTIC 8-COLUMN STEPPED PERIODIC TABLE -->
+      <section class="xl:col-span-8 min-w-0" aria-label="Stepped Periodic Table">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-oxblood"></span>
+            <h2 class="font-mono text-[11px] uppercase tracking-[0.16em] text-graphite/80">
+              Main Group Matrix — Groups I–VIII &amp; Periods 1–3
+            </h2>
+          </div>
+          <span class="font-mono text-[11px] text-graphite/60 hidden sm:inline">
+            Use ← / → to step · Esc to reset
+          </span>
+        </div>
+
+        <!-- Scrollable Wrapper for Smaller Viewports -->
+        <div class="table-scroll overflow-x-auto pb-3">
+          <div class="min-w-[740px]">
+
+            <!-- Group Headers (I - VIII) -->
+            <div class="grid grid-cols-[28px_repeat(8,minmax(0,1fr))] gap-2 mb-2 text-center font-mono text-[11px] text-graphite/60">
+              <div></div>
+              <div>I</div>
+              <div>II</div>
+              <div>III</div>
+              <div>IV</div>
+              <div>V</div>
+              <div>VI</div>
+              <div>VII</div>
+              <div>VIII</div>
+            </div>
+
+            <!-- Main 3 Periods Grid (Rows 1-3, Cols 1-8 + Period Number Column) -->
+            <div id="mainPeriodicGrid" class="grid grid-cols-[28px_repeat(8,minmax(0,1fr))] gap-2">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Detached f-Block Row: Linguistic Isotopes — Rare Earths -->
+            <div class="mt-6 pt-5 border-t border-dashed border-stone">
+              <div class="grid grid-cols-[28px_repeat(8,minmax(0,1fr))] gap-2 items-center" id="fBlockGrid">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: STICKY INSPECTOR + REACTION CHAMBER -->
+      <aside class="xl:col-span-4 xl:sticky xl:top-36 space-y-5" aria-label="Element Inspector and Reaction Chamber">
+
+        <!-- Panel 1: Element Inspector with Animated Circular Bohr Model -->
+        <div id="inspectorPanel" class="bg-paper border border-stone rounded-2xl p-5 sm:p-6 shadow-sm">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Panel 2: Interactive Reaction Chamber -->
+        <div id="reactionChamberPanel" class="bg-paper border border-stone rounded-2xl p-5 sm:p-6 shadow-sm">
+          <!-- Populated by JS -->
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- EDITORIAL COLOPHON FOOTER -->
+  <footer class="border-t border-stone bg-paper/60 mt-10">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-7">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        <div class="md:col-span-3 flex items-center gap-3">
+          <div class="w-7 h-7 rounded-full border border-stone flex items-center justify-center flex-shrink-0">
+            <div class="w-2 h-2 rounded-full bg-oxblood"></div>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-oxblood">Colophon</p>
+            <p class="font-serif text-sm font-medium text-gall">The Unintentional Polymath</p>
+          </div>
+        </div>
+        <div class="md:col-span-9">
+          <p class="font-serif text-sm leading-relaxed text-graphite">
+            Remarkably stable when given a hard problem, a clean aesthetic, and zero tedium. Expose to low-value busywork and <span class="font-mono text-xs text-oxblood">Sidequestium</span> immediately triggers a chain reaction comparing Japanese pitch accent to Basque morphology while a Casio fx-CG50 sits patiently on the desk.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // =========================================================================
+    // 1. FAMILIES & COLOR TOKENS (Strictly Circular Indicators)
+    // =========================================================================
+    const FAMILIES = [
+      { id: 'All', label: 'All', dotClass: 'bg-gall' },
+      { id: 'Foundational', label: 'Foundational', dotClass: 'bg-oxblood' },
+      { id: 'Intellectual', label: 'Intellectual', dotClass: 'bg-slate-700' },
+      { id: 'Craft & Work', label: 'Craft & Work', dotClass: 'bg-emerald-800' },
+      { id: 'Gear & Style', label: 'Gear & Style', dotClass: 'bg-amber-800' },
+      { id: 'Linguistic Isotopes', label: 'Linguistic Isotopes', dotClass: 'bg-indigo-800' },
+      { id: 'Noble / Volatile', label: 'Noble / Volatile', dotClass: 'bg-stone border border-graphite/60' },
+    ];
+
+    const FAMILY_DOT_MAP = Object.fromEntries(FAMILIES.map((f) => [f.id, f.dotClass]));
+
+    // =========================================================================
+    // 2. AUTHENTIC STEPPED PERIODIC TABLE DATASET
+    // =========================================================================
+    const ELEMENTS = [
+      // Period 1
+      {
+        number: 1, symbol: 'Br', name: 'Brunium', mass: '100% Good Boy',
+        family: 'Foundational', period: 1, col: 1, block: 'main',
+        stability: 'Absolute', stabilityScore: 5, orbitSpeed: 18, shells: [1, 2],
+        notes: 'The foundational element. Everything orbits around him; stable under all conditions, especially when snacks are involved.'
+      },
+      {
+        number: 16, symbol: 'Gn', name: 'Guaraní-0', mass: '0.00',
+        family: 'Noble / Volatile', period: 1, col: 8, block: 'main',
+        stability: 'Theoretical Void', stabilityScore: 0, orbitSpeed: 0, shells: [0],
+        notes: 'Theoretical void element. Does not exist in your sample, regardless of how often an AI tries to synthesize it.'
+      },
+
+      // Period 2
+      {
+        number: 2, symbol: 'Eu', name: 'Euskarite', mass: 'B2 (Mintza)',
+        family: 'Foundational', period: 2, col: 1, block: 'main',
+        stability: 'High', stabilityScore: 4, orbitSpeed: 13, shells: [2, 3],
+        notes: 'High-density agglutinative element. Bonds naturally with traditional fables, mus games, and the Aurrera codebase.'
+      },
+      {
+        number: 3, symbol: 'Hy', name: 'Hyperbolium', mass: 'κ = -1',
+        family: 'Intellectual', period: 2, col: 2, block: 'main',
+        stability: 'Negatively Curved', stabilityScore: 4, orbitSpeed: 11, shells: [2, 4],
+        notes: 'Extracted from CMAT seminars and Teichmüller space. Stubbornly resists Euclidean simplification.'
+      },
+      {
+        number: 4, symbol: 'Pr', name: 'Proteum', mass: 'WY-LLC',
+        family: 'Craft & Work', period: 2, col: 5, block: 'main',
+        stability: 'High', stabilityScore: 4, orbitSpeed: 12, shells: [2, 3],
+        notes: 'Catalyzes data reliability and AI workflows. Allergic to artificial domain suffixes, unnecessary city names, and corporate fluff.'
+      },
+      {
+        number: 10, symbol: 'Ci', name: 'Circlium', mass: '2πr',
+        family: 'Craft & Work', period: 2, col: 6, block: 'main',
+        stability: 'Constant', stabilityScore: 5, orbitSpeed: 16, shells: [2, 2],
+        notes: 'Minimalist editorial geometry. Structurally incapable of forming triangular brand logos.'
+      },
+      {
+        number: 11, symbol: 'Lx', name: 'Latexin', mass: 'Overleaf',
+        family: 'Craft & Work', period: 2, col: 7, block: 'main',
+        stability: 'Rigid', stabilityScore: 4, orbitSpeed: 14, shells: [2, 5],
+        notes: 'Pure typesetting perfectionism. Will burn forty minutes fixing a cover page break rather than tolerate ugly kerning.'
+      },
+      {
+        number: 15, symbol: 'Sq', name: 'Sidequestium', mass: 'Unstable',
+        family: 'Noble / Volatile', period: 2, col: 8, block: 'main',
+        stability: 'Half-life 20m', stabilityScore: 1, orbitSpeed: 2.6, shells: [3, 6],
+        notes: 'Half-life of twenty minutes. Decays rapidly from "tedious admin work" into "checking Micron stock" or "building a new Manim demo."'
+      },
+
+      // Period 3
+      {
+        number: 14, symbol: 'As', name: 'Asadium', mass: 'Slow-Cooked',
+        family: 'Foundational', period: 3, col: 1, block: 'main',
+        stability: 'Exothermic', stabilityScore: 5, orbitSpeed: 15, shells: [2, 4],
+        notes: 'Primary Uruguayan fuel. Frequently co-occurs with chorizos al vino blanco, truco, and a post-gym appetite.'
+      },
+      {
+        number: 13, symbol: 'Cr', name: 'Hondacrvium', mass: '2006',
+        family: 'Gear & Style', period: 3, col: 2, block: 'main',
+        stability: 'Indestructible', stabilityScore: 5, orbitSpeed: 17, shells: [2, 4],
+        notes: 'Indestructible coastal alloy. Runs indefinitely in Punta del Este without complaining.'
+      },
+      {
+        number: 5, symbol: 'Lp', name: 'Lespaulium', mass: 'Vintage Jr.',
+        family: 'Gear & Style', period: 3, col: 3, block: 'main',
+        stability: 'Resonant', stabilityScore: 4, orbitSpeed: 9, shells: [2, 5],
+        notes: 'Heavy mahogany resonance. Reacts loudly with J-Rock progressions, Green Day, and GarageBand amp modeling.'
+      },
+      {
+        number: 6, symbol: 'Fr', name: 'Floydrosium', mass: 'High Tension',
+        family: 'Gear & Style', period: 3, col: 4, block: 'main',
+        stability: 'Temperamental', stabilityScore: 2, orbitSpeed: 4.5, shells: [3, 5],
+        notes: 'Temperamental transition metal. Demands precision to tune and punishes impatience immediately.'
+      },
+      {
+        number: 7, symbol: 'Mb', name: 'Montblancon', mass: 'Midnight Blue',
+        family: 'Gear & Style', period: 3, col: 5, block: 'main',
+        stability: 'Archival', stabilityScore: 5, orbitSpeed: 16, shells: [2, 3],
+        notes: 'Inked strictly in black, engraved with Le Petit Prince. Used for differential equations, Parker Jotter backups, and A1 Russian cursive.'
+      },
+      {
+        number: 12, symbol: 'Bz', name: 'Blazerium', mass: 'Textured',
+        family: 'Gear & Style', period: 3, col: 6, block: 'main',
+        stability: 'Semi-Formal', stabilityScore: 4, orbitSpeed: 13, shells: [2, 3],
+        notes: 'Semi-formal armor. Never bonds with a full suit or a turtleneck; strictly requires an unbuttoned collared shirt.'
+      },
+
+      // Detached f-block: Linguistic Isotopes — Rare Earths
+      {
+        number: 8, symbol: 'Ru', name: 'Russium', mass: 'A1 (Not C1)',
+        family: 'Linguistic Isotopes', period: 4, col: 3, block: 'f-block',
+        stability: 'Crystallizing', stabilityScore: 3, orbitSpeed: 8.5, shells: [2, 4],
+        notes: 'Currently undergoing slow, deliberate crystallization through cursive drills, Dostoevsky, and Tolstoy.'
+      },
+      {
+        number: 9, symbol: 'Eg', name: 'Hieroglyphium', mass: 'Middle',
+        family: 'Linguistic Isotopes', period: 4, col: 4, block: 'f-block',
+        stability: 'Ancient Isotope', stabilityScore: 3, orbitSpeed: 7.5, shells: [2, 5],
+        notes: 'Ancient linguistic isotope. Appears spontaneously alongside Georgian grammar and Finnegans Wake whenever you have free time.'
+      },
+    ];
+
+    // Ordered by atomic number for keyboard stepping
+    const ELEMENTS_BY_NUMBER = [...ELEMENTS].sort((a, b) => a.number - b.number);
+
+    // =========================================================================
+    // 3. REACTION CHAMBER RECIPES
+    // =========================================================================
+    const CUSTOM_REACTIONS = {
+      'Pr+Sq': {
+        compound: 'The 3-Hour Detour',
+        formula: 'PrSq₂',
+        summary: 'Data pipeline work halts immediately. Output: a custom Manim visualization of hyperbolic tessellations and 14 open browser tabs on Micron.'
+      },
+      'Fr+Lp': {
+        compound: 'Tremolo Drift',
+        formula: 'LpFr',
+        summary: 'Exothermic sonic reaction. Begins as a J-Rock riff, ends forty-five minutes later with an Allen wrench and mild existential dread.'
+      },
+      'Mb+Ru': {
+        compound: 'Cyrillic Flow',
+        formula: 'Mb(Ru)A₁',
+        summary: 'Midnight blue resin meets black ink. Produces surprisingly neat Russian cursive loops and a sudden urge to re-read Dostoevsky.'
+      },
+      'As+Br': {
+        compound: 'Punta del Este Equilibrium',
+        formula: 'BrAs∞',
+        summary: 'Lowest energy state in the known universe. Bruno supervises the parrilla with 100% focus; chorizos al vino blanco achieve perfection.'
+      },
+      'Ci+Lx': {
+        compound: 'Editorial Perfection',
+        formula: 'CiLx',
+        summary: 'Zero triangles, immaculate kerning, and a cover page so crisp it could be framed in an archival gallery.'
+      },
+      'Eu+Hy': {
+        compound: 'Agglutinative Geodesic',
+        formula: 'EuHy₋₁',
+        summary: 'Suffixes stack exponentially along negatively curved paths. Stable only in the presence of coffee and a whiteboard.'
+      }
+    };
+
+    function synthesizeReaction(elA, elB) {
+      if (elA.symbol === 'Gn' || elB.symbol === 'Gn') {
+        return {
+          compound: 'No Reaction (Void)',
+          formula: '∅',
+          summary: 'Guaraní-0 does not exist in this sample. The reaction chamber remains completely empty despite an AI insisting otherwise.'
+        };
+      }
+      const key = [elA.symbol, elB.symbol].sort().join('+');
+      if (CUSTOM_REACTIONS[key]) {
+        return CUSTOM_REACTIONS[key];
+      }
+      // Clever dynamic fallback
+      const isVolatile = elA.stabilityScore <= 2 || elB.stabilityScore <= 2;
+      return {
+        compound: `${elA.name.replace(/ium$|ite$|in$|on$/, '')}-${elB.name} Alloy`,
+        formula: `${elA.symbol}${elB.symbol}`,
+        summary: isVolatile
+          ? `Unstable mixture of ${elA.family} and ${elB.family}. Emits spontaneous curiosity and briefly distracts from the task at hand.`
+          : `Harmonious synthesis combining ${elA.name}'s ${elA.mass.toLowerCase()} character with ${elB.name}. Stable under Punta del Este conditions.`
+      };
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE
+    // =========================================================================
+    let activeFamily = 'All';
+    let selectedNumber = 1; // Default to #1 Brunium
+    let reactionMode = false;
+    let reactants = []; // Array of up to 2 element numbers
+    let tediumLevel = 0; // 0 to 100
+
+    // DOM References
+    const filterBarEl = document.getElementById('filterBar');
+    const mainPeriodicGridEl = document.getElementById('mainPeriodicGrid');
+    const fBlockGridEl = document.getElementById('fBlockGrid');
+    const inspectorPanelEl = document.getElementById('inspectorPanel');
+    const reactionChamberPanelEl = document.getElementById('reactionChamberPanel');
+    const tediumSliderEl = document.getElementById('tediumSlider');
+    const tediumValueEl = document.getElementById('tediumValue');
+    const tediumDotEl = document.getElementById('tediumDot');
+    const tediumStatusBadgeEl = document.getElementById('tediumStatusBadge');
+    const tediumStatusTextEl = document.getElementById('tediumStatusText');
+    const reactionModeToggleEl = document.getElementById('reactionModeToggle');
+    const reactionModeDotEl = document.getElementById('reactionModeDot');
+    const emblemResetBtn = document.getElementById('emblemResetBtn');
+
+    // =========================================================================
+    // 5. RENDER FUNCTIONS
+    // =========================================================================
+
+    function renderFilters() {
+      filterBarEl.innerHTML = '';
+      FAMILIES.forEach((fam) => {
+        const isActive = activeFamily === fam.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = [
+          'inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[11px] transition-all border',
+          isActive
+            ? 'bg-oxblood text-paper border-oxblood shadow-sm'
+            : 'bg-paper text-graphite border-stone hover:border-graphite/50'
+        ].join(' ');
+        btn.innerHTML = `
+          <span class="w-2 h-2 rounded-full ${isActive ? 'bg-paper' : fam.dotClass}"></span>
+          <span>${fam.label}</span>
+        `;
+        btn.addEventListener('click', () => {
+          activeFamily = fam.id;
+          renderFilters();
+          renderTable();
+        });
+        filterBarEl.appendChild(btn);
+      });
+    }
+
+    function createTileButton(el) {
+      const matchesFilter = activeFamily === 'All' || el.family === activeFamily;
+      const isSelected = selectedNumber === el.number;
+      const isReactant = reactants.includes(el.number);
+      const dotClass = FAMILY_DOT_MAP[el.family] || 'bg-gall';
+
+      // Tedium Index Dynamic Modifiers
+      const isWorkEl = el.symbol === 'Pr' || el.symbol === 'Lx';
+      const isEscapeEl = el.symbol === 'Eg' || el.symbol === 'Ru' || el.symbol === 'Hy';
+      const isSq = el.symbol === 'Sq';
+
+      let tediumClasses = '';
+      let inlineStyle = '';
+      let escapeBadge = '';
+
+      if (tediumLevel >= 35) {
+        if (isSq) {
+          const pulseSpeed = Math.max(0.55, 2.0 - (tediumLevel / 100) * 1.4).toFixed(2);
+          tediumClasses += ' tedium-sq-alert';
+          inlineStyle = `--pulse-speed: ${pulseSpeed}s;`;
+        } else if (isEscapeEl && tediumLevel >= 50) {
+          tediumClasses += ' tedium-escape-glow';
+          escapeBadge = `<span class="absolute -top-1.5 -right-1.5 px-1.5 py-0.5 rounded-full bg-oxblood text-paper font-mono text-[8px] uppercase tracking-wider shadow-sm">Escape</span>`;
+        } else if (isWorkEl && tediumLevel >= 40) {
+          const opacityVal = Math.max(0.32, 1 - ((tediumLevel - 30) / 100) * 0.85).toFixed(2);
+          inlineStyle = `opacity: ${opacityVal};`;
+        }
+      }
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.style = inlineStyle;
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      btn.className = [
+        'element-tile relative flex flex-col justify-between text-left p-2.5 rounded-xl border border-stone bg-paper min-h-[96px] focus:outline-none focus:ring-1 focus:ring-oxblood',
+        isSelected ? 'is-selected' : '',
+        isReactant ? 'is-reactant' : '',
+        !matchesFilter ? 'is-dimmed' : '',
+        tediumClasses
+      ].join(' ');
+
+      const reactantBadge = isReactant
+        ? `<span class="absolute -top-1.5 -left-1.5 w-4 h-4 rounded-full bg-gall text-paper font-mono text-[9px] flex items-center justify-center">${reactants.indexOf(el.number) + 1}</span>`
+        : '';
+
+      btn.innerHTML = `
+        ${reactantBadge}
+        ${escapeBadge}
+        <div class="flex items-center justify-between gap-1 w-full">
+          <span class="font-mono text-[10px] font-medium ${isSelected ? 'text-oxblood' : 'text-graphite/70'}">
+            ${el.number}
+          </span>
+          <span class="w-1.5 h-1.5 rounded-full flex-shrink-0 ${dotClass}" title="${el.family}"></span>
+        </div>
+
+        <div class="my-1">
+          <span class="font-mono text-xl font-semibold tracking-tight leading-none ${isSelected || (isSq && tediumLevel >= 35) ? 'text-oxblood' : 'text-gall'}">
+            ${el.symbol}
+          </span>
+        </div>
+
+        <div class="w-full">
+          <div class="font-serif text-[11px] font-medium text-graphite truncate leading-tight">
+            ${el.name}
+          </div>
+          <div class="font-mono text-[8.5px] text-graphite/60 truncate mt-0.5">
+            ${el.mass}
+          </div>
+        </div>
+      `;
+
+      btn.addEventListener('click', () => {
+        if (reactionMode) {
+          toggleReactant(el.number);
+        }
+        selectedNumber = el.number;
+        renderTable();
+        renderInspector();
+        renderReactionChamber();
+      });
+
+      return btn;
+    }
+
+    function renderTable() {
+      // 1. Main Periods 1–3 (8 Columns)
+      mainPeriodicGridEl.innerHTML = '';
+      for (let period = 1; period <= 3; period++) {
+        // Period Number Label
+        const periodLabel = document.createElement('div');
+        periodLabel.className = 'flex items-center justify-center font-mono text-[11px] text-graphite/50';
+        periodLabel.textContent = period;
+        mainPeriodicGridEl.appendChild(periodLabel);
+
+        for (let col = 1; col <= 8; col++) {
+          const el = ELEMENTS.find((e) => e.block === 'main' && e.period === period && e.col === col);
+          if (el) {
+            mainPeriodicGridEl.appendChild(createTileButton(el));
+          } else {
+            // Empty stepped cell
+            const empty = document.createElement('div');
+            empty.className = 'min-h-[96px]';
+            mainPeriodicGridEl.appendChild(empty);
+          }
+        }
+      }
+
+      // 2. Detached f-Block Row (Linguistic Isotopes — Rare Earths)
+      fBlockGridEl.innerHTML = '';
+      // Label spanning period col + cols 1-2
+      const fLabel = document.createElement('div');
+      fLabel.className = 'col-span-3 pr-2 text-right';
+      fLabel.innerHTML = `
+        <span class="block font-mono text-[10px] uppercase tracking-[0.14em] text-oxblood font-medium">
+          f-Block · Rare Earths
+        </span>
+        <span class="font-serif italic text-xs text-graphite/75">
+          Linguistic Isotopes
+        </span>
+      `;
+      fBlockGridEl.appendChild(fLabel);
+
+      // Cols 3 to 8
+      for (let col = 3; col <= 8; col++) {
+        const el = ELEMENTS.find((e) => e.block === 'f-block' && e.col === col);
+        if (el) {
+          fBlockGridEl.appendChild(createTileButton(el));
+        } else {
+          const empty = document.createElement('div');
+          empty.className = 'min-h-[96px]';
+          fBlockGridEl.appendChild(empty);
+        }
+      }
+    }
+
+    function buildOrbitalSVG(el) {
+      // Strictly circular Bohr / Orbital model
+      if (el.symbol === 'Gn') {
+        // Void element: dashed empty circle
+        return `
+          <svg viewBox="0 0 120 120" class="w-24 h-24 flex-shrink-0" aria-label="Empty void orbital model">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#D8D2C5" stroke-width="1" stroke-dasharray="3 4" />
+            <circle cx="60" cy="60" r="28" fill="none" stroke="#D8D2C5" stroke-width="1" stroke-dasharray="2 4" />
+            <circle cx="60" cy="60" r="10" fill="none" stroke="#7A1C1C" stroke-width="1" stroke-dasharray="2 2" />
+            <text x="60" y="64" text-anchor="middle" class="font-mono text-[10px] fill-graphite/50">∅</text>
+          </svg>
+        `;
+      }
+
+      // Speed increases when Tedium is high for Sidequestium
+      let baseSpeed = el.orbitSpeed || 12;
+      if (el.symbol === 'Sq' && tediumLevel > 20) {
+        baseSpeed = Math.max(0.8, baseSpeed - (tediumLevel / 100) * 1.9);
+      }
+
+      const innerCount = el.shells[0] || 2;
+      const outerCount = el.shells[1] || 3;
+
+      const buildDots = (count, radius, fill) => {
+        let dots = '';
+        for (let i = 0; i < count; i++) {
+          const angle = (i * 2 * Math.PI) / count;
+          const cx = (60 + radius * Math.cos(angle)).toFixed(1);
+          const cy = (60 + radius * Math.sin(angle)).toFixed(1);
+          dots += `<circle cx="${cx}" cy="${cy}" r="3.2" fill="${fill}" />`;
+        }
+        return dots;
+      };
+
+      return `
+        <svg viewBox="0 0 120 120" class="w-24 h-24 flex-shrink-0" aria-label="Animated orbital model for ${el.name}">
+          <!-- Outer Shell -->
+          <g class="orbit-ring" style="--orbit-duration: ${(baseSpeed * 1.35).toFixed(2)}s;">
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#D8D2C5" stroke-width="1" />
+            ${buildDots(outerCount, 48, '#141210')}
+          </g>
+          <!-- Inner Shell -->
+          <g class="orbit-ring-reverse" style="--orbit-duration: ${baseSpeed.toFixed(2)}s;">
+            <circle cx="60" cy="60" r="30" fill="none" stroke="#D8D2C5" stroke-width="1" stroke-dasharray="2 2" />
+            ${buildDots(innerCount, 30, '#7A1C1C')}
+          </g>
+          <!-- Nucleus -->
+          <circle cx="60" cy="60" r="14" fill="#FAF8F3" stroke="#7A1C1C" stroke-width="1.4" />
+          <text x="60" y="64" text-anchor="middle" class="font-mono text-[11px] font-semibold fill-oxblood">${el.symbol}</text>
+        </svg>
+      `;
+    }
+
+    function renderInspector() {
+      const el = ELEMENTS.find((e) => e.number === selectedNumber);
+      if (!el) {
+        inspectorPanelEl.innerHTML = `
+          <div class="animate-fade text-center py-6">
+            <div class="w-12 h-12 rounded-full border border-stone bg-cotton flex items-center justify-center mx-auto mb-3">
+              <span class="font-mono text-sm font-semibold text-oxblood">16</span>
+            </div>
+            <h3 class="font-serif text-xl font-medium text-gall">Select an Element</h3>
+            <p class="font-sans text-xs text-graphite/75 mt-1.5 max-w-xs mx-auto">
+              Click any tile in the stepped periodic table to inspect its circular orbital model and behavioral notes.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const dotClass = FAMILY_DOT_MAP[el.family] || 'bg-gall';
+      const isReactant = reactants.includes(el.number);
+      const stabilityPct = Math.round((el.stabilityScore / 5) * 100);
+
+      inspectorPanelEl.innerHTML = `
+        <div class="animate-fade">
+          <!-- Header -->
+          <div class="flex items-center justify-between pb-3 border-b border-stone">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full ${dotClass}"></span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-graphite/80">${el.family}</span>
+            </div>
+            <span class="font-mono text-xs font-medium text-oxblood">No. ${String(el.number).padStart(2, '0')}</span>
+          </div>
+
+          <!-- Orbital Model + Identity -->
+          <div class="py-4 flex items-center gap-4 border-b border-stone/70">
+            ${buildOrbitalSVG(el)}
+            <div class="min-w-0">
+              <h3 class="font-serif text-2xl font-medium text-gall leading-tight">${el.name}</h3>
+              <p class="font-mono text-xs text-graphite/75 mt-1">
+                State: <span class="text-gall font-medium">${el.mass}</span>
+              </p>
+              <button
+                type="button"
+                onclick="toggleReactant(${el.number})"
+                class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-mono text-[11px] transition-colors ${
+                  isReactant
+                    ? 'bg-gall text-paper border-gall'
+                    : 'bg-cotton text-graphite border-stone hover:border-oxblood hover:text-oxblood'
+                }"
+              >
+                <span class="w-1.5 h-1.5 rounded-full ${isReactant ? 'bg-paper' : 'bg-oxblood'}"></span>
+                <span>${isReactant ? 'In Reaction Chamber' : 'Add to Reaction'}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Stability Bar -->
+          <div class="py-3.5 border-b border-stone/70">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-graphite/60">Stability</span>
+              <span class="font-serif text-sm font-medium text-gall">${el.stability}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-cotton border border-stone/60 overflow-hidden">
+              <div class="h-full rounded-full bg-oxblood transition-all duration-300" style="width: ${stabilityPct}%;"></div>
+            </div>
+          </div>
+
+          <!-- Behavioral Notes -->
+          <div class="py-4 border-b border-stone/70">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.14em] text-graphite/60 mb-1.5">
+              Behavioral Notes
+            </span>
+            <p class="font-sans text-sm leading-relaxed text-graphite">
+              ${el.notes}
+            </p>
+          </div>
+
+          <!-- Step Navigation -->
+          <div class="pt-3.5 flex items-center justify-between">
+            <button
+              type="button"
+              onclick="stepElement(-1)"
+              class="px-3 py-1.5 rounded-full border border-stone bg-cotton font-mono text-[11px] text-graphite hover:border-oxblood hover:text-oxblood transition-colors"
+            >
+              ← Prev
+            </button>
+            <span class="font-mono text-[10px] text-graphite/50">
+              Period ${el.period <= 3 ? el.period : 'f'} · Group ${el.col}
+            </span>
+            <button
+              type="button"
+              onclick="stepElement(1)"
+              class="px-3 py-1.5 rounded-full border border-stone bg-cotton font-mono text-[11px] text-graphite hover:border-oxblood hover:text-oxblood transition-colors"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReactionChamber() {
+      const elA = reactants[0] ? ELEMENTS.find((e) => e.number === reactants[0]) : null;
+      const elB = reactants[1] ? ELEMENTS.find((e) => e.number === reactants[1]) : null;
+      const result = elA && elB ? synthesizeReaction(elA, elB) : null;
+
+      const slotHTML = (el, idx) =>
+        el
+          ? `
+            <button
+              type="button"
+              onclick="toggleReactant(${el.number})"
+              title="Click to remove"
+              class="flex-1 p-2.5 rounded-xl border border-gall bg-cotton text-center hover:border-oxblood transition-colors"
+            >
+              <span class="block font-mono text-lg font-semibold text-oxblood leading-none">${el.symbol}</span>
+              <span class="block font-serif text-[11px] text-graphite mt-1 truncate">${el.name}</span>
+            </button>
+          `
+          : `
+            <div class="flex-1 p-2.5 rounded-xl border border-dashed border-stone bg-cotton/50 text-center">
+              <span class="block font-mono text-sm text-graphite/40">Slot ${idx}</span>
+              <span class="block font-mono text-[9px] text-graphite/40 mt-1">Select element</span>
+            </div>
+          `;
+
+      reactionChamberPanelEl.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between pb-3 border-b border-stone">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-gall"></span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-gall font-medium">
+                Reaction Chamber
+              </span>
+            </div>
+            ${
+              reactants.length > 0
+                ? `<button type="button" onclick="clearReactants()" class="font-mono text-[10px] text-oxblood hover:underline">Clear</button>`
+                : `<span class="font-mono text-[10px] text-graphite/50">Combine 2</span>`
+            }
+          </div>
+
+          <!-- Reactant Slots -->
+          <div class="py-4 flex items-center gap-2.5">
+            ${slotHTML(elA, 1)}
+            <span class="font-mono text-sm text-graphite/60">+</span>
+            ${slotHTML(elB, 2)}
+          </div>
+
+          <!-- Synthesized Result -->
+          ${
+            result
+              ? `
+                <div class="animate-fade p-3.5 rounded-xl border border-oxblood/30 bg-cotton">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h4 class="font-serif text-base font-medium text-oxblood">${result.compound}</h4>
+                    <span class="font-mono text-[11px] font-semibold text-gall">${result.formula}</span>
+                  </div>
+                  <p class="font-sans text-xs leading-relaxed text-graphite mt-1.5">
+                    ${result.summary}
+                  </p>
+                </div>
+              `
+              : `
+                <p class="font-sans text-xs text-graphite/70 leading-relaxed">
+                  Toggle <strong>Reaction Mode</strong> above or click <em>Add to Reaction</em> on any two elements to synthesize a compound. Try <span class="font-mono text-[11px] text-oxblood">Pr + Sq</span> or <span class="font-mono text-[11px] text-oxblood">Br + As</span>.
+                </p>
+              `
+          }
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. INTERACTION HANDLERS
+    // =========================================================================
+
+    function toggleReactant(num) {
+      if (reactants.includes(num)) {
+        reactants = reactants.filter((n) => n !== num);
+      } else {
+        if (reactants.length >= 2) {
+          reactants.shift(); // Keep latest 2
+        }
+        reactants.push(num);
+      }
+      renderTable();
+      renderInspector();
+      renderReactionChamber();
+    }
+
+    function clearReactants() {
+      reactants = [];
+      renderTable();
+      renderInspector();
+      renderReactionChamber();
+    }
+
+    function stepElement(delta) {
+      const idx = ELEMENTS_BY_NUMBER.findIndex((e) => e.number === selectedNumber);
+      const nextIdx =
+        idx === -1
+          ? 0
+          : (idx + delta + ELEMENTS_BY_NUMBER.length) % ELEMENTS_BY_NUMBER.length;
+      selectedNumber = ELEMENTS_BY_NUMBER[nextIdx].number;
+      renderTable();
+      renderInspector();
+    }
+
+    function updateTediumUI() {
+      tediumValueEl.textContent = `${tediumLevel}%`;
+      if (tediumLevel >= 50) {
+        tediumDotEl.className = 'w-2 h-2 rounded-full bg-oxblood';
+        tediumStatusBadgeEl.classList.remove('hidden');
+        tediumStatusTextEl.textContent =
+          tediumLevel >= 80
+            ? 'Critical Tedium: Sidequestium decay imminent · Escape Vectors active'
+            : 'Elevated Tedium: Work elements dimming · Escape Vectors glowing';
+      } else if (tediumLevel >= 35) {
+        tediumDotEl.className = 'w-2 h-2 rounded-full bg-amber-700';
+        tediumStatusBadgeEl.classList.remove('hidden');
+        tediumStatusTextEl.textContent = 'Sidequestium destabilizing...';
+      } else {
+        tediumDotEl.className = 'w-2 h-2 rounded-full bg-stone';
+        tediumStatusBadgeEl.classList.add('hidden');
+      }
+      renderTable();
+      if (selectedNumber === 15) renderInspector(); // Update Sq orbital speed live
+    }
+
+    // Event Listeners
+    tediumSliderEl.addEventListener('input', (e) => {
+      tediumLevel = Number(e.target.value);
+      updateTediumUI();
+    });
+
+    reactionModeToggleEl.addEventListener('click', () => {
+      reactionMode = !reactionMode;
+      if (reactionMode) {
+        reactionModeToggleEl.className =
+          'inline-flex items-center gap-2 px-4 py-2 rounded-full border border-oxblood bg-oxblood font-mono text-xs text-paper transition-all shadow-sm';
+        reactionModeDotEl.className = 'w-2 h-2 rounded-full bg-paper';
+      } else {
+        reactionModeToggleEl.className =
+          'inline-flex items-center gap-2 px-4 py-2 rounded-full border border-stone bg-paper font-mono text-xs text-graphite hover:border-oxblood transition-all';
+        reactionModeDotEl.className = 'w-2 h-2 rounded-full bg-stone';
+      }
+    });
+
+    emblemResetBtn.addEventListener('click', () => {
+      selectedNumber = null;
+      activeFamily = 'All';
+      tediumLevel = 0;
+      tediumSliderEl.value = 0;
+      clearReactants();
+      renderFilters();
+      updateTediumUI();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepElement(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepElement(-1);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        selectedNumber = null;
+        renderTable();
+        renderInspector();
+      }
+    });
+
+    // =========================================================================
+    // 7. INITIALIZATION
+    // =========================================================================
+    renderFilters();
+    renderTable();
+    renderInspector();
+    renderReactionChamber();
+  </script>
+</body>
+</html>
