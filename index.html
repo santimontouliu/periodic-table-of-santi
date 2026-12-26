@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Periodic Table of Santi — v2.0</title>
+  <title>The Periodic Table of Santi — Plate III</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F5F1E8;
-      --paper: #FAF8F3;
-      --paper-hover: #FFFDF9;
-      --stone: #D8D2C5;
-      --stone-strong: #B9B09E;
-      --ink: #141210;
-      --ink-muted: #5A544B;
-      --ink-soft: #7E776B;
+      --bg: #F6F3EC;
+      --paper: #FBF9F4;
+      --paper-hover: #FFFFFF;
+      --rule: #DCD6CA;
+      --rule-strong: #BDB5A5;
+      --ink: #151311;
+      --ink-muted: #5C564D;
+      --ink-soft: #857E72;
       --oxblood: #7A1C1C;
-      --oxblood-soft: rgba(122, 28, 28, 0.10);
+      --oxblood-tint: rgba(122, 28, 28, 0.06);
 
-      /* Archival category accents */
+      /* Restrained monochrome-first category dots */
       --cat-core: #2D4A3E;
       --cat-stem: #2C4257;
       --cat-work: #5C4738;
@@ -29,13 +29,16 @@
       --cat-fluent: #3B4E6B;
       --cat-rabbit: #5E3A58;
       --cat-volatile: #8C2D19;
-      --cat-void: #6E6A63;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      font-size: 16px;
     }
 
     body {
@@ -47,118 +50,151 @@
       min-height: 100vh;
     }
 
-    /* Subtle archival paper grain */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.025;
-      background-image: radial-gradient(var(--ink) 0.6px, transparent 0.6px);
-      background-size: 16px 16px;
-      z-index: 0;
-    }
-
-    .app-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 1460px;
+    .plate {
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 28px 28px 64px;
+      padding: 40px 36px 56px;
     }
 
-    /* Header */
-    header {
+    /* Header: Archival Monograph Title Block */
+    .plate-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .title-lockup {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .seal-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .seal-btn:hover {
+      transform: rotate(24deg);
+      border-color: var(--oxblood);
+    }
+
+    .seal-btn svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .plate-header h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    .plate-meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .plate-edition {
+      text-align: right;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    /* Quiet Utility Strip */
+    .utility-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--stone);
-      margin-bottom: 22px;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
     }
 
-    .brand {
+    .lens-group {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .emblem-btn {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: 1.5px solid var(--ink);
-      background: var(--paper);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .emblem-btn:hover {
-      transform: scale(1.05);
-      border-color: var(--oxblood);
-      background: var(--paper-hover);
-    }
-
-    .emblem-btn svg {
-      width: 34px;
-      height: 34px;
-    }
-
-    .title-group h1 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .title-group .subtitle {
+    .strip-label {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--ink-muted);
-      letter-spacing: 0.04em;
+      font-size: 0.66rem;
       text-transform: uppercase;
-      margin-top: 4px;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-right: 6px;
     }
 
-    /* Header Controls: Tedium + Reaction Toggle */
-    .header-controls {
+    .text-toggle {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .text-toggle:hover {
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+
+    .text-toggle.active {
+      color: var(--ink);
+      border-color: var(--ink);
+      background: var(--paper);
+    }
+
+    .utility-right {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
     }
 
-    .tedium-box {
+    .tedium-inline {
       display: flex;
       align-items: center;
-      gap: 12px;
-      background: var(--paper);
-      border: 1px solid var(--stone);
-      border-radius: 999px;
-      padding: 8px 16px;
-    }
-
-    .tedium-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      white-space: nowrap;
+      gap: 10px;
     }
 
     .tedium-slider {
       -webkit-appearance: none;
       appearance: none;
-      width: 115px;
-      height: 4px;
-      background: var(--stone);
+      width: 96px;
+      height: 2px;
+      background: var(--rule-strong);
       border-radius: 999px;
       outline: none;
       cursor: pointer;
@@ -167,248 +203,263 @@
     .tedium-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 14px;
-      height: 14px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      background: var(--oxblood);
-      border: 2px solid var(--paper);
-      box-shadow: 0 0 0 1px var(--oxblood);
+      background: var(--ink);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--ink);
       cursor: pointer;
-      transition: transform 0.15s ease;
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
-    .tedium-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
+    .tedium-slider.high::-webkit-slider-thumb {
+      background: var(--oxblood);
+      box-shadow: 0 0 0 1px var(--oxblood);
     }
 
     .tedium-val {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      min-width: 36px;
-      text-align: right;
-      color: var(--ink);
+      font-size: 0.7rem;
+      min-width: 32px;
+      color: var(--ink-muted);
     }
 
     .tedium-val.high {
       color: var(--oxblood);
+      font-weight: 500;
     }
 
-    .mode-btn {
+    .ghost-btn {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--ink);
-      background: var(--paper);
-      color: var(--ink);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .mode-btn .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ink-soft);
-      transition: background-color 0.2s ease;
-    }
-
-    .mode-btn.active {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    .mode-btn.active .dot {
-      background: #E07A5F;
-    }
-
-    .mode-btn:hover:not(.active) {
-      border-color: var(--oxblood);
-      color: var(--oxblood);
-    }
-
-    /* Filter Bar */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .filter-pill {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--stone);
-      background: var(--paper);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid transparent;
+      padding: 3px 0;
       color: var(--ink-muted);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: all 0.18s ease;
+      gap: 6px;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .filter-pill .swatch {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-    }
-
-    .filter-pill:hover {
-      border-color: var(--ink-muted);
+    .ghost-btn:hover {
       color: var(--ink);
+      border-bottom-color: var(--ink);
     }
 
-    .filter-pill.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--paper);
-    }
-
-    .tedium-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 16px;
-      margin-bottom: 18px;
-      border-radius: 8px;
-      background: var(--oxblood-soft);
-      border: 1px solid rgba(122, 28, 28, 0.25);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
+    .ghost-btn.active {
       color: var(--oxblood);
+      border-bottom-color: var(--oxblood);
     }
 
-    .tedium-banner.visible {
+    .ghost-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+    }
+
+    .ghost-btn.active .ghost-dot {
+      background: currentColor;
+    }
+
+    /* Tedium Status Whisper */
+    .tedium-whisper {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      color: var(--oxblood);
+      padding: 8px 14px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(122, 28, 28, 0.25);
+      background: var(--oxblood-tint);
+      border-radius: 4px;
+    }
+
+    .tedium-whisper.visible {
       display: flex;
     }
 
-    /* Main Workspace */
-    .workspace {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 370px;
-      gap: 28px;
-      align-items: start;
+    /* Table Layout */
+    .table-scroll {
+      width: 100%;
     }
 
-    /* Periodic Table Container */
-    .table-stage {
-      min-width: 0;
-    }
-
-    .group-headers {
+    .group-row {
       display: grid;
-      grid-template-columns: 28px repeat(8, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: 24px repeat(8, minmax(0, 1fr));
+      gap: 10px;
       margin-bottom: 8px;
       text-align: center;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
       color: var(--ink-soft);
-      letter-spacing: 0.08em;
     }
 
     .period-grid {
       display: grid;
-      grid-template-columns: 28px repeat(8, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: 24px repeat(8, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
     }
 
-    .period-label {
+    .period-num {
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.66rem;
       color: var(--ink-soft);
     }
 
-    /* Element Tile */
+    /* Period 1 Center: "How to Read" Specimen Key */
+    .how-to-read {
+      grid-column: 3 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 6px 20px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background: rgba(251, 249, 244, 0.45);
+    }
+
+    .htr-diagram {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-shrink: 0;
+    }
+
+    .htr-svg {
+      width: 390px;
+      height: 118px;
+      display: block;
+    }
+
+    .htr-phases {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-left: 22px;
+      border-left: 1px solid var(--rule);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .htr-phases-title {
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+      margin-bottom: 2px;
+    }
+
+    .phase-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .phase-glyph {
+      width: 9px;
+      height: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Element Tile: Minimal Archival Plate Cell */
     .tile {
       position: relative;
-      aspect-ratio: 1 / 1.06;
+      aspect-ratio: 1 / 1.05;
       background: var(--paper);
-      border: 1px solid var(--stone);
-      border-radius: 6px;
-      padding: 8px 9px;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 9px 10px 8px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       text-align: left;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.25s ease, filter 0.25s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.22s ease, opacity 0.25s ease, box-shadow 0.2s ease;
       overflow: hidden;
-    }
-
-    .tile::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--tile-accent, var(--ink));
-      opacity: 0.75;
     }
 
     .tile:hover {
       transform: translateY(-2px);
+      border-color: var(--ink);
       background: var(--paper-hover);
-      border-color: var(--ink-muted);
-      box-shadow: 0 6px 16px rgba(20, 18, 16, 0.07);
+      box-shadow: 0 8px 20px rgba(21, 19, 17, 0.06);
       z-index: 2;
     }
 
     .tile.selected {
       border-color: var(--ink);
-      box-shadow: 0 0 0 1.5px var(--ink), 0 8px 20px rgba(20, 18, 16, 0.10);
+      box-shadow: inset 0 0 0 1px var(--ink);
       background: var(--paper-hover);
       z-index: 3;
     }
 
     .tile.in-reaction {
       border-color: var(--oxblood);
-      box-shadow: 0 0 0 1.5px var(--oxblood);
+      box-shadow: inset 0 0 0 1px var(--oxblood);
     }
 
     .tile.dimmed {
-      opacity: 0.28;
-      filter: grayscale(0.4);
+      opacity: 0.22;
     }
 
     .tile.tedium-dim {
-      opacity: 0.36;
-      filter: saturate(0.35);
+      opacity: 0.34;
     }
 
     .tile.escape-glow {
-      border-color: var(--tile-accent);
-      box-shadow: 0 0 0 1.5px var(--tile-accent), 0 0 18px rgba(44, 66, 87, 0.16);
+      border-color: var(--ink);
       background: var(--paper-hover);
+      box-shadow: 0 0 0 1px var(--ink), 0 6px 16px rgba(21, 19, 17, 0.08);
     }
 
     .tile.sq-alert {
       border-color: var(--oxblood);
-      animation: sqPulse 1.4s ease-in-out infinite;
+      animation: sqPulse 1.5s ease-in-out infinite;
     }
 
     @keyframes sqPulse {
-      0%, 100% {
-        box-shadow: 0 0 0 1px var(--oxblood), 0 0 0 0 rgba(122, 28, 28, 0.35);
-      }
-      50% {
-        box-shadow: 0 0 0 1.5px var(--oxblood), 0 0 0 7px rgba(122, 28, 28, 0);
-      }
+      0%, 100% { box-shadow: 0 0 0 1px var(--oxblood), 0 0 0 0 rgba(122, 28, 28, 0.28); }
+      50% { box-shadow: 0 0 0 1px var(--oxblood), 0 0 0 6px rgba(122, 28, 28, 0); }
+    }
+
+    /* Heatmap overlay layer for Property Lenses */
+    .tile-heat {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, background-color 0.28s ease;
+      opacity: 0;
+    }
+
+    .tile-content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .tile-top {
@@ -416,25 +467,18 @@
       justify-content: space-between;
       align-items: center;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       color: var(--ink-soft);
-    }
-
-    .tile-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--tile-accent, var(--ink));
-      opacity: 0.85;
     }
 
     .tile-symbol {
       font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(1.25rem, 2vw, 1.65rem);
-      font-weight: 600;
-      line-height: 1.05;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.025em;
       color: var(--ink);
-      letter-spacing: -0.02em;
+      margin-top: 2px;
     }
 
     .tile-bottom {
@@ -444,7 +488,7 @@
     }
 
     .tile-name {
-      font-size: 0.66rem;
+      font-size: 0.68rem;
       font-weight: 500;
       color: var(--ink);
       white-space: nowrap;
@@ -452,339 +496,446 @@
       text-overflow: ellipsis;
     }
 
-    .tile-mass {
+    .tile-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.58rem;
+      font-size: 0.56rem;
       color: var(--ink-soft);
+    }
+
+    .tile-sub span:first-child {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .cat-pip {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .lens-readout {
+      position: absolute;
+      bottom: 8px;
+      right: 9px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 500;
+      color: var(--ink);
+      display: none;
+    }
+
+    body[data-lens="stability"] .lens-readout,
+    body[data-lens="frequency"] .lens-readout,
+    body[data-lens="volatility"] .lens-readout {
+      display: block;
+    }
+
+    body[data-lens="stability"] .tile-sub,
+    body[data-lens="frequency"] .tile-sub,
+    body[data-lens="volatility"] .tile-sub {
+      visibility: hidden;
     }
 
     .spacer {
       pointer-events: none;
     }
 
-    /* Center Table Legend Callout inside Period 1 gap */
-    .period-callout {
-      grid-column: 3 / 9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 14px;
-      border: 1px dashed var(--stone-strong);
-      border-radius: 6px;
-      background: rgba(250, 248, 243, 0.55);
-      gap: 14px;
-    }
-
-    .callout-circle {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid var(--stone-strong);
-      display: grid;
-      place-items: center;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.65rem;
-      color: var(--ink-muted);
-      flex-shrink: 0;
-    }
-
-    .callout-text {
-      font-family: 'Newsreader', Georgia, serif;
-      font-style: italic;
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-    }
-
-    /* Detached Two-Row f-Block */
-    .fblock-wrapper {
-      margin-top: 26px;
-      padding-top: 20px;
-      border-top: 1px solid var(--stone);
-    }
-
-    .fblock-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 12px;
-      padding-left: 36px;
-    }
-
-    .fblock-title {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-    }
-
-    .fblock-sub {
-      font-family: 'Newsreader', Georgia, serif;
-      font-style: italic;
-      font-size: 0.86rem;
-      color: var(--ink-soft);
+    /* Detached f-Block */
+    .fblock-section {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
     }
 
     .fblock-row {
       display: grid;
-      grid-template-columns: 28px repeat(8, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 8px;
+      grid-template-columns: 24px repeat(8, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
       align-items: stretch;
     }
 
-    .series-tag {
+    .series-label {
       grid-column: 2 / 4;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 8px 10px;
-      border-left: 2px solid var(--stone-strong);
+      padding: 6px 12px 6px 14px;
+      border-left: 1px solid var(--ink);
     }
 
-    .series-tag strong {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .series-label strong {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 500;
+      font-size: 0.96rem;
       color: var(--ink);
+      line-height: 1.2;
     }
 
-    .series-tag span {
-      font-size: 0.68rem;
-      color: var(--ink-soft);
-      margin-top: 2px;
-    }
-
-    /* Inspector Panel */
-    .inspector {
-      position: sticky;
-      top: 24px;
-      background: var(--paper);
-      border: 1px solid var(--stone);
-      border-radius: 10px;
-      padding: 22px;
-      box-shadow: 0 10px 28px rgba(20, 18, 16, 0.04);
-    }
-
-    .inspector-kicker {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .series-label span {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.6rem;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--ink-soft);
-      margin-bottom: 12px;
+      margin-top: 3px;
     }
 
-    .cat-badge {
+    /* Bottom Typographic Legend */
+    .plate-footer {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .legend-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .legend-item {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--stone);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 0.64rem;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .cat-badge .dot {
+    .legend-item:hover {
+      color: var(--ink);
+    }
+
+    .legend-item.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .legend-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
     }
 
-    /* Bohr Model Box */
-    .bohr-stage {
+    .footer-keys {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.64rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.03em;
+    }
+
+    /* Slide-Over Inspector Sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(21, 19, 17, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 40;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(440px, 100vw);
+      background: var(--paper);
+      border-left: 1px solid var(--ink);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -16px 0 40px rgba(21, 19, 17, 0.08);
+    }
+
+    .sheet.open {
+      transform: translateX(0);
+    }
+
+    .sheet-top {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .sheet-tabs {
+      display: flex;
       gap: 18px;
-      padding: 14px;
-      border-radius: 8px;
-      background: var(--bg);
-      border: 1px solid var(--stone);
-      margin-bottom: 16px;
     }
 
-    .bohr-svg {
-      width: 94px;
-      height: 94px;
-      flex-shrink: 0;
-    }
-
-    @keyframes spinCW {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes spinCCW {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
-    .orbit-ring {
-      transform-origin: 50px 50px;
-    }
-
-    .el-heading h2 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.65rem;
-      font-weight: 500;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-
-    .el-heading .meta-line {
+    .sheet-tab {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--ink-muted);
-      margin-top: 5px;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: none;
+      border: none;
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      color: var(--ink-soft);
+      cursor: pointer;
     }
 
-    .stability-bar-wrap {
-      margin-top: 10px;
+    .sheet-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
     }
 
-    .stability-label {
+    .sheet-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--rule-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.15s ease;
+    }
+
+    .sheet-close:hover {
+      border-color: var(--ink);
+    }
+
+    .sheet-body {
+      padding: 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .sheet-kicker {
       display: flex;
       justify-content: space-between;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.65rem;
-      color: var(--ink-soft);
-      margin-bottom: 4px;
-    }
-
-    .stability-track {
-      height: 4px;
-      background: var(--stone);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .stability-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--ink);
-      transition: width 0.3s ease;
-    }
-
-    .notes-block {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.02rem;
-      line-height: 1.55;
-      color: var(--ink);
-      margin-bottom: 16px;
-    }
-
-    .bonds-section {
-      border-top: 1px solid var(--stone);
-      padding-top: 14px;
-      margin-bottom: 16px;
-    }
-
-    .section-micro {
+      align-items: center;
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.66rem;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--ink-soft);
-      margin-bottom: 8px;
+      margin-bottom: 16px;
     }
 
-    .bond-pills {
+    .bohr-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 16px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--bg);
+      margin-bottom: 20px;
+    }
+
+    .bohr-svg {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+    }
+
+    @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+    .orbit-ring {
+      transform-origin: 50px 50px;
+    }
+
+    .specimen-title h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 500;
+      font-size: 1.75rem;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .specimen-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+
+    .specimen-phase {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .specimen-notes {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    .metrics-block {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 16px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 20px;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 34px;
+      align-items: center;
+      gap: 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--ink-muted);
+    }
+
+    .metric-track {
+      height: 3px;
+      background: var(--rule);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .metric-fill {
+      height: 100%;
+      background: var(--ink);
+      border-radius: 999px;
+    }
+
+    .micro-heading {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+
+    .bond-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
+      margin-bottom: 22px;
     }
 
-    .bond-pill {
+    .bond-chip {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.7rem;
-      padding: 4px 10px;
+      font-size: 0.68rem;
+      padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid var(--stone);
+      border: 1px solid var(--rule-strong);
       background: var(--bg);
       color: var(--ink);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .bond-pill:hover {
+    .bond-chip:hover {
       border-color: var(--ink);
       background: var(--paper-hover);
     }
 
-    .inspector-actions {
+    .sheet-actions {
       display: flex;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .action-btn {
+    .btn-primary {
       flex: 1;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 9px 12px;
-      border-radius: 6px;
+      letter-spacing: 0.06em;
+      padding: 11px 14px;
+      border-radius: 4px;
       border: 1px solid var(--ink);
       background: var(--ink);
       color: var(--paper);
       cursor: pointer;
-      transition: opacity 0.18s ease, background-color 0.18s ease;
+      transition: opacity 0.15s ease;
     }
 
-    .action-btn:hover {
+    .btn-primary:hover {
       opacity: 0.88;
     }
 
-    .action-btn.secondary {
+    .btn-outline {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 11px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--rule-strong);
       background: transparent;
       color: var(--ink);
-      border-color: var(--stone-strong);
-      flex: 0 0 auto;
+      cursor: pointer;
     }
 
-    .action-btn.secondary:hover {
+    .btn-outline:hover {
       border-color: var(--ink);
-      opacity: 1;
     }
 
-    /* Reaction Chamber Panel */
-    .reaction-box {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--stone);
-    }
-
-    .reaction-slots {
+    /* Reaction Tab inside Sheet */
+    .r-slots {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .r-slot {
       flex: 1;
-      height: 46px;
-      border-radius: 8px;
-      border: 1px dashed var(--stone-strong);
+      height: 52px;
+      border: 1px dashed var(--rule-strong);
+      border-radius: 4px;
       background: var(--bg);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--ink-soft);
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .r-slot.filled {
@@ -792,113 +943,117 @@
       border-color: var(--ink);
       background: var(--paper-hover);
       color: var(--ink);
-      font-weight: 600;
+      font-weight: 500;
     }
 
-    .r-plus {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.2rem;
-      color: var(--ink-soft);
-    }
-
-    .reaction-output {
-      padding: 13px 14px;
-      border-radius: 8px;
+    .r-card {
+      padding: 18px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
       background: var(--bg);
-      border: 1px solid var(--stone);
+      margin-bottom: 22px;
     }
 
-    .reaction-output.synthesized {
+    .r-card.active {
       border-color: var(--oxblood);
-      background: rgba(122, 28, 28, 0.045);
+      background: var(--oxblood-tint);
     }
 
-    .reaction-title {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.12rem;
-      font-weight: 600;
-      color: var(--oxblood);
-      margin-bottom: 4px;
-    }
-
-    .reaction-formula {
+    .r-card .formula {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
       color: var(--ink-soft);
       margin-bottom: 6px;
     }
 
-    .reaction-desc {
-      font-size: 0.84rem;
-      line-height: 1.48;
+    .r-card h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 500;
+      font-size: 1.3rem;
+      color: var(--oxblood);
+      margin-bottom: 6px;
+    }
+
+    .r-card p {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1rem;
+      line-height: 1.52;
       color: var(--ink);
     }
 
-    /* Overview Stats */
-    .overview-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 14px 0 16px;
+    .preset-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .stat-card {
-      padding: 10px 12px;
-      border-radius: 6px;
+    .preset-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
       background: var(--bg);
-      border: 1px solid var(--stone);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease;
     }
 
-    .stat-card .num {
+    .preset-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .preset-btn strong {
       font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.4rem;
-      font-weight: 600;
-      line-height: 1.1;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--ink);
     }
 
-    .stat-card .lbl {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.64rem;
-      color: var(--ink-soft);
-      text-transform: uppercase;
-      margin-top: 3px;
-    }
-
-    .kbd-hint {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--stone);
+    .preset-btn span {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.66rem;
       color: var(--ink-soft);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
     }
 
-    .kbd {
-      display: inline-block;
-      padding: 1px 5px;
-      border: 1px solid var(--stone-strong);
+    /* Overview Grid inside Sheet */
+    .overview-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 18px 0 20px;
+    }
+
+    .ov-card {
+      padding: 12px 14px;
+      border: 1px solid var(--rule);
       border-radius: 4px;
       background: var(--bg);
-      color: var(--ink);
+    }
+
+    .ov-card .val {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .ov-card .lbl {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin-top: 4px;
     }
 
     /* Responsive */
-    @media (max-width: 1120px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
-      .inspector {
-        position: static;
-      }
-    }
-
-    @media (max-width: 760px) {
-      .app-shell {
-        padding: 18px 14px 48px;
+    @media (max-width: 980px) {
+      .plate {
+        padding: 24px 18px 44px;
       }
       .table-scroll {
         overflow-x: auto;
@@ -906,372 +1061,453 @@
         -webkit-overflow-scrolling: touch;
       }
       .table-inner {
-        min-width: 680px;
+        min-width: 780px;
+      }
+    }
+
+    /* Frameable Archival Print Mode */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 12mm;
+      }
+      body {
+        background: #FFFFFF;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .plate {
+        max-width: none;
+        padding: 0;
+      }
+      .utility-strip,
+      .tedium-whisper,
+      .footer-keys,
+      .sheet,
+      .sheet-backdrop {
+        display: none !important;
+      }
+      .tile {
+        break-inside: avoid;
+        box-shadow: none !important;
+      }
+      .tile.dimmed,
+      .tile.tedium-dim {
+        opacity: 1 !important;
       }
     }
   </style>
 </head>
-<body>
-  <div class="app-shell">
-    <header>
-      <div class="brand">
-        <button class="emblem-btn" id="overviewBtn" title="Compound Overview (Esc)" aria-label="Show Compound Overview">
+<body data-lens="standard">
+  <div class="plate">
+    <header class="plate-header">
+      <div class="title-lockup">
+        <button class="seal-btn" id="overviewBtn" type="button" title="Specimen Overview" aria-label="Open Specimen Overview">
           <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="20" cy="20" r="16" stroke="#141210" stroke-width="1.2"/>
-            <circle cx="20" cy="20" r="9.5" stroke="#7A1C1C" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
-            <circle cx="20" cy="20" r="3" fill="#141210"/>
-            <circle cx="36" cy="20" r="2.1" fill="#7A1C1C"/>
+            <circle cx="20" cy="20" r="16.5" stroke="#151311" stroke-width="1"/>
+            <circle cx="20" cy="20" r="10" stroke="#7A1C1C" stroke-width="1" stroke-dasharray="2.4 2.4"/>
+            <circle cx="20" cy="20" r="2.6" fill="#151311"/>
+            <circle cx="36.5" cy="20" r="2" fill="#7A1C1C"/>
           </svg>
         </button>
-        <div class="title-group">
+        <div>
           <h1>The Periodic Table of Santi</h1>
-          <div class="subtitle">Archival Monograph v2.0 &middot; 26 Elements &middot; Punta del Este Specimen</div>
+          <div class="plate-meta">Plate III &middot; The Unintentional Polymath &middot; 26 Elements</div>
         </div>
       </div>
 
-      <div class="header-controls">
-        <div class="tedium-box">
-          <label class="tedium-label" for="tediumSlider">Tedium Index</label>
-          <input type="range" id="tediumSlider" class="tedium-slider" min="0" max="100" value="15" />
-          <span class="tedium-val" id="tediumVal">15%</span>
-        </div>
-        <button class="mode-btn" id="reactionModeBtn" type="button">
-          <span class="dot"></span>
-          <span>Reaction Mode</span>
-        </button>
+      <div class="plate-edition">
+        <div>Punta del Este Specimen</div>
+        <div>κ = &minus;1 &middot; Archival Edition</div>
       </div>
     </header>
 
-    <div class="filter-bar" id="filterBar"></div>
+    <div class="utility-strip">
+      <div class="lens-group" id="lensGroup">
+        <span class="strip-label">Lens</span>
+        <button class="text-toggle active" data-lens="standard" type="button">Standard</button>
+        <button class="text-toggle" data-lens="stability" type="button">Stability</button>
+        <button class="text-toggle" data-lens="frequency" type="button">Daily Frequency</button>
+        <button class="text-toggle" data-lens="volatility" type="button">Volatility</button>
+      </div>
 
-    <div class="tedium-banner" id="tediumBanner">
-      <span id="tediumStatusText"></span>
+      <div class="utility-right">
+        <div class="tedium-inline">
+          <label class="strip-label" for="tediumSlider" style="margin:0;">Tedium</label>
+          <input type="range" id="tediumSlider" class="tedium-slider" min="0" max="100" value="15" />
+          <span class="tedium-val" id="tediumVal">15%</span>
+        </div>
+
+        <button class="ghost-btn" id="reactionBtn" type="button">
+          <span class="ghost-dot"></span>
+          <span>Reactions</span>
+        </button>
+
+        <button class="ghost-btn" id="printBtn" type="button" title="Format as frameable archival print">
+          <span>Print Plate</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="tedium-whisper" id="tediumWhisper">
+      <span id="tediumText"></span>
       <span>Escape vectors highlighted</span>
     </div>
 
-    <main class="workspace">
-      <section class="table-stage">
-        <div class="table-scroll">
-          <div class="table-inner">
-            <div class="group-headers">
-              <div></div>
-              <div>I</div><div>II</div><div>III</div><div>IV</div>
-              <div>V</div><div>VI</div><div>VII</div><div>VIII</div>
-            </div>
-
-            <div class="period-grid" id="mainGrid"></div>
-
-            <div class="fblock-wrapper">
-              <div class="fblock-header">
-                <div class="fblock-title">f-Block &middot; Linguistic Isotopes</div>
-                <div class="fblock-sub">Fluency Series (Lanthanides) &amp; Rabbit-Hole Series (Actinides)</div>
-              </div>
-              <div id="fblockGrid"></div>
-            </div>
-          </div>
+    <div class="table-scroll">
+      <div class="table-inner">
+        <div class="group-row">
+          <div></div>
+          <div>I</div><div>II</div><div>III</div><div>IV</div>
+          <div>V</div><div>VI</div><div>VII</div><div>VIII</div>
         </div>
-      </section>
 
-      <aside class="inspector" id="inspectorPanel"></aside>
-    </main>
+        <div class="period-grid" id="mainGrid"></div>
+
+        <section class="fblock-section" id="fblockGrid"></section>
+      </div>
+    </div>
+
+    <footer class="plate-footer">
+      <div class="legend-list" id="legendList"></div>
+      <div class="footer-keys">Click any element to inspect &middot; R Reactions &middot; Esc Close</div>
+    </footer>
   </div>
+
+  <!-- Slide-over Inspector / Reaction Sheet -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <aside class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet-top">
+      <div class="sheet-tabs">
+        <button class="sheet-tab active" data-tab="specimen" id="tabSpecimen" type="button">Specimen</button>
+        <button class="sheet-tab" data-tab="reactions" id="tabReactions" type="button">Reactions</button>
+        <button class="sheet-tab" data-tab="overview" id="tabOverview" type="button">Overview</button>
+      </div>
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="Close panel">&times;</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </aside>
 
   <script>
     const CATEGORIES = {
-      all:      { label: "All (26)",         color: "#141210" },
-      core:     { label: "Core & Daily",     color: "#2D4A3E" },
-      stem:     { label: "STEM & Mind",      color: "#2C4257" },
-      work:     { label: "Craft & Work",     color: "#5C4738" },
-      gear:     { label: "Aesthetics & Gear",color: "#6B532E" },
-      sound:    { label: "Sound & Lore",     color: "#7A1C1C" },
-      fluent:   { label: "Fluency Series",   color: "#3B4E6B" },
-      rabbit:   { label: "Rabbit-Hole",      color: "#5E3A58" },
-      volatile: { label: "Volatile / Void",  color: "#8C2D19" }
+      core:     { label: "Core & Daily",      color: "#2D4A3E" },
+      stem:     { label: "STEM & Mind",       color: "#2C4257" },
+      work:     { label: "Craft & Work",      color: "#5C4738" },
+      gear:     { label: "Aesthetics & Gear", color: "#6B532E" },
+      sound:    { label: "Sound & Lore",      color: "#7A1C1C" },
+      fluent:   { label: "Fluency Series",    color: "#3B4E6B" },
+      rabbit:   { label: "Rabbit-Hole",       color: "#5E3A58" },
+      volatile: { label: "Volatile / Void",   color: "#8C2D19" }
     };
 
+    const PHASES = {
+      solid:  { label: "Solid",  desc: "Daily Anchor" },
+      liquid: { label: "Liquid", desc: "Fluid Skill" },
+      gas:    { label: "Gas",    desc: "Volatile / Quest" },
+      vacuum: { label: "Vacuum", desc: "Absent (0.00)" }
+    };
+
+    // Strictly circular SVG phase glyphs
+    function phaseSVG(phase, size = 9) {
+      if (phase === "solid") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.6" fill="#151311"/></svg>`;
+      }
+      if (phase === "liquid") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.6" fill="none" stroke="#151311" stroke-width="1.2"/><circle cx="5" cy="5" r="1.5" fill="#151311"/></svg>`;
+      }
+      if (phase === "gas") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.6" fill="none" stroke="#7A1C1C" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg>`;
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.4" fill="none" stroke="#857E72" stroke-width="1"/><line x1="2.2" y1="7.8" x2="7.8" y2="2.2" stroke="#857E72" stroke-width="1"/></svg>`;
+    }
+
     const ELEMENTS = [
-      // Period 1 (Groups I & VIII)
+      // Period 1
       {
-        num: 1, sym: "Br", name: "Brunium", mass: "100% Good Boy", category: "core",
-        period: 1, group: 1, stability: 100, shells: [2],
+        num: 1, sym: "Br", name: "Brunium", mass: "100% Good Boy", category: "core", phase: "solid",
+        period: 1, group: 1, stability: 100, frequency: 100, volatility: 4, shells: [2],
         notes: "The foundational element. Everything orbits around him; stable under all thermodynamic conditions, especially when safe snacks are involved.",
         bonds: ["As", "Cr", "Rp"]
       },
       {
-        num: 2, sym: "Gn", name: "Guaraní-0", mass: "0.00", category: "volatile",
-        period: 1, group: 8, stability: 0, shells: [],
+        num: 2, sym: "Gn", name: "Guaraní-0", mass: "0.00", category: "volatile", phase: "vacuum",
+        period: 1, group: 8, stability: 0, frequency: 0, volatility: 0, shells: [],
         notes: "Theoretical void element. Completely absent from this specimen, regardless of how persistently an AI model tries to synthesize it.",
         bonds: ["Rp", "Pt"]
       },
 
-      // Period 2 (Groups I–VIII)
+      // Period 2
       {
-        num: 3, sym: "Hy", name: "Hyperbolium", mass: "κ = −1", category: "stem",
-        period: 2, group: 1, stability: 88, shells: [2, 3], escape: true,
+        num: 3, sym: "Hy", name: "Hyperbolium", mass: "κ = −1", category: "stem", phase: "liquid",
+        period: 2, group: 1, stability: 88, frequency: 72, volatility: 42, shells: [2, 3], escape: true,
         notes: "Extracted from CMAT seminars, geodesic laminations, and Teichmüller space. Stubbornly resists Euclidean oversimplification.",
         bonds: ["Tp", "Lx", "Mb"]
       },
       {
-        num: 4, sym: "Tp", name: "Topologium", mass: "π₁(X)", category: "stem",
-        period: 2, group: 2, stability: 90, shells: [2, 4], escape: true,
+        num: 4, sym: "Tp", name: "Topologium", mass: "π₁(X)", category: "stem", phase: "liquid",
+        period: 2, group: 2, stability: 90, frequency: 84, volatility: 30, shells: [2, 4], escape: true,
         notes: "The Algebraic Topology, Manim, and IB/IGCSE Physics & Math core. Frequently found bonded to a Casio fx-CG50 and clean geometric intuition.",
         bonds: ["Hy", "Lx", "En", "At"]
       },
       {
-        num: 5, sym: "Pr", name: "Proteum", mass: "WY-LLC", category: "work",
-        period: 2, group: 3, stability: 86, shells: [2, 5], workDim: true,
+        num: 5, sym: "Pr", name: "Proteum", mass: "WY-LLC", category: "work", phase: "solid",
+        period: 2, group: 3, stability: 86, frequency: 88, volatility: 24, shells: [2, 5], workDim: true,
         notes: "Catalyzes product analytics, data reliability, and AI workflow validation. Allergic to artificial domain suffixes, unnecessary city names, and corporate fluff.",
         bonds: ["En", "Ci", "Sc", "Sq"]
       },
       {
-        num: 6, sym: "Lx", name: "Latexin", mass: "Overleaf", category: "work",
-        period: 2, group: 4, stability: 82, shells: [2, 6], workDim: true,
+        num: 6, sym: "Lx", name: "Latexin", mass: "Overleaf", category: "work", phase: "liquid",
+        period: 2, group: 4, stability: 82, frequency: 70, volatility: 48, shells: [2, 6], workDim: true,
         notes: "Pure typesetting perfectionism. Will happily burn forty minutes fixing a cover page break rather than tolerate ugly kerning.",
         bonds: ["Hy", "Tp", "Ci", "Mb"]
       },
       {
-        num: 7, sym: "Sc", name: "Semiconductium", mass: "NVDA / MU", category: "work",
-        period: 2, group: 5, stability: 68, shells: [2, 5, 2], escape: true,
+        num: 7, sym: "Sc", name: "Semiconductium", mass: "NVDA / MU", category: "work", phase: "gas",
+        period: 2, group: 5, stability: 68, frequency: 66, volatility: 76, shells: [2, 5, 2], escape: true,
         notes: "Silicon-backed market-watching reflex tracking Nvidia, Micron, AMD, SanDisk, and JPMorgan. Activates spontaneously between tasks.",
         bonds: ["Pr", "Sq", "En"]
       },
       {
-        num: 8, sym: "Ci", name: "Circlium", mass: "2πr", category: "gear",
-        period: 2, group: 6, stability: 96, shells: [2, 6],
+        num: 8, sym: "Ci", name: "Circlium", mass: "2πr", category: "gear", phase: "solid",
+        period: 2, group: 6, stability: 96, frequency: 75, volatility: 8, shells: [2, 6],
         notes: "Minimalist editorial geometry. Structurally incapable of forming triangular brand logos under any known pressure.",
         bonds: ["Pr", "Lx", "Bz"]
       },
       {
-        num: 9, sym: "Mb", name: "Montblancon", mass: "Midnight Blue", category: "gear",
-        period: 2, group: 7, stability: 95, shells: [2, 7],
+        num: 9, sym: "Mb", name: "Montblancon", mass: "Midnight Blue", category: "gear", phase: "solid",
+        period: 2, group: 7, stability: 95, frequency: 82, volatility: 10, shells: [2, 7],
         notes: "Inked strictly in Montblanc black and engraved with Le Petit Prince. Used for differential equations, A1 Russian cursive, and backed up by Parker Jotters.",
         bonds: ["Ru", "Hy", "Bz", "Lx"]
       },
       {
-        num: 10, sym: "Bz", name: "Blazerium", mass: "Textured", category: "gear",
-        period: 2, group: 8, stability: 94, shells: [2, 8],
+        num: 10, sym: "Bz", name: "Blazerium", mass: "Textured", category: "gear", phase: "solid",
+        period: 2, group: 8, stability: 94, frequency: 68, volatility: 6, shells: [2, 8],
         notes: "Semi-formal armor. Never bonds with a full suit or a turtleneck; strictly requires an unbuttoned collared shirt.",
         bonds: ["Mb", "Ci", "En"]
       },
 
-      // Period 3 (Groups I–VIII)
+      // Period 3
       {
-        num: 11, sym: "Lp", name: "Lespaulium", mass: "Vintage Jr.", category: "sound",
-        period: 3, group: 1, stability: 85, shells: [2, 6, 1],
+        num: 11, sym: "Lp", name: "Lespaulium", mass: "Vintage Jr.", category: "sound", phase: "solid",
+        period: 3, group: 1, stability: 85, frequency: 64, volatility: 38, shells: [2, 6, 1],
         notes: "Heavy mahogany resonance. Reacts loudly with J-Rock chord progressions, Green Day riffs, and GarageBand amp modeling on an M1 Mac.",
         bonds: ["Fr", "Jp", "Al"]
       },
       {
-        num: 12, sym: "Fr", name: "Floydrosium", mass: "High Tension", category: "sound",
-        period: 3, group: 2, stability: 44, shells: [2, 6, 2],
+        num: 12, sym: "Fr", name: "Floydrosium", mass: "High Tension", category: "sound", phase: "gas",
+        period: 3, group: 2, stability: 44, frequency: 40, volatility: 82, shells: [2, 6, 2],
         notes: "Temperamental transition metal. Demands precision to tune and punishes impatience immediately.",
         bonds: ["Lp", "Sq"]
       },
       {
-        num: 13, sym: "Al", name: "Allomantium", mass: "Hard Magic", category: "sound",
-        period: 3, group: 3, stability: 76, shells: [2, 7, 3], escape: true,
+        num: 13, sym: "Al", name: "Allomantium", mass: "Hard Magic", category: "sound", phase: "gas",
+        period: 3, group: 3, stability: 76, frequency: 52, volatility: 64, shells: [2, 7, 3], escape: true,
         notes: "Comparative fantasy lore element spanning Mistborn, The Kingkiller Chronicle, Fullmetal Alchemist, Lord of the Rings, and Harry Potter.",
         bonds: ["Hy", "Lp", "Jp", "Sq"]
       },
       {
-        num: 14, sym: "At", name: "Astrium", mass: "Deep Sky", category: "stem",
-        period: 3, group: 4, stability: 91, shells: [2, 8, 2],
+        num: 14, sym: "At", name: "Astrium", mass: "Deep Sky", category: "stem", phase: "liquid",
+        period: 3, group: 4, stability: 91, frequency: 58, volatility: 22, shells: [2, 8, 2],
         notes: "Quiet astronomical element that governs space-exploration curiosity and subtly dictates tasteful domain naming.",
         bonds: ["Tp", "Pr", "Ci"]
       },
       {
-        num: 15, sym: "Cr", name: "Hondacrvium", mass: "2006", category: "core",
-        period: 3, group: 5, stability: 98, shells: [2, 8, 3],
+        num: 15, sym: "Cr", name: "Hondacrvium", mass: "2006", category: "core", phase: "solid",
+        period: 3, group: 5, stability: 98, frequency: 90, volatility: 5, shells: [2, 8, 3],
         notes: "Indestructible coastal alloy. Runs indefinitely around Punta del Este without complaining.",
         bonds: ["Br", "As"]
       },
       {
-        num: 16, sym: "As", name: "Asadium", mass: "Slow-Cooked", category: "core",
-        period: 3, group: 6, stability: 97, shells: [2, 8, 4],
+        num: 16, sym: "As", name: "Asadium", mass: "Slow-Cooked", category: "core", phase: "solid",
+        period: 3, group: 6, stability: 97, frequency: 80, volatility: 12, shells: [2, 8, 4],
         notes: "Primary Uruguayan fuel. Frequently co-occurs with chorizos al vino blanco, figazza, and a post-gym appetite.",
         bonds: ["Br", "Or", "Cr", "Rp"]
       },
       {
-        num: 17, sym: "Or", name: "Ordagoium", mass: "Truco / Mus", category: "core",
-        period: 3, group: 7, stability: 79, shells: [2, 8, 5],
+        num: 17, sym: "Or", name: "Ordagoium", mass: "Truco / Mus", category: "core", phase: "liquid",
+        period: 3, group: 7, stability: 79, frequency: 54, volatility: 58, shells: [2, 8, 5],
         notes: "Iberian and Río de la Plata card-table bluffing mechanics. High-stakes probability disguised as casual evening conversation.",
         bonds: ["As", "Eu", "Rp"]
       },
       {
-        num: 18, sym: "Sq", name: "Sidequestium", mass: "Unstable", category: "volatile",
-        period: 3, group: 8, stability: 18, shells: [2, 7, 7],
+        num: 18, sym: "Sq", name: "Sidequestium", mass: "Unstable", category: "volatile", phase: "gas",
+        period: 3, group: 8, stability: 18, frequency: 86, volatility: 98, shells: [2, 7, 7],
         notes: "Half-life of twenty minutes. Decays rapidly from tedious admin work into checking Micron stock, tweaking a Manim script, or comparing Basque and Japanese morphology.",
         bonds: ["Pr", "Sc", "Ru", "Ka", "Eg"]
       },
 
-      // f-Block Row 1: Fluency Series (Lanthanides)
+      // f-Block Row 1: Fluency Series
       {
-        num: 19, sym: "Rp", name: "Rioplatensium", mass: "Native", category: "fluent",
-        fRow: 1, stability: 100, shells: [2, 8, 6],
+        num: 19, sym: "Rp", name: "Rioplatensium", mass: "Native", category: "fluent", phase: "solid",
+        fRow: 1, stability: 100, frequency: 100, volatility: 6, shells: [2, 8, 6],
         notes: "Native Uruguayan Spanish with effortless voseo, dry humor, and zero tolerance for sugar-coating.",
         bonds: ["As", "Or", "Pt", "Gn"]
       },
       {
-        num: 20, sym: "En", name: "Anglium", mass: "C2", category: "fluent",
-        fRow: 1, stability: 98, shells: [2, 8, 6],
+        num: 20, sym: "En", name: "Anglium", mass: "C2", category: "fluent", phase: "liquid",
+        fRow: 1, stability: 98, frequency: 96, volatility: 8, shells: [2, 8, 6],
         notes: "Near-native C2 structural alloy powering Proteus Analytics, IBDP Physics, and technical precision without stiffness.",
         bonds: ["Pr", "Tp", "Bz", "Sc"]
       },
       {
-        num: 21, sym: "Pt", name: "Lusitanium", mass: "C2", category: "fluent",
-        fRow: 1, stability: 96, shells: [2, 8, 5],
+        num: 21, sym: "Pt", name: "Lusitanium", mass: "C2", category: "fluent", phase: "liquid",
+        fRow: 1, stability: 96, frequency: 62, volatility: 14, shells: [2, 8, 5],
         notes: "High-fluency C2 Portuguese—natural enough for private tutoring and seamless code-switching across the Río de la Plata.",
         bonds: ["Rp", "En", "Tp"]
       },
       {
-        num: 22, sym: "Jp", name: "Nihongium", mass: "B2", category: "fluent",
-        fRow: 1, stability: 84, shells: [2, 7, 5],
+        num: 22, sym: "Jp", name: "Nihongium", mass: "B2", category: "fluent", phase: "liquid",
+        fRow: 1, stability: 84, frequency: 68, volatility: 44, shells: [2, 7, 5],
         notes: "B2 Japanese tuned to pitch-accent ear training, Naruto J-Rock openings, and deep structural comparisons with Basque.",
         bonds: ["Eu", "Lp", "Al"]
       },
       {
-        num: 23, sym: "Eu", name: "Euskarite", mass: "C1", category: "fluent",
-        fRow: 1, stability: 93, shells: [2, 8, 4],
+        num: 23, sym: "Eu", name: "Euskarite", mass: "C1", category: "fluent", phase: "solid",
+        fRow: 1, stability: 93, frequency: 92, volatility: 18, shells: [2, 8, 4],
         notes: "High-density agglutinative C1 element. Rejects Spanish calques on contact; bonds naturally with traditional fables, mus, and the Aurrera codebase.",
         bonds: ["Jp", "Or", "Sq"]
       },
 
-      // f-Block Row 2: Rabbit-Hole Series (Actinides)
+      // f-Block Row 2: Rabbit-Hole Series
       {
-        num: 24, sym: "Ru", name: "Russium", mass: "A1 (Not C1)", category: "rabbit",
-        fRow: 2, stability: 62, shells: [2, 6, 4], escape: true,
+        num: 24, sym: "Ru", name: "Russium", mass: "A1 (Not C1)", category: "rabbit", phase: "gas",
+        fRow: 2, stability: 62, frequency: 74, volatility: 66, shells: [2, 6, 4], escape: true,
         notes: "Currently undergoing deliberate crystallization through cursive handwriting drills, Dostoevsky, and Tolstoy.",
         bonds: ["Mb", "Ka", "Sq"]
       },
       {
-        num: 25, sym: "Ka", name: "Kartvelium", mass: "Georgian", category: "rabbit",
-        fRow: 2, stability: 55, shells: [2, 6, 5], escape: true,
+        num: 25, sym: "Ka", name: "Kartvelium", mass: "Georgian", category: "rabbit", phase: "gas",
+        fRow: 2, stability: 55, frequency: 48, volatility: 78, shells: [2, 6, 5], escape: true,
         notes: "Polypersonal Caucasian isotope with a distinct script and an irresistible pull whenever travel itineraries or grammar rabbit holes appear.",
         bonds: ["Eg", "Ru", "Eu", "Sq"]
       },
       {
-        num: 26, sym: "Eg", name: "Hieroglyphium", mass: "Middle", category: "rabbit",
-        fRow: 2, stability: 50, shells: [2, 5, 6], escape: true,
+        num: 26, sym: "Eg", name: "Hieroglyphium", mass: "Middle", category: "rabbit", phase: "gas",
+        fRow: 2, stability: 50, frequency: 38, volatility: 86, shells: [2, 5, 6], escape: true,
         notes: "Ancient linguistic isotope. Appears spontaneously alongside Middle Egyptian triliteral roots and Finnegans Wake on quiet evenings.",
         bonds: ["Ka", "Ru", "Hy", "Sq"]
       }
     ];
 
     const REACTIONS = {
-      "Pr+Sq": {
-        name: "The 3-Hour Detour",
-        desc: "Started auditing a data workflow; ended up comparing Manim easing curves and checking Micron earnings."
-      },
-      "Fr+Lp": {
-        name: "Tremolo Drift",
-        desc: "A dive-bomb that sounds glorious for four seconds and demands fifteen minutes of fine-tuning afterward."
-      },
-      "As+Br": {
-        name: "Punta del Este Equilibrium",
-        desc: "Maximum thermodynamic stability. Zero entropy. Bruno is stationed forty centimeters from the grill."
-      },
-      "Eu+Jp": {
-        name: "Agglutinative Resonance",
-        desc: "A spontaneous late-night essay comparing Basque ergativity and Japanese particles with pitch-accent audio notes."
-      },
-      "Hy+Tp": {
-        name: "Geodesic Manifold",
-        desc: "Pure CMAT energy. Your Casio fx-CG50 and Overleaf tab open simultaneously."
-      },
-      "Pr+Sc": {
-        name: "The Earnings Catalyst",
-        desc: "One quick glance at NVDA and MU turns into a full semiconductor unit-economics rabbit hole."
-      },
-      "As+Or": {
-        name: "Sobremesa Protocol",
-        desc: "Slow-cooked asado, chorizos al vino blanco, and an aggressive envido or órdago before anyone touches dessert."
-      },
-      "Jp+Lp": {
-        name: "Shonen Opening Riff",
-        desc: "Les Paul Junior plugged into GarageBand amp modeling, nailing a Naruto J-Rock progression on the third take."
-      },
-      "Mb+Ru": {
-        name: "Cyrillic Calligraphy",
-        desc: "Midnight blue Montblanc black ink gliding through A1 Russian cursive drills alongside a Dostoevsky quote."
-      },
-      "Ci+Lx": {
-        name: "Editorial Perfection",
-        desc: "Forty minutes spent refining cover margins and circular emblems until the kerning is beyond reproach."
-      },
-      "Bz+Mb": {
-        name: "Professor Jones Mode",
-        desc: "Textured blazer over an unbuttoned collared shirt, fountain pen clipped to the pocket, ready to lecture."
-      },
-      "Br+Cr": {
-        name: "Coastal Cruise",
-        desc: "2006 Honda CR-V rolling down Punta del Este with Bruno supervising calmly from the passenger side."
-      },
-      "Al+Hy": {
-        name: "Axiomatic Worldbuilding",
-        desc: "Treating Mistborn allomancy and Kingkiller sympathy with the same rigor as a hyperbolic surface proof."
-      },
-      "Eg+Ka": {
-        name: "Deep-Time Grammar",
-        desc: "Simultaneous Georgian verb morphology and Middle Egyptian triliteral roots—zero practical urgency, maximum joy."
-      },
-      "Pt+Rp": {
-        name: "Río de la Plata Bridge",
-        desc: "Seamless switch from Uruguayan voseo to C2 Portuguese without breaking cadence."
-      },
-      "Eu+Or": {
-        name: "Euskal Etxea Showdown",
-        desc: "C1 Euskara paired with a deadpan mus bluff that nobody at the table sees coming."
-      },
-      "At+Pr": {
-        name: "Celestial Branding",
-        desc: "A clean, understated domain name inspired by orbital mechanics—zero artificial suffixes allowed."
-      }
+      "Pr+Sq": { name: "The 3-Hour Detour", desc: "Started auditing a data workflow; ended up comparing Manim easing curves and checking Micron earnings." },
+      "Fr+Lp": { name: "Tremolo Drift", desc: "A dive-bomb that sounds glorious for four seconds and demands fifteen minutes of fine-tuning afterward." },
+      "As+Br": { name: "Punta del Este Equilibrium", desc: "Maximum thermodynamic stability. Zero entropy. Bruno is stationed forty centimeters from the grill." },
+      "Eu+Jp": { name: "Agglutinative Resonance", desc: "A spontaneous late-night essay comparing Basque ergativity and Japanese particles with pitch-accent audio notes." },
+      "Hy+Tp": { name: "Geodesic Manifold", desc: "Pure CMAT energy. Your Casio fx-CG50 and Overleaf tab open simultaneously." },
+      "Pr+Sc": { name: "The Earnings Catalyst", desc: "One quick glance at NVDA and MU turns into a full semiconductor unit-economics rabbit hole." },
+      "As+Or": { name: "Sobremesa Protocol", desc: "Slow-cooked asado, chorizos al vino blanco, and an aggressive envido or órdago before anyone touches dessert." },
+      "Jp+Lp": { name: "Shonen Opening Riff", desc: "Les Paul Junior plugged into GarageBand amp modeling, nailing a Naruto J-Rock progression on the third take." },
+      "Mb+Ru": { name: "Cyrillic Calligraphy", desc: "Midnight blue Montblanc black ink gliding through A1 Russian cursive drills alongside a Dostoevsky quote." },
+      "Ci+Lx": { name: "Editorial Perfection", desc: "Forty minutes spent refining cover margins and circular emblems until the kerning is beyond reproach." },
+      "Bz+Mb": { name: "Professor Jones Mode", desc: "Textured blazer over an unbuttoned collared shirt, fountain pen clipped to the pocket, ready to lecture." },
+      "Br+Cr": { name: "Coastal Cruise", desc: "2006 Honda CR-V rolling down Punta del Este with Bruno supervising calmly from the passenger side." },
+      "Al+Hy": { name: "Axiomatic Worldbuilding", desc: "Treating Mistborn allomancy and Kingkiller sympathy with the same rigor as a hyperbolic surface proof." },
+      "Eg+Ka": { name: "Deep-Time Grammar", desc: "Simultaneous Georgian verb morphology and Middle Egyptian triliteral roots—zero practical urgency, maximum joy." },
+      "Pt+Rp": { name: "Río de la Plata Bridge", desc: "Seamless switch from Uruguayan voseo to C2 Portuguese without breaking cadence." },
+      "Eu+Or": { name: "Euskal Etxea Showdown", desc: "C1 Euskara paired with a deadpan mus bluff that nobody at the table sees coming." },
+      "At+Pr": { name: "Celestial Branding", desc: "A clean, understated domain name inspired by orbital mechanics—zero artificial suffixes allowed." }
     };
 
+    const CURATED_PAIRS = [
+      ["Eu", "Jp"], ["Pr", "Sq"], ["As", "Br"], ["Mb", "Ru"], ["Hy", "Tp"], ["Gn", "Rp"]
+    ];
+
     // State
-    let selectedNum = 1; // null = Compound Overview
-    let activeCategory = "all";
+    let selectedNum = 23;
+    let activeCategory = null;
+    let activeLens = "standard";
     let tedium = 15;
-    let reactionMode = false;
+    let sheetOpen = false;
+    let sheetTab = "specimen"; // specimen | reactions | overview
     let reactionSlots = [null, null];
 
     const byNum = Object.fromEntries(ELEMENTS.map(e => [e.num, e]));
     const bySym = Object.fromEntries(ELEMENTS.map(e => [e.sym, e]));
 
     // DOM refs
-    const filterBar = document.getElementById("filterBar");
     const mainGrid = document.getElementById("mainGrid");
     const fblockGrid = document.getElementById("fblockGrid");
-    const inspectorPanel = document.getElementById("inspectorPanel");
+    const legendList = document.getElementById("legendList");
+    const lensGroup = document.getElementById("lensGroup");
     const tediumSlider = document.getElementById("tediumSlider");
     const tediumVal = document.getElementById("tediumVal");
-    const tediumBanner = document.getElementById("tediumBanner");
-    const tediumStatusText = document.getElementById("tediumStatusText");
-    const reactionModeBtn = document.getElementById("reactionModeBtn");
+    const tediumWhisper = document.getElementById("tediumWhisper");
+    const tediumText = document.getElementById("tediumText");
+    const reactionBtn = document.getElementById("reactionBtn");
+    const printBtn = document.getElementById("printBtn");
     const overviewBtn = document.getElementById("overviewBtn");
+    const sheet = document.getElementById("sheet");
+    const sheetBackdrop = document.getElementById("sheetBackdrop");
+    const sheetBody = document.getElementById("sheetBody");
+    const sheetClose = document.getElementById("sheetClose");
 
-    function renderFilters() {
-      filterBar.innerHTML = Object.entries(CATEGORIES).map(([key, cfg]) => `
-        <button class="filter-pill ${activeCategory === key ? "active" : ""}" data-cat="${key}" type="button">
-          <span class="swatch" style="background:${cfg.color}"></span>
-          <span>${cfg.label}</span>
-        </button>
-      `).join("");
+    function howToReadHTML() {
+      return `
+        <div class="how-to-read">
+          <div class="htr-diagram">
+            <svg class="htr-svg" viewBox="0 0 390 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Specimen sample box centered at x=145..241, y=10..108 -->
+              <rect x="145" y="10" width="96" height="98" rx="3" fill="#FBF9F4" stroke="#151311" stroke-width="1"/>
+              <text x="154" y="25" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5C564D">23</text>
+              <circle cx="231" cy="21" r="3.4" fill="#151311"/>
+              <text x="154" y="64" font-family="Newsreader, Georgia, serif" font-size="30" font-weight="500" fill="#151311">Eu</text>
+              <text x="154" y="86" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#151311">Euskarite</text>
+              <text x="154" y="99" font-family="IBM Plex Mono, monospace" font-size="8" fill="#857E72">C1</text>
+              <circle cx="231" cy="96" r="2.5" fill="#3B4E6B"/>
 
-      filterBar.querySelectorAll(".filter-pill").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeCategory = btn.dataset.cat;
-          renderFilters();
-          renderTables();
-        });
-      });
+              <!-- Left Leader Lines -->
+              <line x1="112" y1="21" x2="145" y2="21" stroke="#857E72" stroke-width="0.8"/>
+              <circle cx="145" cy="21" r="1.6" fill="#151311"/>
+              <text x="106" y="24" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#5C564D">ATOMIC NO.</text>
+
+              <line x1="112" y1="54" x2="145" y2="54" stroke="#857E72" stroke-width="0.8"/>
+              <circle cx="145" cy="54" r="1.6" fill="#151311"/>
+              <text x="106" y="57" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#5C564D">SYMBOL</text>
+
+              <line x1="112" y1="84" x2="145" y2="84" stroke="#857E72" stroke-width="0.8"/>
+              <circle cx="145" cy="84" r="1.6" fill="#151311"/>
+              <text x="106" y="87" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#5C564D">ELEMENT</text>
+
+              <!-- Right Leader Lines -->
+              <line x1="241" y1="21" x2="274" y2="21" stroke="#857E72" stroke-width="0.8"/>
+              <circle cx="241" cy="21" r="1.6" fill="#151311"/>
+              <text x="280" y="24" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#5C564D">PHASE</text>
+
+              <line x1="241" y1="96" x2="274" y2="96" stroke="#857E72" stroke-width="0.8"/>
+              <circle cx="241" cy="96" r="1.6" fill="#151311"/>
+              <text x="280" y="94" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#5C564D">STATE / SERIES</text>
+              <text x="280" y="104" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="7.4" fill="#857E72">LEVEL &amp; PIP</text>
+            </svg>
+          </div>
+
+          <div class="htr-phases">
+            <div class="htr-phases-title">Phase Key</div>
+            <div class="phase-row"><span class="phase-glyph">${phaseSVG("solid", 9)}</span><span>Solid &middot; Anchor</span></div>
+            <div class="phase-row"><span class="phase-glyph">${phaseSVG("liquid", 9)}</span><span>Liquid &middot; Fluid</span></div>
+            <div class="phase-row"><span class="phase-glyph">${phaseSVG("gas", 9)}</span><span>Gas &middot; Volatile</span></div>
+            <div class="phase-row"><span class="phase-glyph">${phaseSVG("vacuum", 9)}</span><span>Vacuum &middot; 0.00</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function lensMetric(el) {
+      if (activeLens === "stability") {
+        return el.sym === "Sq" ? Math.max(2, Math.round(el.stability * (1 - tedium / 120))) : el.stability;
+      }
+      if (activeLens === "frequency") return el.frequency;
+      if (activeLens === "volatility") {
+        return el.sym === "Sq" ? Math.min(100, Math.round(el.volatility + tedium * 0.15)) : el.volatility;
+      }
+      return null;
     }
 
     function tileClasses(el) {
       const cls = ["tile"];
-      if (selectedNum === el.num) cls.push("selected");
+      if (sheetOpen && sheetTab === "specimen" && selectedNum === el.num) cls.push("selected");
       if (reactionSlots.includes(el.sym)) cls.push("in-reaction");
-      if (activeCategory !== "all" && el.category !== activeCategory) cls.push("dimmed");
+      if (activeCategory && el.category !== activeCategory) cls.push("dimmed");
       if (tedium >= 55) {
         if (el.workDim) cls.push("tedium-dim");
         if (el.escape) cls.push("escape-glow");
@@ -1281,37 +1517,47 @@
     }
 
     function tileHTML(el) {
-      const accent = CATEGORIES[el.category].color;
+      const catColor = CATEGORIES[el.category].color;
+      const val = lensMetric(el);
+      let heatStyle = "";
+      if (val !== null) {
+        const isVol = activeLens === "volatility";
+        const alpha = (val / 100) * 0.20;
+        const rgb = isVol ? "122, 28, 28" : "21, 19, 17";
+        heatStyle = `opacity:1;background:rgba(${rgb}, ${alpha.toFixed(3)});`;
+      }
+
       return `
-        <button class="${tileClasses(el)}" data-num="${el.num}" style="--tile-accent:${accent}" type="button" aria-label="${el.name}">
-          <div class="tile-top">
-            <span>${el.num}</span>
-            <span class="tile-dot"></span>
+        <button class="${tileClasses(el)}" data-num="${el.num}" type="button" aria-label="${el.name}">
+          <div class="tile-heat" style="${heatStyle}"></div>
+          <div class="tile-content">
+            <div class="tile-top">
+              <span>${el.num}</span>
+              <span class="phase-glyph" title="${PHASES[el.phase].label} (${PHASES[el.phase].desc})">${phaseSVG(el.phase, 8)}</span>
+            </div>
+            <div class="tile-symbol">${el.sym}</div>
+            <div class="tile-bottom">
+              <div class="tile-name">${el.name}</div>
+              <div class="tile-sub">
+                <span>${el.mass}</span>
+                <span class="cat-pip" style="background:${catColor}"></span>
+              </div>
+            </div>
           </div>
-          <div class="tile-symbol">${el.sym}</div>
-          <div class="tile-bottom">
-            <div class="tile-name">${el.name}</div>
-            <div class="tile-mass">${el.mass}</div>
-          </div>
+          <span class="lens-readout">${val !== null ? val + "%" : ""}</span>
         </button>
       `;
     }
 
-    function renderTables() {
-      // Main Grid (Periods 1–3, Groups I–VIII)
+    function renderTable() {
       let html = "";
       for (let p = 1; p <= 3; p++) {
-        html += `<div class="period-label">${p}</div>`;
+        html += `<div class="period-num">${p}</div>`;
         if (p === 1) {
           const g1 = ELEMENTS.find(e => e.period === 1 && e.group === 1);
           const g8 = ELEMENTS.find(e => e.period === 1 && e.group === 8);
           html += tileHTML(g1);
-          html += `
-            <div class="period-callout">
-              <div class="callout-circle">26</div>
-              <div class="callout-text">The Unintentional Polymath &mdash; stable under rigor, volatile under tedium.</div>
-            </div>
-          `;
+          html += howToReadHTML();
           html += tileHTML(g8);
         } else {
           for (let g = 1; g <= 8; g++) {
@@ -1322,24 +1568,23 @@
       }
       mainGrid.innerHTML = html;
 
-      // f-Block (Row 1: Fluency Series [5], Row 2: Rabbit-Hole Series [3])
       const row1 = ELEMENTS.filter(e => e.fRow === 1);
       const row2 = ELEMENTS.filter(e => e.fRow === 2);
 
       fblockGrid.innerHTML = `
         <div class="fblock-row">
-          <div class="period-label">f1</div>
-          <div class="series-tag">
+          <div class="period-num">f1</div>
+          <div class="series-label">
             <strong>Fluency Series</strong>
-            <span>Native &ndash; B2/C2</span>
+            <span>Native &ndash; B2 / C2</span>
           </div>
           ${row1.map(tileHTML).join("")}
           <div class="spacer"></div>
         </div>
         <div class="fblock-row">
-          <div class="period-label">f2</div>
-          <div class="series-tag">
-            <strong>Rabbit-Hole</strong>
+          <div class="period-num">f2</div>
+          <div class="series-label">
+            <strong>Rabbit-Hole Series</strong>
             <span>Active Isotopes</span>
           </div>
           ${row2.map(tileHTML).join("")}
@@ -1352,12 +1597,31 @@
           const num = Number(btn.dataset.num);
           const el = byNum[num];
           selectedNum = num;
-          if (reactionMode) {
+          if (sheetOpen && sheetTab === "reactions") {
             addToReaction(el.sym);
           } else {
-            renderTables();
-            renderInspector();
+            openSheet("specimen");
           }
+        });
+      });
+    }
+
+    function renderLegend() {
+      const items = Object.entries(CATEGORIES).map(([key, cfg]) => `
+        <button class="legend-item ${activeCategory === key ? "active" : ""}" data-cat="${key}" type="button">
+          <span class="legend-dot" style="background:${cfg.color}"></span>
+          <span>${cfg.label}</span>
+        </button>
+      `).join("");
+
+      legendList.innerHTML = items + (activeCategory ? `<button class="legend-item" data-cat="" type="button" style="color:var(--oxblood);">Reset</button>` : "");
+
+      legendList.querySelectorAll(".legend-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.cat;
+          activeCategory = (!cat || activeCategory === cat) ? null : cat;
+          renderLegend();
+          renderTable();
         });
       });
     }
@@ -1367,20 +1631,17 @@
       if (!el.shells.length) {
         return `
           <svg class="bohr-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="34" fill="none" stroke="#B9B09E" stroke-width="1" stroke-dasharray="3 4"/>
-            <circle cx="50" cy="50" r="18" fill="none" stroke="#D8D2C5" stroke-width="1" stroke-dasharray="2 3"/>
-            <circle cx="50" cy="50" r="6" fill="none" stroke="#6E6A63" stroke-width="1.4"/>
-            <text x="50" y="53" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#6E6A63">0</text>
+            <circle cx="50" cy="50" r="35" fill="none" stroke="#BDB5A5" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="50" cy="50" r="19" fill="none" stroke="#DCD6CA" stroke-width="1" stroke-dasharray="2 3"/>
+            <circle cx="50" cy="50" r="7" fill="none" stroke="#857E72" stroke-width="1.2"/>
+            <text x="50" y="53" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#857E72">0</text>
           </svg>
         `;
       }
 
       const radii = el.shells.length === 1 ? [32] : el.shells.length === 2 ? [24, 39] : [19, 31, 43];
-      // Faster spin for lower stability; Sidequestium accelerates further with Tedium
-      let baseSpeed = 4 + (el.stability / 100) * 14;
-      if (el.sym === "Sq") {
-        baseSpeed = Math.max(1.1, 6.5 - (tedium / 100) * 5.2);
-      }
+      let baseSpeed = 4.5 + (el.stability / 100) * 14;
+      if (el.sym === "Sq") baseSpeed = Math.max(1.1, 6.5 - (tedium / 100) * 5.2);
 
       const rings = el.shells.map((count, idx) => {
         const r = radii[idx];
@@ -1391,11 +1652,11 @@
           const angle = (2 * Math.PI * i) / count;
           const cx = (50 + r * Math.cos(angle)).toFixed(1);
           const cy = (50 + r * Math.sin(angle)).toFixed(1);
-          dots += `<circle cx="${cx}" cy="${cy}" r="2.7" fill="${idx === el.shells.length - 1 ? accent : '#141210'}"/>`;
+          dots += `<circle cx="${cx}" cy="${cy}" r="2.5" fill="${idx === el.shells.length - 1 ? accent : '#151311'}"/>`;
         }
         return `
           <g class="orbit-ring" style="animation: ${anim} ${dur}s linear infinite;">
-            <circle cx="50" cy="50" r="${r}" fill="none" stroke="#D8D2C5" stroke-width="1"/>
+            <circle cx="50" cy="50" r="${r}" fill="none" stroke="#DCD6CA" stroke-width="1"/>
             ${dots}
           </g>
         `;
@@ -1404,267 +1665,303 @@
       return `
         <svg class="bohr-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           ${rings}
-          <circle cx="50" cy="50" r="9.5" fill="${accent}"/>
-          <text x="50" y="53.5" text-anchor="middle" font-family="Newsreader, serif" font-weight="600" font-size="10.5" fill="#FAF8F3">${el.sym}</text>
+          <circle cx="50" cy="50" r="9.5" fill="#151311"/>
+          <text x="50" y="53.5" text-anchor="middle" font-family="Newsreader, serif" font-weight="500" font-size="10.5" fill="#FBF9F4">${el.sym}</text>
         </svg>
       `;
     }
 
-    function getReactionResult(symA, symB) {
-      if (!symA || !symB) return null;
-      if (symA === "Gn" || symB === "Gn") {
+    function getReaction(aSym, bSym) {
+      if (!aSym || !bSym) return null;
+      if (aSym === "Gn" || bSym === "Gn") {
         return {
           name: "No Reaction (0.00 Yield)",
-          desc: "Guaraní-0 is completely inert in this specimen, no matter how persistently an AI tries to catalyze it."
+          desc: "Guaraní-0 is completely inert in this specimen, regardless of how persistently an AI attempts to catalyze it."
         };
       }
-      if (symA === symB) {
-        const el = bySym[symA];
+      if (aSym === bSym) {
+        const el = bySym[aSym];
         return {
           name: `Pure ${el.name} Lattice`,
           desc: `Concentrated ${el.name} in its unadulterated state—high resonance, zero dilution.`
         };
       }
-      const key = [symA, symB].sort().join("+");
+      const key = [aSym, bSym].sort().join("+");
       if (REACTIONS[key]) return REACTIONS[key];
-
-      const a = bySym[symA];
-      const b = bySym[symB];
+      const a = bySym[aSym];
+      const b = bySym[bSym];
       return {
         name: `${a.name}–${b.name} Alloy`,
-        desc: `An unexpectedly stable cross-disciplinary compound bridging ${CATEGORIES[a.category].label.toLowerCase()} and ${CATEGORIES[b.category].label.toLowerCase()}—classic Unintentional Polymath energy.`
+        desc: `An unexpectedly stable cross-disciplinary compound bridging ${CATEGORIES[a.category].label.toLowerCase()} and ${CATEGORIES[b.category].label.toLowerCase()}.`
       };
     }
 
     function addToReaction(sym) {
-      if (reactionSlots[0] === null) {
-        reactionSlots[0] = sym;
-      } else if (reactionSlots[1] === null) {
-        reactionSlots[1] = sym;
-      } else {
-        reactionSlots = [sym, null];
-      }
-      renderTables();
-      renderInspector();
+      if (reactionSlots[0] === null) reactionSlots[0] = sym;
+      else if (reactionSlots[1] === null) reactionSlots[1] = sym;
+      else reactionSlots = [sym, null];
+      renderTable();
+      renderSheet();
     }
 
-    function renderReactionChamber() {
-      const [s1, s2] = reactionSlots;
-      const res = getReactionResult(s1, s2);
-      return `
-        <div class="reaction-box">
-          <div class="section-micro" style="display:flex;justify-content:space-between;align-items:center;">
-            <span>Reaction Chamber</span>
-            ${(s1 || s2) ? `<button type="button" id="clearReactionBtn" style="border:none;background:none;font-family:inherit;font-size:inherit;color:var(--oxblood);cursor:pointer;text-transform:uppercase;">Clear</button>` : ""}
-          </div>
-          <div class="reaction-slots">
-            <div class="r-slot ${s1 ? "filled" : ""}" id="slot0" title="Click to clear slot">
-              ${s1 ? `${bySym[s1].sym} &middot; ${bySym[s1].name}` : "Select 1st"}
-            </div>
-            <div class="r-plus">+</div>
-            <div class="r-slot ${s2 ? "filled" : ""}" id="slot1" title="Click to clear slot">
-              ${s2 ? `${bySym[s2].sym} &middot; ${bySym[s2].name}` : "Select 2nd"}
-            </div>
-          </div>
-          <div class="reaction-output ${res ? "synthesized" : ""}">
-            ${res ? `
-              <div class="reaction-formula">${s1} + ${s2} &rarr; Compound</div>
-              <div class="reaction-title">${res.name}</div>
-              <div class="reaction-desc">${res.desc}</div>
-            ` : `
-              <div class="reaction-desc" style="color:var(--ink-soft);">
-                Combine any two elements using <strong>Reaction Mode</strong> or <strong>Add to Reaction</strong> to test what happens when they collide.
-              </div>
-            `}
-          </div>
-        </div>
-      `;
+    function openSheet(tab) {
+      sheetTab = tab;
+      sheetOpen = true;
+      sheet.classList.add("open");
+      sheet.setAttribute("aria-hidden", "false");
+      sheetBackdrop.classList.add("open");
+      reactionBtn.classList.toggle("active", tab === "reactions");
+      updateTabs();
+      renderTable();
+      renderSheet();
     }
 
-    function renderInspector() {
-      if (selectedNum === null) {
-        inspectorPanel.innerHTML = `
-          <div class="inspector-kicker">
-            <span>Compound Overview</span>
-            <span class="cat-badge"><span class="dot" style="background:#141210"></span>Specimen</span>
+    function closeSheet() {
+      sheetOpen = false;
+      sheet.classList.remove("open");
+      sheet.setAttribute("aria-hidden", "true");
+      sheetBackdrop.classList.remove("open");
+      reactionBtn.classList.remove("active");
+      renderTable();
+    }
+
+    function updateTabs() {
+      document.querySelectorAll(".sheet-tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.tab === sheetTab);
+      });
+    }
+
+    function renderSheet() {
+      if (!sheetOpen) return;
+
+      if (sheetTab === "overview") {
+        sheetBody.innerHTML = `
+          <div class="sheet-kicker">
+            <span>Monograph Summary</span>
+            <span>Plate III</span>
           </div>
-          <div class="el-heading">
+          <div class="specimen-title">
             <h2>The Unintentional Polymath</h2>
-            <div class="meta-line">26 Elements &middot; 3 Periods &middot; 2-Row f-Block</div>
+            <div class="specimen-sub">26 Elements &middot; 8 Groups &middot; 2-Row f-Block</div>
           </div>
-          <div class="overview-grid">
-            <div class="stat-card"><div class="num">5</div><div class="lbl">Working Languages</div></div>
-            <div class="stat-card"><div class="num">3</div><div class="lbl">Active Isotopes</div></div>
-            <div class="stat-card"><div class="num">κ = −1</div><div class="lbl">Native Curvature</div></div>
-            <div class="stat-card"><div class="num">0.00</div><div class="lbl">Guaraní Yield</div></div>
+          <div class="overview-stats">
+            <div class="ov-card"><div class="val">5</div><div class="lbl">Working Languages</div></div>
+            <div class="ov-card"><div class="val">3</div><div class="lbl">Active Isotopes</div></div>
+            <div class="ov-card"><div class="val">κ = &minus;1</div><div class="lbl">Native Curvature</div></div>
+            <div class="ov-card"><div class="val">0.00</div><div class="lbl">Guaraní Yield</div></div>
           </div>
-          <p class="notes-block">
-            Remarkably stable when given a hard problem, a clean editorial aesthetic, and zero tedium. Expose the specimen to low-value admin work, however, and <strong>Sidequestium (Sq)</strong> triggers an immediate cascade toward hyperbolic manifolds, semiconductor earnings, or comparative linguistics.
+          <p class="specimen-notes">
+            Remarkably stable when given a hard problem, a clean editorial aesthetic, and zero tedium. Expose the specimen to low-value admin work, however, and <strong>Sidequestium (Sq)</strong> triggers a rapid cascade toward hyperbolic manifolds, semiconductor earnings, or comparative linguistics.
           </p>
-          ${renderReactionChamber()}
-          <div class="kbd-hint">
-            <span><span class="kbd">&larr;</span> <span class="kbd">&rarr;</span> Step elements</span>
-            <span><span class="kbd">Esc</span> Overview</span>
+          <div class="sheet-actions">
+            <button class="btn-primary" id="ovPrintBtn" type="button">Print Archival Plate</button>
           </div>
         `;
-        bindInspectorEvents();
+        document.getElementById("ovPrintBtn").addEventListener("click", () => window.print());
         return;
       }
 
+      if (sheetTab === "reactions") {
+        const [s1, s2] = reactionSlots;
+        const res = getReaction(s1, s2);
+        sheetBody.innerHTML = `
+          <div class="sheet-kicker">
+            <span>Synthesis Chamber</span>
+            ${(s1 || s2) ? `<button type="button" id="clearRxBtn" style="border:none;background:none;font:inherit;color:var(--oxblood);cursor:pointer;text-transform:uppercase;">Clear</button>` : `<span>Click any 2 tiles</span>`}
+          </div>
+          <div class="r-slots">
+            <div class="r-slot ${s1 ? "filled" : ""}" id="slot0">${s1 ? `${s1} &middot; ${bySym[s1].name}` : "1st Element"}</div>
+            <span style="font-family:'Newsreader',serif;font-size:1.2rem;color:var(--ink-soft);">+</span>
+            <div class="r-slot ${s2 ? "filled" : ""}" id="slot1">${s2 ? `${s2} &middot; ${bySym[s2].name}` : "2nd Element"}</div>
+          </div>
+          <div class="r-card ${res ? "active" : ""}">
+            ${res ? `
+              <div class="formula">${s1} + ${s2} &rarr; Synthesized Compound</div>
+              <h3>${res.name}</h3>
+              <p>${res.desc}</p>
+            ` : `
+              <p style="color:var(--ink-muted);">Select any two elements on the table—or pick a documented reaction below—to observe the resulting compound.</p>
+            `}
+          </div>
+          <div class="micro-heading">Documented Reactions</div>
+          <div class="preset-list">
+            ${CURATED_PAIRS.map(([a, b]) => {
+              const r = getReaction(a, b);
+              return `
+                <button class="preset-btn" data-pair="${a},${b}" type="button">
+                  <strong>${r.name}</strong>
+                  <span>${a} + ${b}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        const clr = document.getElementById("clearRxBtn");
+        if (clr) clr.addEventListener("click", () => { reactionSlots = [null, null]; renderTable(); renderSheet(); });
+        document.getElementById("slot0").addEventListener("click", () => { reactionSlots[0] = null; renderTable(); renderSheet(); });
+        document.getElementById("slot1").addEventListener("click", () => { reactionSlots[1] = null; renderTable(); renderSheet(); });
+        sheetBody.querySelectorAll("[data-pair]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            reactionSlots = btn.dataset.pair.split(",");
+            renderTable();
+            renderSheet();
+          });
+        });
+        return;
+      }
+
+      // Specimen Tab
       const el = byNum[selectedNum];
       const cat = CATEGORIES[el.category];
+      const ph = PHASES[el.phase];
       const loc = el.fRow
         ? (el.fRow === 1 ? "f-Block · Fluency Series" : "f-Block · Rabbit-Hole Series")
         : `Period ${el.period} · Group ${["","I","II","III","IV","V","VI","VII","VIII"][el.group]}`;
 
-      const effectiveStability = el.sym === "Sq"
-        ? Math.max(2, Math.round(el.stability * (1 - tedium / 120)))
-        : el.stability;
+      const effStab = el.sym === "Sq" ? Math.max(2, Math.round(el.stability * (1 - tedium / 120))) : el.stability;
+      const effVol = el.sym === "Sq" ? Math.min(100, Math.round(el.volatility + tedium * 0.15)) : el.volatility;
 
-      inspectorPanel.innerHTML = `
-        <div class="inspector-kicker">
+      sheetBody.innerHTML = `
+        <div class="sheet-kicker">
           <span>No. ${String(el.num).padStart(2, "0")} &middot; ${loc}</span>
-          <span class="cat-badge"><span class="dot" style="background:${cat.color}"></span>${cat.label}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;color:var(--ink);">
+            <span class="cat-pip" style="background:${cat.color};width:6px;height:6px;"></span>${cat.label}
+          </span>
         </div>
 
-        <div class="bohr-stage">
+        <div class="bohr-row">
           ${buildBohrSVG(el)}
-          <div class="el-heading" style="flex:1;min-width:0;">
+          <div class="specimen-title">
             <h2>${el.name}</h2>
-            <div class="meta-line">${el.sym} &middot; ${el.mass}</div>
-            <div class="stability-bar-wrap">
-              <div class="stability-label">
-                <span>Stability Index</span>
-                <span>${effectiveStability}%</span>
-              </div>
-              <div class="stability-track">
-                <div class="stability-fill" style="width:${effectiveStability}%;background:${cat.color};"></div>
-              </div>
-            </div>
+            <div class="specimen-sub">${el.sym} &middot; ${el.mass}</div>
+            <div class="specimen-phase">${phaseSVG(el.phase, 9)} ${ph.label} &mdash; ${ph.desc}</div>
           </div>
         </div>
 
-        <p class="notes-block">${el.notes}</p>
+        <p class="specimen-notes">${el.notes}</p>
 
-        <div class="bonds-section">
-          <div class="section-micro">Known Bonds</div>
-          <div class="bond-pills">
-            ${el.bonds.map(sym => {
-              const target = bySym[sym];
-              return `<button class="bond-pill" data-jump="${target.num}" type="button">${target.sym} &middot; ${target.name}</button>`;
-            }).join("")}
+        <div class="metrics-block">
+          <div class="metric-row">
+            <span>Stability</span>
+            <div class="metric-track"><div class="metric-fill" style="width:${effStab}%"></div></div>
+            <span style="text-align:right;">${effStab}%</span>
+          </div>
+          <div class="metric-row">
+            <span>Frequency</span>
+            <div class="metric-track"><div class="metric-fill" style="width:${el.frequency}%"></div></div>
+            <span style="text-align:right;">${el.frequency}%</span>
+          </div>
+          <div class="metric-row">
+            <span>Volatility</span>
+            <div class="metric-track"><div class="metric-fill" style="width:${effVol}%;background:var(--oxblood);"></div></div>
+            <span style="text-align:right;">${effVol}%</span>
           </div>
         </div>
 
-        <div class="inspector-actions">
-          <button class="action-btn" id="addReactionBtn" type="button">Add ${el.sym} to Reaction</button>
-          <button class="action-btn secondary" id="toOverviewBtn" type="button">Overview</button>
+        <div class="micro-heading">Known Bonds</div>
+        <div class="bond-list">
+          ${el.bonds.map(sym => {
+            const target = bySym[sym];
+            return `<button class="bond-chip" data-jump="${target.num}" type="button">${target.sym} &middot; ${target.name}</button>`;
+          }).join("")}
         </div>
 
-        ${renderReactionChamber()}
-
-        <div class="kbd-hint">
-          <span><span class="kbd">&larr;</span> <span class="kbd">&rarr;</span> Step elements</span>
-          <span><span class="kbd">Esc</span> Overview</span>
+        <div class="sheet-actions">
+          <button class="btn-primary" id="addRxFromSpec" type="button">React ${el.sym} + &hellip;</button>
+          <button class="btn-outline" id="prevElBtn" type="button" title="Previous">&larr;</button>
+          <button class="btn-outline" id="nextElBtn" type="button" title="Next">&rarr;</button>
         </div>
       `;
 
-      bindInspectorEvents();
-    }
-
-    function bindInspectorEvents() {
-      inspectorPanel.querySelectorAll("[data-jump]").forEach(btn => {
+      sheetBody.querySelectorAll("[data-jump]").forEach(btn => {
         btn.addEventListener("click", () => {
           selectedNum = Number(btn.dataset.jump);
-          renderTables();
-          renderInspector();
+          renderTable();
+          renderSheet();
         });
       });
 
-      const addBtn = document.getElementById("addReactionBtn");
-      if (addBtn && selectedNum !== null) {
-        addBtn.addEventListener("click", () => addToReaction(byNum[selectedNum].sym));
-      }
+      document.getElementById("addRxFromSpec").addEventListener("click", () => {
+        reactionSlots = [el.sym, null];
+        openSheet("reactions");
+      });
 
-      const toOv = document.getElementById("toOverviewBtn");
-      if (toOv) {
-        toOv.addEventListener("click", () => {
-          selectedNum = null;
-          renderTables();
-          renderInspector();
-        });
-      }
-
-      const clearBtn = document.getElementById("clearReactionBtn");
-      if (clearBtn) {
-        clearBtn.addEventListener("click", () => {
-          reactionSlots = [null, null];
-          renderTables();
-          renderInspector();
-        });
-      }
-
-      const s0 = document.getElementById("slot0");
-      const s1 = document.getElementById("slot1");
-      if (s0) s0.addEventListener("click", () => { reactionSlots[0] = null; renderTables(); renderInspector(); });
-      if (s1) s1.addEventListener("click", () => { reactionSlots[1] = null; renderTables(); renderInspector(); });
+      document.getElementById("prevElBtn").addEventListener("click", () => stepElement(-1));
+      document.getElementById("nextElBtn").addEventListener("click", () => stepElement(1));
     }
 
-    function updateTediumUI() {
+    function stepElement(dir) {
+      selectedNum = ((selectedNum - 1 + dir + ELEMENTS.length) % ELEMENTS.length) + 1;
+      renderTable();
+      renderSheet();
+    }
+
+    function updateTedium() {
       tediumVal.textContent = `${tedium}%`;
-      tediumVal.classList.toggle("high", tedium >= 55);
+      const high = tedium >= 55;
+      tediumVal.classList.toggle("high", high);
+      tediumSlider.classList.toggle("high", high);
 
       if (tedium >= 80) {
-        tediumBanner.classList.add("visible");
-        tediumStatusText.textContent = "CRITICAL SIDEQUEST CASCADE — Sidequestium destabilizing; admin work dimmed.";
+        tediumWhisper.classList.add("visible");
+        tediumText.textContent = "CRITICAL SIDEQUEST CASCADE — Sidequestium destabilizing; admin elements dimmed.";
       } else if (tedium >= 55) {
-        tediumBanner.classList.add("visible");
-        tediumStatusText.textContent = "RABBIT-HOLE IMMINENT — Sidequestium accelerating; escape vectors active.";
+        tediumWhisper.classList.add("visible");
+        tediumText.textContent = "RABBIT-HOLE IMMINENT — Sidequestium accelerating; escape vectors active.";
       } else {
-        tediumBanner.classList.remove("visible");
+        tediumWhisper.classList.remove("visible");
       }
 
-      renderTables();
-      renderInspector();
+      renderTable();
+      if (sheetOpen) renderSheet();
     }
 
-    // Global Listeners
+    // Event bindings
+    lensGroup.querySelectorAll(".text-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeLens = btn.dataset.lens;
+        document.body.dataset.lens = activeLens;
+        lensGroup.querySelectorAll(".text-toggle").forEach(b => b.classList.toggle("active", b === btn));
+        renderTable();
+      });
+    });
+
     tediumSlider.addEventListener("input", e => {
       tedium = Number(e.target.value);
-      updateTediumUI();
+      updateTedium();
     });
 
-    reactionModeBtn.addEventListener("click", () => {
-      reactionMode = !reactionMode;
-      reactionModeBtn.classList.toggle("active", reactionMode);
+    reactionBtn.addEventListener("click", () => {
+      if (sheetOpen && sheetTab === "reactions") closeSheet();
+      else openSheet("reactions");
     });
 
-    overviewBtn.addEventListener("click", () => {
-      selectedNum = null;
-      renderTables();
-      renderInspector();
+    overviewBtn.addEventListener("click", () => openSheet("overview"));
+    printBtn.addEventListener("click", () => window.print());
+    sheetClose.addEventListener("click", closeSheet);
+    sheetBackdrop.addEventListener("click", closeSheet);
+
+    document.querySelectorAll(".sheet-tab").forEach(btn => {
+      btn.addEventListener("click", () => openSheet(btn.dataset.tab));
     });
 
     document.addEventListener("keydown", e => {
       if (e.target.tagName === "INPUT") return;
-      if (e.key === "Escape") {
-        selectedNum = null;
-        renderTables();
-        renderInspector();
-      } else if (e.key === "ArrowRight") {
-        selectedNum = selectedNum === null ? 1 : (selectedNum % ELEMENTS.length) + 1;
-        renderTables();
-        renderInspector();
-      } else if (e.key === "ArrowLeft") {
-        selectedNum = selectedNum === null ? ELEMENTS.length : (selectedNum === 1 ? ELEMENTS.length : selectedNum - 1);
-        renderTables();
-        renderInspector();
+      if (e.key === "Escape" && sheetOpen) {
+        closeSheet();
+      } else if (e.key.toLowerCase() === "r") {
+        openSheet("reactions");
+      } else if (sheetOpen && sheetTab === "specimen" && e.key === "ArrowRight") {
+        stepElement(1);
+      } else if (sheetOpen && sheetTab === "specimen" && e.key === "ArrowLeft") {
+        stepElement(-1);
       }
     });
 
     // Init
-    renderFilters();
-    updateTediumUI();
+    renderLegend();
+    updateTedium();
   </script>
 </body>
 </html>
